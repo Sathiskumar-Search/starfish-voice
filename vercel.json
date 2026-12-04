@@ -5,8 +5,8 @@
   "installCommand": "",
   "outputDirectory": "public",
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://your-starfish-server.example.com/api/:path*" },
-    { "source": "/recordings/:path*", "destination": "https://your-starfish-server.example.com/recordings/:path*" }
+    { "source": "/api/:path*", "destination": "https://starfish-voice-production.up.railway.app/api/:path*" },
+    { "source": "/recordings/:path*", "destination": "https://starfish-voice-production.up.railway.app/recordings/:path*" }
   ],
   "headers": [
     { "source": "/(.*)", "headers": [
