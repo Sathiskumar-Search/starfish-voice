@@ -6,6 +6,5 @@ COPY src ./src
 COPY public ./public
 COPY templates ./templates
 ENV NODE_ENV=production DATA_DIR=/data PORT=8080
-VOLUME /data
 EXPOSE 8080
 CMD ["node", "--no-warnings", "src/server.js"]
