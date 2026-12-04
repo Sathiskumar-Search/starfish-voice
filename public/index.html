@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StarFish Voice</title>
+  <meta name="description" content="StarFish Voice: AI voice agents for StarFish India.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/config.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#overview" aria-label="StarFish Voice home"><img src="/starfish-logo.svg" alt="StarFish" width="150" height="46"><span class="brand-tag">Voice</span></a>
+      <nav id="nav" aria-label="Main"></nav>
+      <div class="account" title="StarFish account">
+        <span class="account-mark">SF</span>
+        <span class="account-text"><b id="account-name">StarFish India</b><small>StarFish account</small></span>
+      </div>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <div class="topbar-title"><h1 id="page-title">Overview</h1><p id="page-sub"></p></div>
+        <div class="topbar-actions" id="page-actions"></div>
+      </header>
+      <main id="view" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <aside class="drawer" id="drawer" aria-hidden="true"><div class="drawer-inner" id="drawer-body"></div></aside>
+  <div class="drawer-scrim" id="drawer-scrim"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="gate hidden" id="gate">
+    <form class="gate-card" id="login-form">
+      <img src="/starfish-logo.svg" alt="StarFish" width="170" height="52">
+      <h2>Sign in to StarFish Voice</h2>
+      <label class="field"><span>Password</span><input class="input" type="password" id="login-password" autocomplete="current-password" required></label>
+      <button class="btn primary block" type="submit">Sign in</button>
+      <p class="muted small" id="login-error"></p>
+    </form>
+  </div>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

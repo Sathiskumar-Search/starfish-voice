@@ -1,0 +1,23 @@
+{
+  "name": "starfish-voice",
+  "version": "0.1.0",
+  "description": "StarFish Voice: AI voice agents with your own API keys (Gemini, OpenAI, ElevenLabs, Sarvam, Deepgram) and Exotel",
+  "main": "src/server.js",
+  "scripts": {
+    "test": "node --no-warnings --test test/*.test.js",
+    "start": "node --no-warnings src/server.js",
+    "demo": "VOICE_MODE=mock node --no-warnings src/server.js"
+  },
+  "author": "Search Engineers",
+  "license": "UNLICENSED",
+  "type": "module",
+  "dependencies": {
+    "@google/genai": "^3.7.0",
+    "express": "^5.3.0",
+    "ws": "^8.23.1"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "private": "true"
+}

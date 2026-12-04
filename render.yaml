@@ -1,0 +1,20 @@
+# One-click server on Render: New > Blueprint, pick this repo.
+services:
+  - type: web
+    name: starfish-voice
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    disk:
+      name: data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: PUBLIC_URL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: SECRET_KEY
+        generateValue: true
