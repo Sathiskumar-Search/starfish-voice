@@ -28,3 +28,9 @@ Goal: leads (calls for a consultation). Length: about 50 s, 9:16.
 Presenter clip (audio/avatar_cut13.mp3, 13.8 s) = hook (0 to 5.18) + 0.3 s gap +
 ending (41.5 to 49.9) in one generation, sized to the credits left. Full
 voiceover: audio/vo_full.mp3 (49.8 s).
+
+## Presenter clip (generated)
+`presenter_hook_cta.mp4`: HeyGen Avatar 6 Turbo, 1080x1920, 25 fps, 13.64 s, 4,242 credits.
+- Clip 0.00 to 5.18 s = voiceover 0.00 to 5.18 s (hook, ends on "Laundry.")
+- Clip 5.48 to 13.64 s = voiceover 41.50 to 49.66 s (closing line, CTA and phone number)
+- Middle of the edit (VO 5.2 to 41.5 s): motion graphics over `audio/vo_full.mp3`.
