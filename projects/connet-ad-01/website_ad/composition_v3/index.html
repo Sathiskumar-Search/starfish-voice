@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Inter Tight"; src: url("assets/fonts/InterTight.ttf") format("truetype"); font-weight: 100 900; font-display: block; }
+:root { --red:#ED3B3B; --red2:#FB4746; --redd:#C42A2A; --navy:#08394B; --grey:#55555b; --dark:#2C2E31; --wa:#25D366; }
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:#e8e8ea; }
+#root { position:relative; width:1080px; height:1920px; overflow:hidden; font-family:"Inter Tight", sans-serif;
+  background: radial-gradient(ellipse 75% 60% at 50% 45%, #f6f6f7 0%, #e6e6e8 55%, #cbcbce 100%); }
+.vig { position:absolute; inset:0; background: radial-gradient(ellipse 90% 75% at 50% 48%, transparent 60%, rgba(0,0,0,0.10) 100%); pointer-events:none; }
+#dots { position:absolute; inset:0; opacity:0;
+  background-image: radial-gradient(circle, rgba(8,57,75,0.22) 2.2px, transparent 2.6px); background-size:26px 26px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 70%); mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 70%); }
+#wave { position:absolute; left:-200px; top:900px; width:1480px; height:220px; opacity:0; }
+#bigword { position:absolute; left:0; width:1080px; top:150px; text-align:center; opacity:0; }
+#bigword .sm { font:700 50px/1 "Inter Tight"; letter-spacing:-0.025em; color:var(--navy); position:absolute; left:0; width:1080px; top:-66px; }
+#bigword .gw { position:relative; display:inline-block; font:900 250px/0.9 "Inter Tight"; letter-spacing:-0.06em; }
+#bigword .gw .o { position:absolute; left:0; top:0; color:transparent; -webkit-text-stroke:2.5px rgba(237,59,59,0.38); }
+#bigword .gw .f { position:relative; background:linear-gradient(180deg, var(--red2) 0%, var(--redd) 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+/* presenter */
+#stage { position:absolute; left:0; top:0; width:1080px; height:1920px; transform-origin:0 0; mix-blend-mode:multiply; }
+.pbox { position:absolute; left:0; top:0; width:1080px; height:1920px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 3%, #000 100%), linear-gradient(to right, transparent 0%, #000 2.5%, #000 97.5%, transparent 100%);
+  -webkit-mask-composite: source-in; mask-image: linear-gradient(to bottom, transparent 0%, #000 3%, #000 100%), linear-gradient(to right, transparent 0%, #000 2.5%, #000 97.5%, transparent 100%); mask-composite: intersect; }
+.pbox video, .pbox img { position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover; }
+.gf { opacity:0; }
+/* full screen b-roll */
+.br { position:absolute; inset:0; overflow:hidden; opacity:0; }
+.br video { position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; }
+.br .shade { position:absolute; inset:0; background: linear-gradient(to bottom, rgba(8,20,28,0.62) 0%, rgba(8,20,28,0.0) 30%, rgba(8,20,28,0.0) 55%, rgba(8,20,28,0.7) 100%); }
+#flash { position:absolute; inset:0; background:#fff; opacity:0; pointer-events:none; }
+/* headings */
+.hg { position:absolute; left:0; width:1080px; text-align:center; top:196px; }
+.hw { display:inline-block; text-align:left; }
+.tw { display:flex; justify-content:space-between; gap:70px; padding:0 0.1em; font:700 50px/1.05 "Inter Tight"; letter-spacing:-0.025em; color:var(--navy); white-space:nowrap; }
+.tw.c { justify-content:center; }
+.hd { font:900 175px/0.94 "Inter Tight"; letter-spacing:-0.055em; color:var(--red); text-align:center; text-shadow:0 14px 34px rgba(237,59,59,0.22); white-space:nowrap; }
+.hd.m { font-size:150px; }
+.sb { text-align:center; font:600 42px/1.1 "Inter Tight"; letter-spacing:-0.02em; color:var(--grey); white-space:nowrap; margin-top:10px; }
+.gk .hd { color:#fff; text-shadow:0 12px 34px rgba(0,0,0,0.45); } .gk .tw, .gk .sb { color:#f1f1f4; text-shadow:0 4px 18px rgba(0,0,0,0.5); }
+.gk .hd .r { color:var(--red2); }
+.ch, .wd { display:inline-block; }
+/* cards */
+.wc { position:absolute; background:#fff; border-radius:30px; box-shadow:0 24px 54px rgba(30,30,40,0.16); }
+#bubble { left:120px; top:250px; width:840px; padding:30px 34px; display:flex; gap:24px; align-items:center; opacity:0; }
+#bubble .av { flex:none; width:96px; height:96px; border-radius:50%; background:linear-gradient(135deg, var(--red2), var(--redd)); color:#fff; display:flex; align-items:center; justify-content:center; }
+#bubble .nm { font:700 28px/1 "Inter Tight"; color:#8a8a92; margin-bottom:10px; }
+#bubble .q { font:800 46px/1.1 "Inter Tight"; color:var(--dark); letter-spacing:-0.02em; }
+/* problem chips over b-roll */
+.xr { position:absolute; left:90px; width:900px; padding:24px 30px; display:flex; align-items:center; gap:24px; opacity:0; background:rgba(255,255,255,0.95); }
+.xr .ic { flex:none; width:66px; height:66px; border-radius:20px; background:#2C2E31; color:#fff; font:900 40px/66px "Inter Tight"; text-align:center; }
+.xr .tx { font:800 46px/1.05 "Inter Tight"; color:var(--dark); letter-spacing:-0.02em; }
+.xr .sm { font:600 28px/1.2 "Inter Tight"; color:#8a8a92; margin-top:4px; }
+.xr .num { margin-left:auto; font:900 76px/1 "Inter Tight"; color:var(--red); letter-spacing:-0.03em; }
+/* service cards (right column) */
+.sv { position:absolute; left:590px; width:450px; padding:26px 28px; opacity:0; }
+.sv .top { display:flex; align-items:center; gap:18px; }
+.sv .ic { flex:none; width:66px; height:66px; border-radius:20px; background:linear-gradient(135deg, var(--red2), var(--redd)); display:flex; align-items:center; justify-content:center; }
+.sv .t { font:800 38px/1.02 "Inter Tight"; color:var(--dark); letter-spacing:-0.02em; }
+.sv .s { font:600 26px/1.2 "Inter Tight"; color:#8a8a92; margin-top:4px; }
+.sv .tk { margin-left:auto; flex:none; width:46px; height:46px; border-radius:50%; background:var(--red); color:#fff; font:900 28px/46px "Inter Tight"; text-align:center; transform:scale(0); }
+.serp { margin-top:18px; border:2px solid #ececf0; border-radius:18px; padding:14px 16px; }
+.serp .u { font:600 22px/1.2 "Inter Tight"; color:#1a7f37; }
+.serp .h { font:800 28px/1.2 "Inter Tight"; color:#1a4fd6; margin-top:2px; }
+.serp .rk { float:right; font:900 24px/1 "Inter Tight"; color:#fff; background:var(--navy); border-radius:10px; padding:7px 10px; }
+.src { margin-top:16px; }
+.src .r { display:flex; align-items:center; gap:12px; margin-top:10px; font:700 24px/1 "Inter Tight"; color:var(--dark); }
+.src .r .n { width:110px; }
+.src .r .b { height:22px; border-radius:11px; background:linear-gradient(90deg, var(--red2), var(--redd)); transform-origin:0 50%; }
+.src .r .p { font:800 24px/1 "Inter Tight"; color:var(--red); }
+.chips { display:flex; gap:10px; margin-top:18px; }
+.chip { flex:1; border-radius:16px; padding:14px 0; text-align:center; font:800 23px/1 "Inter Tight"; color:#fff; opacity:0; }
+.chip.w { background:var(--wa); } .chip.f { background:var(--navy); } .chip.c { background:var(--red); }
+/* funnel */
+#fun { left:590px; top:1490px; width:450px; height:130px; padding:0 24px; display:flex; align-items:center; justify-content:space-between; opacity:0; }
+.fs { text-align:center; opacity:0; }
+.fs .n { font:900 36px/1 "Inter Tight"; color:var(--navy); letter-spacing:-0.03em; }
+.fs .l { font:700 18px/1 "Inter Tight"; color:#8a8a92; margin-top:8px; }
+.fs.on .n { color:var(--red); }
+.fa { font:900 32px/1 "Inter Tight"; color:#c9c9cf; opacity:0; }
+/* notifications over b-roll 2 */
+.nt { position:absolute; left:110px; width:860px; padding:22px 26px; display:flex; gap:20px; align-items:center; opacity:0; background:rgba(255,255,255,0.96); border-radius:28px; }
+.nt .ap { flex:none; width:76px; height:76px; border-radius:20px; display:flex; align-items:center; justify-content:center; }
+.nt .a { font:700 26px/1 "Inter Tight"; color:#8a8a92; }
+.nt .m { font:800 38px/1.15 "Inter Tight"; color:var(--dark); letter-spacing:-0.015em; margin-top:6px; }
+/* cta */
+#cta { position:absolute; left:90px; width:900px; top:1650px; height:150px; border-radius:75px; background:#fff; box-shadow:0 24px 54px rgba(30,30,40,0.2);
+  display:flex; align-items:center; justify-content:space-between; padding:0 22px 0 50px; opacity:0; }
+#cta .l { font:800 40px/1.1 "Inter Tight"; color:var(--navy); letter-spacing:-0.02em; }
+#cta .l small { display:block; font:600 28px/1.2 "Inter Tight"; color:#8a8a92; }
+#cta .b { height:106px; padding:0 42px; border-radius:53px; background:linear-gradient(135deg, var(--red2), var(--redd)); color:#fff; font:900 40px/106px "Inter Tight"; letter-spacing:-0.02em; }
+#brand { position:absolute; left:0; width:1080px; top:1830px; text-align:center; font:800 30px/1 "Inter Tight"; letter-spacing:0.24em; color:var(--navy); opacity:0; }
+#brand b { color:var(--red); }
+
+/* ===== v3 motion graphics ===== */
+.sto { position:absolute; inset:0; overflow:hidden; opacity:0; }
+.sto video { position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; }
+.sto .shade2 { position:absolute; inset:0; background:linear-gradient(to bottom, rgba(8,20,28,0.55) 0%, rgba(8,20,28,0.05) 35%, rgba(8,20,28,0.05) 55%, rgba(8,20,28,0.65) 100%); }
+#bubble .url { margin-top:14px; display:flex; align-items:center; gap:10px; height:58px; border-radius:29px; background:#f1f1f4; padding:0 22px; font:700 30px/1 "Inter Tight"; color:var(--navy); width:0; overflow:hidden; white-space:nowrap; }
+.cur { display:inline-block; width:3px; height:34px; background:var(--red); }
+.pip { position:absolute; border-radius:28px; overflow:hidden; border:8px solid #fff; box-shadow:0 26px 60px rgba(0,0,0,0.35); opacity:0; }
+.pip video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.pip .lb { position:absolute; left:14px; bottom:14px; padding:10px 16px; border-radius:14px; background:var(--red); color:#fff; font:800 24px/1 "Inter Tight"; }
+.gcard { position:absolute; background:rgba(255,255,255,0.96); border-radius:30px; box-shadow:0 24px 54px rgba(0,0,0,0.28); opacity:0; }
+#chart { left:90px; top:430px; width:900px; height:400px; padding:26px 30px; }
+#chart .t { font:800 34px/1 "Inter Tight"; color:var(--dark); } #chart .t b { color:var(--red); }
+#chart svg { position:absolute; left:30px; top:90px; }
+#srch { left:90px; top:400px; width:900px; padding:26px 30px; }
+.sbar { display:flex; align-items:center; gap:16px; height:84px; border-radius:42px; border:3px solid #e3e3e8; padding:0 28px; font:700 36px/1 "Inter Tight"; color:var(--dark); }
+.pgs { display:flex; gap:14px; margin-top:22px; align-items:center; }
+.pg { width:64px; height:64px; border-radius:18px; background:#f1f1f4; font:800 30px/64px "Inter Tight"; text-align:center; color:#8a8a92; }
+.pgs .lbl { margin-left:auto; font:800 28px/1 "Inter Tight"; color:var(--red); opacity:0; }
+#vis { left:90px; top:400px; width:560px; padding:26px 30px; }
+#vis .a { font:700 28px/1 "Inter Tight"; color:#8a8a92; }
+#vis .q { font:900 120px/1 "Inter Tight"; color:var(--red); letter-spacing:-0.04em; margin:8px 0; }
+#vis .q span { display:inline-block; }
+#vis .r { font:700 28px/1.5 "Inter Tight"; color:var(--dark); }
+#inb { left:110px; top:400px; width:860px; padding:24px 28px; display:flex; gap:22px; align-items:center; }
+#inb .ap { flex:none; width:80px; height:80px; border-radius:22px; background:#2C2E31; display:flex; align-items:center; justify-content:center; position:relative; }
+#inb .bd { position:absolute; right:-10px; top:-10px; width:40px; height:40px; border-radius:50%; background:var(--red); color:#fff; font:900 24px/40px "Inter Tight"; text-align:center; }
+#inb .a { font:700 26px/1 "Inter Tight"; color:#8a8a92; } #inb .m { font:800 40px/1.1 "Inter Tight"; color:var(--dark); margin-top:6px; }
+.ring { position:absolute; left:390px; top:180px; width:300px; height:300px; border-radius:50%; border:6px solid var(--red); opacity:0; }
+.pt { position:absolute; left:532px; top:322px; width:16px; height:16px; border-radius:50%; background:var(--red); opacity:0; }
+#net { opacity:0; position:absolute; left:0; top:0; width:1080px; height:1920px; overflow:visible; }
+.nd { position:absolute; width:150px; text-align:center; opacity:0; }
+.nd .c { width:112px; height:112px; margin:0 auto; border-radius:50%; background:#fff; box-shadow:0 16px 36px rgba(30,30,40,0.18); display:flex; align-items:center; justify-content:center; border:4px solid var(--red); }
+.nd .l { margin-top:10px; font:800 24px/1 "Inter Tight"; color:var(--navy); }
+.fl { position:absolute; width:200px; padding:18px 16px; border-radius:24px; background:#fff; box-shadow:0 18px 40px rgba(30,30,40,0.16); opacity:0; text-align:center; }
+.fl .k { width:44px; height:44px; margin:0 auto 10px; border-radius:50%; background:var(--red); color:#fff; font:900 24px/44px "Inter Tight"; }
+.fl .l { font:800 28px/1 "Inter Tight"; color:var(--navy); }
+.serp .up { float:right; margin-right:10px; font:900 22px/1 "Inter Tight"; color:#1a7f37; padding-top:8px; opacity:0; }
+#kin { position:absolute; left:0; width:1080px; top:1180px; text-align:center; }
+#kin .k { display:block; font:900 104px/1.02 "Inter Tight"; letter-spacing:-0.045em; color:#fff; text-shadow:0 12px 34px rgba(0,0,0,0.5); opacity:0; }
+#kin .k b { color:var(--red2); }
+.pd { position:absolute; top:110px; left:24px; width:14px; height:14px; border-radius:50%; background:var(--red); opacity:0; }
+#cal { left:110px; top:1400px; width:860px; padding:24px 28px; display:flex; gap:22px; align-items:center; }
+#cal .ap { flex:none; width:86px; height:86px; border-radius:22px; background:var(--navy); color:#fff; text-align:center; padding-top:10px; }
+#cal .ap .mo { font:800 18px/1 "Inter Tight"; letter-spacing:0.1em; color:#ffb4b4; } #cal .ap .dy { font:900 42px/1.1 "Inter Tight"; }
+#cal .a { font:700 26px/1 "Inter Tight"; color:#8a8a92; } #cal .m { font:800 40px/1.1 "Inter Tight"; color:var(--dark); margin-top:6px; }
+#cal .tk { margin-left:auto; flex:none; width:64px; height:64px; border-radius:50%; background:var(--wa); color:#fff; font:900 36px/64px "Inter Tight"; text-align:center; }
+#ga { position:absolute; left:0; top:0; width:1080px; height:1920px; opacity:0; }
+#rip { position:absolute; right:110px; top:25px; width:100px; height:100px; border-radius:50%; border:5px solid #fff; opacity:0; }
+#leak { position:absolute; top:0; left:-700px; width:900px; height:1920px; mix-blend-mode:screen; opacity:0; pointer-events:none;
+  background: radial-gradient(ellipse 50% 60% at 50% 50%, rgba(255,140,60,0.9) 0%, rgba(237,59,59,0.55) 40%, rgba(237,59,59,0) 75%); }
+#wipe { position:absolute; top:-200px; left:-1600px; width:1400px; height:2320px; background:linear-gradient(90deg, var(--redd), var(--red2)); pointer-events:none; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="40.8" data-width="1080" data-height="1920">
+  <div id="dots"></div>
+  <svg id="wave" viewBox="0 0 1480 220"><path id="wavep" d="" fill="none" stroke="#ED3B3B" stroke-width="7" stroke-linecap="round"/></svg>
+  <div id="bigword"><div class="sm">websites that sell.</div><span class="gw"><span class="o">GROW</span><span class="f">GROW</span></span></div>
+
+  <svg id="ga" viewBox="0 0 1080 1920"><polyline id="gal" points="-20,1500 260,1290 420,1380 700,1060 860,1130 1100,820" fill="none" stroke="#ED3B3B" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" opacity="0.35"/></svg>
+  <div id="stage">
+    <div class="pbox">
+      <video id="pv" class="clip" src="assets/media/presenter.mp4" muted playsinline data-start="0" data-duration="40.8" data-track-index="1"></video>
+    </div>
+  </div>
+  <div class="vig"></div>
+
+  <!-- S1 hook -->
+  <div class="br" id="hk" style="opacity:1">
+    <video id="hv" class="clip" src="assets/media/hook_sr.mp4" muted playsinline data-start="0" data-duration="4.5" data-track-index="4"></video>
+    <div class="shade" style="background:linear-gradient(to bottom, rgba(0,0,0,0) 55%, rgba(0,0,0,0.35) 100%)"></div>
+      <img style="position:absolute;inset:0;width:1080px;height:1920px" class="gf" id="gf0" src="assets/media/glitch/g0.jpg" /><img style="position:absolute;inset:0;width:1080px;height:1920px" class="gf" id="gf1" src="assets/media/glitch/g1.jpg" />
+      <img style="position:absolute;inset:0;width:1080px;height:1920px" class="gf" id="gf2" src="assets/media/glitch/g2.jpg" /><img style="position:absolute;inset:0;width:1080px;height:1920px" class="gf" id="gf3" src="assets/media/glitch/g3.jpg" />
+      <img style="position:absolute;inset:0;width:1080px;height:1920px" class="gf" id="gf4" src="assets/media/glitch/g4.jpg" /><img style="position:absolute;inset:0;width:1080px;height:1920px" class="gf" id="gf5" src="assets/media/glitch/g5.jpg" />
+  </div>
+  <div class="wc" id="bubble"><div class="av"><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg></div>
+    <div><div class="nm">2026 · every business</div><div class="q">Everyone has a website today.</div><div class="url" id="url"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#08394B" stroke-width="2.6" stroke-linecap="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span id="urlt"></span><i class="cur" id="cur1"></i></div></div></div>
+  <div class="pip" id="pm" style="left:730px;top:150px;width:300px;height:420px"><video id="mv" class="clip" src="assets/media/stock/market.mp4" muted playsinline data-start="2.75" data-duration="1.75" data-track-index="5"></video><div class="lb">real customers?</div></div>
+  <div class="hg gk" id="h1" style="top:1330px"><div class="hw"><div class="tw"><span class="l">but is yours</span><span class="r">actually</span></div>
+    <div class="hd" data-split="ch">Selling?</div>
+    <div class="sb" data-split="w">bringing you real customers</div></div></div>
+
+  <!-- S2 b-roll 1: the problem -->
+  <div class="br" id="b1">
+    <video id="bv1" class="clip" src="assets/media/br1.mp4" muted playsinline data-start="4.5" data-duration="7.95" data-track-index="2"></video>
+    <div class="shade"></div>
+    <div class="hg gk" id="h2" style="top:150px"><div class="hw"><div class="tw c"><span>most websites just</span></div>
+      <div class="hd" data-split="ch">Sit There.</div></div></div>
+    <div class="sto" id="so1"><video id="sv1" class="clip" src="assets/media/stock/type.mp4" muted playsinline data-start="6.75" data-duration="1.85" data-track-index="6"></video><div class="shade2"></div></div>
+    <div class="sto" id="so2"><video id="sv2" class="clip" src="assets/media/stock/phone.mp4" muted playsinline data-start="10.05" data-duration="2.4" data-track-index="7"></video><div class="shade2"></div></div>
+    <div class="gcard" id="chart"><div class="t">website visits <b>this month</b></div>
+      <svg width="840" height="280" viewBox="0 0 840 280"><path d="M0 260H840" stroke="#e3e3e8" stroke-width="3"/><polyline id="cl" points="10,40 140,70 260,60 380,130 500,120 620,190 760,240" fill="none" stroke="#ED3B3B" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle id="cdot" cx="760" cy="240" r="16" fill="#ED3B3B"/></svg></div>
+    <div class="gcard" id="srch"><div class="sbar"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#8a8a92" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span id="sq"></span><i class="cur" id="cur2"></i></div>
+      <div class="pgs"><div class="pg" id="pg1">1</div><div class="pg" id="pg2">2</div><div class="pg" id="pg3">3</div><div class="pg" id="pg4">4</div><div class="pg" id="pg5">5</div><div class="lbl" id="pgl">your site is here</div></div></div>
+    <div class="gcard" id="vis"><div class="a">visitors · where from?</div><div class="q"><span>?</span><span>?</span><span>?</span></div><div class="r">source: unknown<br/>calls: unknown</div></div>
+    <div class="gcard" id="inb"><div class="ap"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg><div class="bd">0</div></div><div><div class="a">Inbox · today</div><div class="m">No new enquiries</div></div></div>
+    <div class="wc xr" id="x1" style="top:1180px"><div class="ic">✕</div><div><div class="tx">Not found on Google</div><div class="sm">page 5, nobody scrolls there</div></div></div>
+    <div class="wc xr" id="x2" style="top:1350px"><div class="ic">✕</div><div><div class="tx">Visitors not tracked</div><div class="sm">no idea where leads come from</div></div></div>
+    <div class="wc xr" id="x3" style="top:1520px"><div class="ic">✕</div><div><div class="tx">Enquiries get lost</div><div class="sm">enquiries this month</div></div><div class="num" id="c1">48</div></div>
+  </div>
+
+  <!-- S3 turn -->
+  <div class="ring" id="rg1"></div><div class="ring" id="rg2"></div><div class="ring" id="rg3"></div>
+  <div class="pt" id="pt0"></div><div class="pt" id="pt1"></div><div class="pt" id="pt2"></div><div class="pt" id="pt3"></div><div class="pt" id="pt4"></div><div class="pt" id="pt5"></div><div class="pt" id="pt6"></div><div class="pt" id="pt7"></div><div class="pt" id="pt8"></div><div class="pt" id="pt9"></div><div class="pt" id="pt10"></div><div class="pt" id="pt11"></div><div class="pt" id="pt12"></div><div class="pt" id="pt13"></div>
+  <svg id="net" viewBox="0 0 1080 1920"><polyline id="nl" points="115,830 965,960 115,1130 965,1260 115,1430" fill="none" stroke="#ED3B3B" stroke-width="5" stroke-dasharray="14 12" opacity="0.55"/></svg>
+  <div class="nd" id="nd0" style="left:40px;top:719px"><div class="c"><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#ED3B3B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg></div><div class="l">Website</div></div>
+  <div class="nd" id="nd1" style="left:890px;top:849px"><div class="c"><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#ED3B3B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></div><div class="l">SEO</div></div>
+  <div class="nd" id="nd2" style="left:40px;top:1019px"><div class="c"><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#ED3B3B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><div class="l">Analytics</div></div>
+  <div class="nd" id="nd3" style="left:890px;top:1149px"><div class="c"><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#ED3B3B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg></div><div class="l">WhatsApp</div></div>
+  <div class="nd" id="nd4" style="left:40px;top:1319px"><div class="c"><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#ED3B3B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 11l2 2 4-4"/></svg></div><div class="l">CRM</div></div>
+  <div class="fl" id="fl0" style="left:30px;top:520px"><div class="k">1</div><div class="l">Website</div></div>
+  <div class="fl" id="fl1" style="left:850px;top:520px"><div class="k">2</div><div class="l">SEO</div></div>
+  <div class="fl" id="fl2" style="left:30px;top:720px"><div class="k">3</div><div class="l">Leads</div></div>
+  <div class="fl" id="fl3" style="left:850px;top:720px"><div class="k">4</div><div class="l">Sales</div></div>
+
+  <div class="hg" id="h3"><div class="hw"><div class="tw c"><span>at</span></div>
+    <div class="hd" data-split="ch">CONNET</div>
+    <div class="sb" data-split="w">we don't just build websites.</div></div></div>
+  <div class="hg" id="h4"><div class="hw"><div class="tw"><span class="l">we build your</span><span class="r">complete online</span></div>
+    <div class="hd m" data-split="ch">Sales System</div></div></div>
+
+  <!-- S4 services -->
+  <div class="hg" id="h5"><div class="hw"><div class="tw c"><span>proper</span></div><div class="hd" data-split="ch">SEO Setup</div></div></div>
+  <div class="hg" id="h6"><div class="hw"><div class="tw c"><span>every lead</span></div><div class="hd" data-split="ch">Tracked</div></div></div>
+  <div class="hg" id="h7"><div class="hw"><div class="tw c"><span>and full</span></div><div class="hd m" data-split="ch">Sales Support</div></div></div>
+
+  <div class="wc sv" id="s1" style="top:640px"><div class="top"><div class="ic"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></div>
+      <div><div class="t">SEO Setup</div><div class="s">so Google finds you</div></div><div class="tk">✓</div></div>
+    <div class="serp"><span class="rk" id="rk">#5</span><span class="up" id="up1">▲ up 4</span><div class="u">connet.in › website</div><div class="h">Your Business, Coimbatore</div></div></div>
+  <div class="wc sv" id="s2" style="top:930px"><div class="top"><div class="ic"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+      <div><div class="t">Analytics</div><div class="s">know every lead's source</div></div><div class="tk">✓</div></div>
+    <div class="src"><div class="r"><span class="n">Google</span><span class="b" style="width:170px"></span><span class="p">46%</span></div>
+      <div class="r"><span class="n">Instagram</span><span class="b" style="width:115px"></span><span class="p">31%</span></div>
+      <div class="r"><span class="n">Ads</span><span class="b" style="width:85px"></span><span class="p">23%</span></div></div></div>
+  <div class="wc sv" id="s3" style="top:1235px"><div class="top"><div class="ic"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg></div>
+      <div><div class="t">Sales Support</div><div class="s">no enquiry missed</div></div><div class="tk">✓</div></div>
+    <div class="chips"><div class="chip w" id="cp1">WhatsApp</div><div class="chip f" id="cp2">Forms</div><div class="chip c" id="cp3">CRM</div></div></div>
+
+  <div class="wc" id="fun"><div class="pd" id="pd0"></div><div class="pd" id="pd1"></div><div class="pd" id="pd2"></div><div class="pd" id="pd3"></div><div class="pd" id="pd4"></div><div class="pd" id="pd5"></div><div class="fs" id="f1"><div class="n">Visitor</div><div class="l">finds you</div></div><div class="fa" id="fa1">→</div>
+    <div class="fs" id="f2"><div class="n">Lead</div><div class="l">gets captured</div></div><div class="fa" id="fa2">→</div>
+    <div class="fs on" id="f3"><div class="n">Sale</div><div class="l">gets closed</div></div></div>
+
+  <div class="sto" id="so3"><video id="sv3" class="clip" src="assets/media/stock/growth.mp4" muted playsinline data-start="22.85" data-duration="1.65" data-track-index="8"></video><div class="shade2"></div>
+    <div id="kin"><span class="k">Every <b>click.</b></span><span class="k">Every <b>call.</b></span><span class="k">Every <b>lead.</b></span></div></div>
+  <!-- S5 b-roll 2: consultation -->
+  <div class="br" id="b2">
+    <video id="bv2" class="clip" src="assets/media/br2.mp4" muted playsinline data-start="30.4" data-duration="5.63" data-track-index="3"></video>
+    <div class="shade"></div>
+    <div class="hg gk" id="h8" style="top:150px"><div class="hw"><div class="tw c"><span>we start with a full marketing</span></div>
+      <div class="hd" data-split="ch">Consultation</div>
+      <div class="sb" data-split="w">and set up everything you need to grow</div></div></div>
+    <div class="sto" id="so4"><video id="sv4" class="clip" src="assets/media/stock/hand.mp4" muted playsinline data-start="34.3" data-duration="1.75" data-track-index="9"></video><div class="shade2"></div></div>
+    <div class="hg gk" id="h8b" style="top:150px;opacity:0"><div class="hw"><div class="tw c"><span>one call to</span></div><div class="hd" data-split="ch">Get Started</div></div></div>
+    <div class="gcard" id="cal"><div class="ap"><div class="mo">FREE</div><div class="dy">1:1</div></div><div><div class="a">Marketing consultation</div><div class="m">Slot booked</div></div><div class="tk" id="calk">✓</div></div>
+    <div class="nt" id="n1" style="top:1380px"><div class="ap" style="background:var(--wa)"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg></div>
+      <div><div class="a">WhatsApp · now</div><div class="m">New enquiry from your website</div></div></div>
+    <div class="nt" id="n2" style="top:1560px"><div class="ap" style="background:var(--red)"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+      <div><div class="a">CRM · 1 min ago</div><div class="m">Lead source: Google Search</div></div></div>
+  </div>
+
+  <!-- S6 close look -->
+  <div id="cta"><div class="l">connet.in<small>+91 70927 26608 · Coimbatore</small></div><div class="b">Let's Connect</div><div id="rip"></div></div>
+  <div id="leak"></div>
+  <div id="wipe"></div>
+  <div id="flash"></div>
+</div>
+
+<script>
+document.querySelectorAll('[data-split="ch"]').forEach(el => { el.innerHTML = [...el.textContent].map(c => c === " " ? '<span class="ch">&nbsp;</span>' : '<span class="ch">' + c + '</span>').join(""); });
+document.querySelectorAll('[data-split="w"]').forEach(el => { el.innerHTML = el.textContent.split(" ").map(w => '<span class="wd">' + w + '</span>').join(" "); });
+(function(){ let d = "M0 110"; for (let x = 0; x <= 1480; x += 10) d += " L" + x + " " + (110 + 70 * Math.sin(x / 1480 * Math.PI * 4)).toFixed(1); document.getElementById("wavep").setAttribute("d", d); })();
+
+const tl = gsap.timeline({ paused: true });
+const E3 = "power3.out", IR = { immediateRender: false };
+const hdIn = (s, t, st = 0.035) => tl.fromTo(s + " .hd .ch", { opacity: 0, yPercent: 60, scale: 0.9, filter: "blur(14px)" }, { opacity: 1, yPercent: 0, scale: 1, filter: "blur(0px)", duration: 0.8, stagger: st, ease: E3 }, t);
+const sfIn = (s, t, st = 0.06) => tl.fromTo(s + " .sb .wd", { opacity: 0, y: 18, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.65, stagger: st, ease: E3 }, t);
+const topIn = (s, t) => { const l = s + " .tw .l", r = s + " .tw .r";
+  if (document.querySelector(l)) { tl.fromTo(l, { opacity: 0, x: 80, filter: "blur(14px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.85, ease: E3 }, t);
+    tl.fromTo(r, { opacity: 0, x: -80, filter: "blur(14px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.85, ease: E3 }, t + 0.08); }
+  else tl.fromTo(s + " .tw span", { opacity: 0, y: 20, filter: "blur(12px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.8, ease: E3 }, t); };
+const popIn = (s, t, extra = {}, rot = 0) => tl.fromTo(s, { opacity: 0, scale: 0.7, y: 50, rotation: rot - 8, filter: "blur(10px)", ...extra }, { opacity: 1, scale: 1, y: 0, rotation: rot, filter: "blur(0px)", duration: 0.85, ease: "back.out(1.15)" }, t);
+const slideIn = (s, t) => tl.fromTo(s, { opacity: 0, x: 120, filter: "blur(10px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.7, ease: E3 }, t);
+const out = (s, t, d = 0.28) => tl.to(s, { opacity: 0, y: -24, filter: "blur(12px)", duration: d + 0.12, ease: "power2.inOut", ...IR }, t - 0.06);
+const counter = (sel, from, to, t, d) => { const c = { v: from }; tl.fromTo(c, { v: from }, { v: to, duration: d, ease: "power2.out", onUpdate: () => { document.querySelector(sel).textContent = Math.round(c.v); } }, t); };
+const flash = (t, a = 0.85) => { tl.fromTo("#flash", { opacity: a }, { opacity: 0, duration: 0.32, ease: "power2.out", immediateRender: false }, t); };
+const tick = (s, t) => tl.fromTo(s + " .tk", { scale: 0 }, { scale: 1, duration: 0.45, ease: "back.out(2.2)" }, t);
+
+// camera: anchor at the feet (540, 1640); face is near (540, 830)
+// presenter shown at native size or smaller (never upscaled), anchored at the bottom so the legs stay in frame
+const fr = (X, s = 0.86, Y = 0) => ({ x: X + 540 * (1 - s), y: Y + 1920 * (1 - s), scale: s });
+const C = fr(0), L = fr(-250), LZ = fr(-235, 0.89), CZ = fr(0, 0.89);
+const cam = (t, f, d = 0.8) => tl.to("#stage", { ...f, duration: d * 1.35, ease: "power2.inOut", ...IR }, t - 0.15);
+const zoom = (t, f, d = 1.0) => tl.to("#stage", { ...f, duration: d, ease: "expo.inOut", ...IR }, t);
+const CF = { x: 0, y: 170, scale: 1 };
+
+// ---------- S1 hook (0 to 4.5) ----------
+tl.set("#stage", C, 0);
+const GF = [0.0, 0.067, 0.133, 0.2, 0.25, 0.3];
+GF.forEach((t, i) => { tl.set("#gf" + i, { opacity: 1 }, t); tl.set("#gf" + i, { opacity: 0 }, i < 5 ? GF[i + 1] : 0.34); });
+tl.fromTo("#hv", { scale: 1.12, transformOrigin: "50% 35%" }, { scale: 1, duration: 0.62, ease: "expo.out" }, 0);
+popIn("#bubble", 0.3);
+out("#bubble", 1.95);
+topIn("#h1", 2.0); hdIn("#h1", 2.55); sfIn("#h1", 3.2, 0.08);
+
+// ---------- S2 b-roll 1 (4.5 to 12.45) ----------
+flash(4.5);
+tl.set("#b1", { opacity: 1 }, 4.5);
+tl.fromTo("#bv1", { scale: 1.12 }, { scale: 1.0, duration: 7.95, ease: "none" }, 4.5);
+tl.set("#h1", { opacity: 0 }, 4.5); tl.set("#hk", { opacity: 0 }, 4.5);
+topIn("#h2", 4.85); hdIn("#h2", 5.35);
+out("#h2", 6.75);
+slideIn("#x1", 6.9); slideIn("#x2", 8.55); slideIn("#x3", 10.15);
+counter("#c1", 48, 0, 10.4, 1.4);
+tl.to("#x1, #x2, #x3", { opacity: 0, x: -80, filter: "blur(10px)", duration: 0.3, stagger: 0.05, ease: "power2.in", ...IR }, 12.1);
+
+// ---------- S3 turn: back to the presenter (12.45 to 18.2) ----------
+flash(12.45, 0.9);
+tl.set("#b1", { opacity: 0 }, 12.45);
+tl.set("#stage", C, 12.45);
+topIn("#h3", 12.5); hdIn("#h3", 12.6, 0.05); sfIn("#h3", 13.4, 0.08);
+out("#h3", 15.1);
+topIn("#h4", 15.3); hdIn("#h4", 16.0, 0.04);
+zoom(15.3, CZ, 1.2);
+out("#h4", 18.15);
+
+// ---------- S4 services: presenter left, cards right (18.2 to 30.4) ----------
+cam(18.3, L);
+topIn("#h5", 18.3); hdIn("#h5", 18.5, 0.04);
+slideIn("#s1", 18.4); tick("#s1", 19.6);
+out("#h5", 21.1);
+topIn("#h6", 21.25); hdIn("#h6", 21.4, 0.05);
+slideIn("#s2", 21.3); tick("#s2", 23.6);
+tl.fromTo("#s2 .src .b", { scaleX: 0 }, { scaleX: 1, duration: 0.7, stagger: 0.15, ease: E3 }, 22.3);
+out("#h6", 24.75);
+zoom(24.85, LZ, 1.0);
+topIn("#h7", 24.9); hdIn("#h7", 25.1, 0.04);
+slideIn("#s3", 24.95);
+tl.fromTo("#cp1", { opacity: 0, y: 20, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(2)" }, 25.85);
+tl.fromTo("#cp2", { opacity: 0, y: 20, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(2)" }, 26.65);
+tl.fromTo("#cp3", { opacity: 0, y: 20, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(2)" }, 27.45);
+tick("#s3", 28.5);
+popIn("#fun", 28.45);
+tl.fromTo("#f1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: E3 }, 28.6);
+tl.fromTo("#fa1", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.3, ease: E3 }, 28.95);
+tl.fromTo("#f2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: E3 }, 29.15);
+tl.fromTo("#fa2", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.3, ease: E3 }, 29.5);
+tl.fromTo("#f3", { opacity: 0, y: 20, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(2.2)" }, 29.7);
+out("#h7", 30.4); out("#s1", 30.4); out("#s2", 30.4); out("#s3", 30.4); out("#fun", 30.4);
+
+// ---------- S5 b-roll 2: consultation (30.4 to 36.03) ----------
+flash(30.4);
+tl.set("#b2", { opacity: 1 }, 30.4);
+tl.fromTo("#bv2", { scale: 1.0 }, { scale: 1.1, duration: 5.63, ease: "none" }, 30.4);
+topIn("#h8", 30.7); hdIn("#h8", 31.2, 0.04); sfIn("#h8", 33.2, 0.07);
+popIn("#n1", 31.9); popIn("#n2", 33.6);
+
+// ---------- S6 close look + CTA (36.03 to 40.8) ----------
+flash(36.03, 0.9);
+tl.set("#b2", { opacity: 0 }, 36.03);
+tl.set("#stage", CF, 36.03);
+tl.to("#stage", { y: 130, duration: 4.7, ease: "sine.inOut", ...IR }, 36.1);
+tl.set("#dots", { opacity: 1 }, 36.03);
+tl.fromTo("#wave", { opacity: 0, x: 0 }, { opacity: 0.9, duration: 0.5 }, 36.1);
+tl.to("#wave", { x: -370, duration: 4.6, ease: "none", ...IR }, 36.1);
+tl.fromTo("#bigword .sm", { opacity: 0, y: 20, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: E3 }, 36.95);
+tl.set("#bigword", { opacity: 1 }, 36.95);
+tl.fromTo("#bigword .gw", { opacity: 0, scale: 0.86, filter: "blur(16px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.75, ease: E3 }, 37.3);
+popIn("#cta", 38.65);
+tl.fromTo("#cta .b", { scale: 1 }, { scale: 1.06, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.inOut" }, 39.7);
+
+
+// ================= v3 motion graphics =================
+const typeText = (sel, text, t, d) => { const c = { v: 0 }; tl.fromTo(c, { v: 0 }, { v: text.length, duration: d, ease: "none", onUpdate: () => { document.querySelector(sel).textContent = text.slice(0, Math.round(c.v)); } }, t); };
+const blink = (sel, t0, t1) => { for (let t = t0; t < t1; t += 0.5) { tl.set(sel, { opacity: 0 }, t + 0.25); tl.set(sel, { opacity: 1 }, t + 0.5); } };
+const gIn = (s, t) => tl.fromTo(s, { opacity: 0, y: 60, scale: 0.85, filter: "blur(10px)" }, { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.55, ease: "back.out(1.6)" }, t);
+const leak = (t) => tl.fromTo("#leak", { x: 0, opacity: 0.85 }, { x: 2300, opacity: 0, duration: 0.75, ease: "power2.in", immediateRender: false }, t - 0.2);
+const punch = (s, t) => tl.fromTo(s, { scale: 1.08 }, { scale: 1, duration: 0.4, ease: "power3.out", immediateRender: false }, t);
+
+// hook: URL typing inside the bubble, market PiP
+tl.fromTo("#url", { width: 0 }, { width: 560, duration: 0.35, ease: E3 }, 0.85);
+typeText("#urlt", "www.yourbusiness.com", 1.0, 0.75); blink("#cur1", 0.85, 1.9);
+tl.fromTo("#pm", { opacity: 0, scale: 0.6, rotation: -14, y: 60 }, { opacity: 1, scale: 1, rotation: 5, y: 0, duration: 0.55, ease: "back.out(1.6)" }, 2.75);
+tl.fromTo("#mv", { scale: 1.2 }, { scale: 1, duration: 1.75, ease: "none" }, 2.75);
+tl.to("#pm", { opacity: 0, scale: 0.8, duration: 0.2, ...IR }, 4.3);
+
+// problem: falling visits chart
+tl.set("#cl", { strokeDasharray: 1000, strokeDashoffset: 1000 }, 0);
+gIn("#chart", 5.3);
+tl.fromTo("#cl", { strokeDashoffset: 1000 }, { strokeDashoffset: 0, duration: 0.9, ease: "power2.inOut" }, 5.5);
+tl.fromTo("#cdot", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, 6.35);
+out("#chart", 6.75);
+// typing cutaway + search bar going to page 5
+tl.set("#so1", { opacity: 1 }, 6.75); tl.set("#so1", { opacity: 0 }, 8.55);
+tl.fromTo("#sv1", { scale: 1.15 }, { scale: 1, duration: 1.8, ease: "none" }, 6.75);
+gIn("#srch", 6.85);
+typeText("#sq", "textile shop coimbatore", 7.0, 0.8); blink("#cur2", 6.85, 8.5);
+["#pg1", "#pg2", "#pg3", "#pg4", "#pg5"].forEach((p, i) => { tl.set(p, { backgroundColor: "#08394B", color: "#fff" }, 7.75 + i * 0.12); if (i < 4) tl.set(p, { backgroundColor: "#f1f1f4", color: "#8a8a92" }, 7.87 + i * 0.12); });
+tl.set("#pg5", { backgroundColor: "#ED3B3B" }, 8.25);
+tl.fromTo("#pgl", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.25 }, 8.25);
+out("#srch", 8.5);
+// visitors ???
+gIn("#vis", 8.65);
+tl.fromTo("#vis .q span", { opacity: 0, y: 40, rotation: -20 }, { opacity: 1, y: 0, rotation: 0, duration: 0.35, stagger: 0.12, ease: "back.out(3)" }, 8.9);
+tl.to("#vis .q span", { rotation: 12, duration: 0.08, yoyo: true, repeat: 5, ease: "none", ...IR }, 9.4);
+out("#vis", 10.0);
+// phone cutaway + empty inbox
+tl.set("#so2", { opacity: 1 }, 10.05); tl.set("#so2", { opacity: 0 }, 12.45);
+tl.fromTo("#sv2", { scale: 1.0 }, { scale: 1.12, duration: 2.4, ease: "none" }, 10.05);
+tl.fromTo("#inb", { opacity: 0, y: -160 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.5)" }, 10.3);
+tl.to("#inb", { opacity: 0, y: -60, duration: 0.25, ...IR }, 12.1);
+
+// turn: red wipe, rings + particles behind CONNET, connected network
+tl.fromTo("#wipe", { x: 0, skewX: -12 }, { x: 3300, skewX: -12, duration: 0.5, ease: "power3.inOut" }, 12.2);
+[1, 2, 3].forEach(i => tl.fromTo("#rg" + i, { scale: 0.2, opacity: 0.7 }, { scale: 2.6, opacity: 0, duration: 1.1, ease: "power2.out", immediateRender: false }, 12.6 + i * 0.15));
+for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2 + 0.3, r = 300 + (i % 3) * 90;
+  tl.fromTo("#pt" + i, { x: 0, y: 0, opacity: 1, scale: 1 }, { x: Math.cos(a) * r, y: Math.sin(a) * r * 0.6, opacity: 0, scale: 0.3, duration: 0.9, ease: "power3.out", immediateRender: false }, 12.65); }
+tl.set("#net", { opacity: 1 }, 13.4);
+tl.set("#nl", { strokeDashoffset: 3000, strokeDasharray: "3000" }, 0);
+[0, 1, 2, 3, 4].forEach(i => tl.fromTo("#nd" + i, { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2.2)" }, 13.4 + i * 0.28));
+tl.fromTo("#nl", { strokeDashoffset: 3000 }, { strokeDashoffset: 0, duration: 1.3, ease: "power1.inOut" }, 13.45);
+tl.set("#nl", { strokeDasharray: "14 12" }, 14.8);
+tl.to("#nl", { strokeDashoffset: -52, duration: 0.3, ease: "none", ...IR }, 14.8);
+tl.to(".nd, #net", { opacity: 0, scale: 0.6, duration: 0.3, stagger: 0.03, ease: "power2.in", ...IR }, 15.0);
+// sales system steps
+[0, 1, 2, 3].forEach(i => tl.fromTo("#fl" + i, { opacity: 0, y: 40, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(2)" }, 16.35 + i * 0.38));
+tl.to(".fl", { opacity: 0, y: -30, filter: "blur(8px)", duration: 0.3, stagger: 0.04, ...IR }, 17.9);
+punch("#h4 .hd", 16.9);
+
+// SEO rank climbs 5 -> 1
+const rk = { v: 5 }; tl.fromTo(rk, { v: 5 }, { v: 1, duration: 0.7, ease: "power2.inOut", onUpdate: () => { document.querySelector("#rk").textContent = "#" + Math.round(rk.v); } }, 19.0);
+tl.fromTo("#rk", { backgroundColor: "#08394B" }, { backgroundColor: "#ED3B3B", duration: 0.2, immediateRender: false }, 19.7);
+tl.fromTo("#up1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, 19.7);
+punch("#h5 .hd", 20.2);
+// growth cutaway with kinetic words
+leak(22.85);
+tl.set("#so3", { opacity: 1 }, 22.85); tl.set("#so3", { opacity: 0 }, 24.5);
+tl.fromTo("#sv3", { scale: 1.18 }, { scale: 1.0, duration: 1.65, ease: "power1.out" }, 22.85);
+tl.fromTo("#kin .k", { opacity: 0, x: -120, skewX: -10 }, { opacity: 1, x: 0, skewX: 0, duration: 0.35, stagger: 0.38, ease: "power3.out" }, 22.95);
+// funnel dots
+for (let i = 0; i < 6; i++) tl.fromTo("#pd" + i, { x: 0, opacity: 0 }, { keyframes: [{ opacity: 1, duration: 0.1 }, { x: 390, duration: 0.7, ease: "power1.inOut" }, { opacity: 0, duration: 0.1 }] }, 28.9 + i * 0.22);
+punch("#h7 .hd", 27.45);
+
+// consultation: handshake + booking
+tl.to("#n1, #n2", { opacity: 0, x: -80, duration: 0.25, stagger: 0.05, ...IR }, 34.2);
+tl.to("#h8", { opacity: 0, duration: 0.2, ...IR }, 34.25);
+tl.set("#so4", { opacity: 1 }, 34.3);
+tl.fromTo("#sv4", { scale: 1.15 }, { scale: 1, duration: 1.75, ease: "power1.out" }, 34.3);
+tl.set("#h8b", { opacity: 1 }, 34.3); topIn("#h8b", 34.3); hdIn("#h8b", 34.4, 0.03);
+gIn("#cal", 34.5);
+tl.fromTo("#calk", { scale: 0 }, { scale: 1, duration: 0.4, ease: "back.out(3)" }, 35.15);
+
+// close look: growth arrow, tap ripple
+tl.set("#gal", { strokeDasharray: 1600, strokeDashoffset: 1600 }, 0);
+tl.set("#ga", { opacity: 1 }, 36.03);
+tl.fromTo("#gal", { strokeDashoffset: 1600 }, { strokeDashoffset: 0, duration: 1.1, ease: "power2.out" }, 36.2);
+tl.fromTo("#rip", { scale: 0.3, opacity: 0.9 }, { scale: 2.6, opacity: 0, duration: 0.34, ease: "power2.out", immediateRender: false }, 39.7);
+tl.fromTo("#rip", { scale: 0.3, opacity: 0.9 }, { scale: 2.6, opacity: 0, duration: 0.6, ease: "power2.out", immediateRender: false }, 40.05);
+// light leaks on every big cut
+[4.5, 12.45, 30.4, 36.03].forEach(leak);
+
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+tl.seek(0);
+</script>
+</body>
+</html>
