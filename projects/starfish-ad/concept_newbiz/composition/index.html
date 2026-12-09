@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Inter Tight"; src: url("assets/fonts/InterTight.ttf") format("truetype"); font-weight: 100 900; font-display: block; }
+:root { --y:#F6D200; --ink:#1F211C; --w:#ffffff; }
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:#fff; }
+#root { position:relative; width:1080px; height:1920px; overflow:hidden; font-family:"Inter Tight", sans-serif; color:var(--ink); background:#fff; }
+.full { position:absolute; left:0; top:0; width:1080px; height:1920px; }
+#bg { z-index:0; background:var(--y); }
+.sc { position:absolute; left:0; top:0; width:1080px; height:1920px; }
+.bk { z-index:3; }
+.fr { z-index:10; }
+.gs { z-index:20; overflow:hidden; }
+#avw { position:absolute; left:0; top:0; width:1080px; height:1920px; z-index:5; }
+#avw video { position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; }
+.ct { position:absolute; left:0; width:1080px; text-align:center; }
+.sp { display:inline-block; overflow:hidden; vertical-align:top; padding:0.05em 0.03em 0.03em; white-space:nowrap; }
+.ch { display:inline-block; }
+.yt { color:var(--y); }
+.wt { color:#fff; }
+.kick { font:800 54px/1 "Inter Tight"; letter-spacing:0.14em; text-transform:uppercase; }
+.giant { font:900 150px/0.86 "Inter Tight"; letter-spacing:-0.05em; text-transform:uppercase; }
+.tag { display:inline-block; background:var(--ink); color:var(--y); font:900 96px/1 "Inter Tight"; letter-spacing:-0.02em; text-transform:uppercase; padding:22px 40px 18px; border-radius:28px; box-shadow:0 24px 60px rgba(31,33,28,0.35); }
+.tag.yl { background:var(--y); color:var(--ink); }
+.grid { position:absolute; inset:0; background-image:radial-gradient(rgba(31,33,28,0.16) 3px, transparent 3.5px); background-size:54px 54px; }
+.grid.lt { background-image:radial-gradient(rgba(255,255,255,0.10) 3px, transparent 3.5px); }
+.vig { position:absolute; inset:0; background:radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 45%, rgba(0,0,0,0.45) 100%); }
+.ico path, .ico circle, .ico rect { fill:none; stroke:var(--ink); stroke-width:7; stroke-linecap:round; stroke-linejoin:round; }
+.ico.y path, .ico.y circle { stroke:var(--y); }
+.ico.w path, .ico.w circle { stroke:#fff; }
+.bub { position:absolute; border-radius:50%; border:4px solid rgba(255,255,255,0.85); }
+.bub.k { border-color:rgba(31,33,28,0.5); }
+/* wipes + fx */
+.wipe { position:absolute; left:0; top:0; width:1080px; height:1920px; z-index:60; }
+#wy { background:var(--y); }
+#wk { background:var(--ink); }
+#flash { position:absolute; inset:0; background:#fff; z-index:61; opacity:0; }
+#grainw { position:absolute; left:0; top:0; width:1080px; height:1920px; z-index:70; overflow:hidden; pointer-events:none; opacity:0.07; mix-blend-mode:overlay; }
+#grain { position:absolute; left:-60px; top:-60px; width:1200px; height:2040px; background:url(assets/img/grain.png) 0 0 / 1080px 1920px repeat; }
+
+/* S1 hook */
+#h1k { top:200px; }
+#h1g { top:280px; }
+#h2k { top:200px; }
+#h2g { top:280px; color:#fff; }
+#h2line { position:absolute; left:250px; top:338px; width:580px; height:22px; background:var(--ink); border-radius:11px; transform-origin:0 50%; }
+#hbubs .bub { border-color:rgba(255,255,255,0.95); }
+/* S2 customers */
+#s2 { background:var(--ink); }
+#s2k { top:230px; color:var(--y); }
+#s2g { top:300px; color:#fff; font-size:120px; }
+.cust { position:absolute; width:440px; height:500px; border-radius:44px; background:#fff; box-shadow:0 30px 60px rgba(0,0,0,0.35); }
+.cust .ci { position:absolute; left:110px; top:60px; width:220px; height:220px; border-radius:50%; background:var(--y); }
+.cust .ci svg { position:absolute; left:50px; top:50px; width:120px; height:120px; }
+.cust .cn { position:absolute; left:0; width:440px; top:330px; text-align:center; font:900 66px/0.95 "Inter Tight"; letter-spacing:-0.03em; text-transform:uppercase; }
+.cust .cx { position:absolute; left:0; width:440px; top:430px; text-align:center; font:800 26px/1 "Inter Tight"; letter-spacing:0.24em; color:#8a8b85; }
+/* S3 everyday */
+#s3k { top:230px; }
+#s3g1 { top:300px; font-size:190px; }
+#s3g2 { top:470px; font-size:190px; color:#fff; }
+#week { position:absolute; left:79px; top:900px; width:922px; height:160px; }
+#week .d { position:absolute; top:0; width:118px; height:150px; border-radius:22px; background:#fff; border:5px solid var(--ink); box-shadow:0 14px 30px rgba(31,33,28,0.18); }
+#week .d b { position:absolute; left:0; top:22px; width:108px; text-align:center; font:900 54px/1 "Inter Tight"; }
+#week .d svg { position:absolute; left:32px; top:88px; width:44px; height:44px; }
+#week .d svg path { fill:none; stroke:var(--ink); stroke-width:7; stroke-linecap:round; stroke-linejoin:round; }
+#s3f { top:1200px; }
+/* S4 outsource */
+#s4 { background:#fff; }
+#s4k { top:200px; }
+#s4g { top:270px; font-size:170px; }
+#s4g .hb { background:var(--y); padding:0 0.12em; border-radius:20px; }
+#chart { position:absolute; left:130px; top:620px; width:820px; height:640px; }
+#chart .ax { position:absolute; left:0; top:630px; width:820px; height:10px; border-radius:5px; background:var(--ink); }
+#chart .bar { position:absolute; bottom:20px; width:110px; border-radius:18px 18px 6px 6px; background:var(--ink); transform-origin:50% 100%; }
+#chart .bar.yb { background:var(--y); }
+#chart svg { position:absolute; left:0; top:0; width:820px; height:640px; overflow:visible; }
+#arr path { fill:none; stroke:var(--y); stroke-width:16; stroke-linecap:round; stroke-linejoin:round; }
+#s4t { top:1400px; }
+#s4tag { font-size:70px; }
+/* S5 go wrong */
+#s5 { background:var(--ink); }
+#warn { position:absolute; left:360px; top:250px; width:360px; height:360px; }
+#warn path { fill:none; stroke:var(--y); stroke-width:9; stroke-linecap:round; stroke-linejoin:round; }
+#s5k { top:720px; color:#fff; }
+#s5g1 { top:810px; color:var(--y); }
+#s5g2 { top:960px; color:#fff; font-size:180px; }
+.ghost1, .ghost2 { position:absolute; left:0; top:0; width:1080px; text-align:center; opacity:0; }
+/* S6 mistakes */
+#s6 { background:#fff; }
+.mrow { position:absolute; left:70px; width:940px; height:210px; border-radius:36px; background:var(--ink); }
+.mrow .mx { position:absolute; left:30px; top:30px; width:150px; height:150px; border-radius:50%; background:var(--y); }
+.mrow .mx svg { position:absolute; left:30px; top:30px; width:90px; height:90px; }
+.mrow .mx svg path { fill:none; stroke:var(--ink); stroke-width:14; stroke-linecap:round; }
+.mrow .mi { position:absolute; left:220px; top:44px; font:800 34px/1 "Inter Tight"; letter-spacing:0.22em; color:var(--y); text-transform:uppercase; }
+.mrow .mw { position:absolute; left:220px; top:88px; font:900 92px/1 "Inter Tight"; letter-spacing:-0.04em; color:#fff; text-transform:uppercase; }
+#s6k { top:800px; }
+.gauge { position:absolute; top:900px; width:440px; height:520px; }
+.gauge svg { position:absolute; left:0; top:0; width:440px; height:300px; overflow:visible; }
+.gauge .gt { position:absolute; left:0; width:440px; top:330px; text-align:center; font:900 88px/1 "Inter Tight"; letter-spacing:-0.04em; text-transform:uppercase; }
+.gauge .gs2 { position:absolute; left:0; width:440px; top:430px; text-align:center; font:800 30px/1 "Inter Tight"; letter-spacing:0.22em; color:#8a8b85; text-transform:uppercase; }
+.gtrack { fill:none; stroke:rgba(31,33,28,0.12); stroke-width:36; stroke-linecap:round; }
+.gfill { fill:none; stroke:var(--ink); stroke-width:36; stroke-linecap:round; }
+.gneedle { stroke:var(--ink); stroke-width:12; stroke-linecap:round; }
+#g1 { left:60px; } #g2 { left:580px; }
+#s6t { top:1520px; }
+/* S7 Starfish fixes */
+#s7 { background:var(--ink); }
+#s7 .ring { position:absolute; left:290px; top:703px; width:500px; height:500px; border-radius:50%; border:6px solid var(--y); }
+#lgw { position:absolute; left:160px; top:820px; width:760px; height:266px; }
+#lgw img { position:absolute; left:0; top:0; width:760px; height:266px; }
+#lgw .sh { position:absolute; left:0; top:0; width:760px; height:266px; overflow:hidden; -webkit-mask-image:url(assets/img/logo_white.png); mask-image:url(assets/img/logo_white.png); -webkit-mask-size:760px 266px; mask-size:760px 266px; }
+#lgw .sh i { position:absolute; top:-20px; left:-260px; width:180px; height:306px; background:linear-gradient(90deg, rgba(246,210,0,0) 0%, rgba(246,210,0,0.95) 50%, rgba(246,210,0,0) 100%); }
+#s7fx { top:1160px; color:var(--y); }
+#s7k { top:640px; color:#fff; }
+#wm { position:absolute; left:360px; top:740px; width:360px; height:360px; border-radius:50%; background:var(--y); }
+#wm svg { position:absolute; left:70px; top:70px; width:220px; height:220px; }
+#s7t { top:1200px; }
+/* S8 18 years */
+#n18 { top:200px; font:900 700px/0.82 "Inter Tight"; letter-spacing:-0.06em; color:#fff; font-variant-numeric:tabular-nums; }
+#s8tag { top:1000px; }
+#s8k { top:1200px; font-size:64px; }
+#s8bubs .bub { border-color:rgba(31,33,28,0.45); }
+/* S9 choose model */
+#s9 { background:#fff; }
+#s9k { top:170px; }
+#s9g { top:240px; font-size:190px; }
+#s9g .hb { background:var(--y); padding:0 0.12em; border-radius:22px; }
+.md { position:absolute; left:240px; top:560px; width:600px; height:860px; border-radius:44px; background:#fff; box-shadow:0 40px 80px rgba(31,33,28,0.28); overflow:hidden; border:4px solid rgba(31,33,28,0.08); }
+.md .pic { position:absolute; left:36px; top:36px; width:528px; height:528px; display:flex; align-items:center; justify-content:center; border-radius:30px; background:#f4f4f0; }
+.md .pic img { max-width:470px; max-height:480px; filter:drop-shadow(0 24px 30px rgba(31,33,28,0.25)); }
+.md .ix { position:absolute; left:44px; top:600px; font:800 30px/1 "Inter Tight"; letter-spacing:0.2em; color:#8a8b85; }
+.md .nm { position:absolute; left:44px; top:648px; font:900 78px/0.92 "Inter Tight"; letter-spacing:-0.04em; text-transform:uppercase; }
+#s9t { top:1600px; }
+/* S10 process */
+#s10 { background:#fff; }
+#s10h { position:absolute; left:0; width:1080px; top:150px; text-align:center; z-index:2; }
+#pc { position:absolute; left:0; top:0; width:1080px; height:2400px; }
+#pc svg.path { position:absolute; left:0; top:0; width:1080px; height:2400px; }
+#pc svg.path path { fill:none; stroke:var(--ink); stroke-width:10; stroke-linecap:round; }
+#pc svg.path path.ghost { stroke:rgba(31,33,28,0.12); stroke-dasharray:4 22; }
+.nd { position:absolute; width:210px; height:210px; border-radius:50%; background:var(--y); box-shadow:0 24px 50px rgba(31,33,28,0.22); }
+.nd svg { position:absolute; left:50px; top:50px; width:110px; height:110px; }
+.nl { position:absolute; width:560px; }
+.nl .ix { font:800 32px/1 "Inter Tight"; letter-spacing:0.2em; color:#8a8b85; margin-bottom:12px; }
+.nl .nm { font:900 84px/0.92 "Inter Tight"; letter-spacing:-0.04em; text-transform:uppercase; }
+.nl.r { text-align:right; }
+#la { display:inline-block; margin-top:18px; background:var(--ink); color:var(--y); padding:12px 22px 10px; border-radius:14px; font:900 54px/1 "Inter Tight"; letter-spacing:0.02em; text-transform:uppercase; }
+/* S11 planned right */
+#s11k { top:200px; }
+#s11g { top:280px; font-size:132px; color:#fff; }
+/* S12 CTA */
+#s12k { top:140px; font-size:52px; }
+#num { position:absolute; left:70px; top:220px; width:940px; height:190px; border-radius:40px; background:var(--y); box-shadow:0 30px 60px rgba(31,33,28,0.22); }
+#numt { position:absolute; left:0; top:0; width:940px; height:190px; display:flex; align-items:center; justify-content:center; font:900 112px/1 "Inter Tight"; letter-spacing:-0.02em; font-variant-numeric:tabular-nums; }
+.dg { display:inline-block; height:130px; overflow:hidden; vertical-align:middle; }
+.dg .col { display:block; }
+.dg .col b { display:block; height:130px; line-height:130px; font-weight:900; }
+.gap { display:inline-block; width:40px; }
+#web { top:452px; font:800 46px/1 "Inter Tight"; letter-spacing:0.02em; }
+#webb { position:absolute; left:250px; top:512px; width:580px; height:10px; border-radius:5px; background:var(--y); transform-origin:0 50%; }
+#endlg { position:absolute; left:290px; top:1660px; width:500px; height:200px; border-radius:36px; background:#fff; box-shadow:0 30px 60px rgba(31,33,28,0.3); }
+#endlg img { position:absolute; left:50px; top:37px; width:400px; }
+/* S13 end card */
+#s13 { background:var(--y); }
+#s13lg { position:absolute; left:190px; top:560px; width:700px; }
+#s13k { top:860px; font-size:46px; }
+#num2 { position:absolute; left:70px; top:960px; width:940px; height:190px; border-radius:40px; background:var(--ink); color:var(--y); display:flex; align-items:center; justify-content:center; font:900 112px/1 "Inter Tight"; letter-spacing:-0.02em; }
+#s13w { top:1210px; font:800 46px/1 "Inter Tight"; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-width="1080" data-height="1920" data-duration="51">
+  <div id="bg" class="full"></div>
+
+  <!-- ===== BEHIND-PRESENTER LAYERS ===== -->
+  <div id="s1b" class="sc bk">
+    <div class="grid"></div>
+    <div class="ct kick" id="h1k"><span class="sp">Planning</span> <span class="sp">to</span> <span class="sp">start</span></div>
+    <div class="ct giant" id="h1g"><span class="sp">Your</span> <span class="sp">own</span></div>
+    <div class="ct kick" id="h2k"><span class="sp">Here's</span> <span class="sp">one</span> <span class="sp">most</span> <span class="sp">people</span></div>
+    <div class="ct giant" id="h2g"><span class="sp">Overlook</span></div>
+    <div id="h2line"></div>
+    <div id="hbubs"></div>
+  </div>
+  <div id="s11b" class="sc bk">
+    <div class="grid"></div>
+    <div class="ct kick" id="s11k"><span class="sp">Your</span> <span class="sp">laundry</span> <span class="sp">business</span></div>
+    <div class="ct giant" id="s11g"><span class="sp">Planned</span> <span class="sp">right</span></div>
+  </div>
+
+  <!-- ===== PRESENTER ===== -->
+  <div id="avw">
+    <video id="av1" class="clip" src="assets/media/seg1.webm" muted playsinline data-start="0" data-duration="5.2" data-track-index="1"></video>
+    <video id="av2" class="clip" src="assets/media/seg2.webm" muted playsinline data-start="41.5" data-duration="8.16" data-track-index="1"></video>
+  </div>
+
+  <!-- ===== FRONT LAYERS ===== -->
+  <div id="s1f" class="sc fr">
+    <div class="ct" style="top:1250px"><span class="tag" id="h_tag">Business?</span></div>
+    <div class="ct" style="top:1250px"><span class="tag yl" id="h_tag2">Laundry.</span></div>
+  </div>
+  <div id="s11f" class="sc fr"><div class="ct" style="top:1250px"><span class="tag" id="s11tag">From day one</span></div></div>
+  <div id="s12" class="sc fr">
+    <div class="ct kick" id="s12k"><span class="sp">Call</span> <span class="sp">Starfish</span> <span class="sp">today</span></div>
+    <div id="num"><div id="numt"></div></div>
+    <div class="ct" id="web">starfishlaundrymachines.com</div>
+    <div id="webb"></div>
+    <div id="endlg"><img src="assets/img/logo_black.png" alt="Starfish" /></div>
+  </div>
+
+  <!-- ===== FULL GRAPHIC SCENES ===== -->
+  <div id="s2" class="sc gs">
+    <div class="grid lt"></div>
+    <div class="ct kick" id="s2k"><span class="sp">Your</span> <span class="sp">customers</span></div>
+    <div class="ct giant" id="s2g"><span class="sp">Are</span> <span class="sp">everywhere</span></div>
+    <div class="cust" id="c1" style="left:80px;top:560px"><div class="ci"><svg class="ico" viewBox="0 0 100 100"><path d="M10 78 V30 M10 62 H90 V78 M22 52 V46 a7 7 0 0 1 7 -7 H44 a7 7 0 0 1 7 7 V52 M10 52 H90"/></svg></div><div class="cn">Hotels</div><div class="cx">01</div></div>
+    <div class="cust" id="c2" style="left:560px;top:560px"><div class="ci"><svg class="ico" viewBox="0 0 100 100"><path d="M38 14 H62 V38 H86 V62 H62 V86 H38 V62 H14 V38 H38 Z"/></svg></div><div class="cn">Hospitals</div><div class="cx">02</div></div>
+    <div class="cust" id="c3" style="left:80px;top:1110px"><div class="ci"><svg class="ico" viewBox="0 0 100 100"><path d="M18 12 V88 M82 12 V88 M18 42 H82 M18 76 H82 M28 34 H50 M28 68 H50"/></svg></div><div class="cn">Hostels</div><div class="cx">03</div></div>
+    <div class="cust" id="c4" style="left:560px;top:1110px"><div class="ci"><svg class="ico" viewBox="0 0 100 100"><path d="M24 30 a10 10 0 1 0 20 0 a10 10 0 1 0 -20 0 M58 36 a8 8 0 1 0 16 0 a8 8 0 1 0 -16 0 M14 86 C14 58 54 58 54 86 M54 86 C54 66 86 66 86 86"/></svg></div><div class="cn">Families</div><div class="cx">04</div></div>
+  </div>
+
+  <div id="s3" class="sc gs">
+    <div class="grid"></div>
+    <div class="ct kick" id="s3k"><span class="sp">Everyone</span> <span class="sp">needs</span></div>
+    <div class="ct giant" id="s3g1"><span class="sp">Clean</span></div>
+    <div class="ct giant" id="s3g2"><span class="sp">clothes</span></div>
+    <div id="week"></div>
+    <div class="ct" id="s3f"><span class="tag" id="s3tag">Every single day</span></div>
+  </div>
+
+  <div id="s4" class="sc gs">
+    <div class="ct kick" id="s4k"><span class="sp">And</span> <span class="sp">more</span> <span class="sp">of</span> <span class="sp">them</span></div>
+    <div class="ct giant" id="s4g"><span class="sp"><span class="hb">Pay</span></span> <span class="sp">for</span> <span class="sp">it</span></div>
+    <div id="chart">
+      <div class="bar" style="left:30px;height:150px"></div>
+      <div class="bar" style="left:190px;height:230px"></div>
+      <div class="bar" style="left:350px;height:320px"></div>
+      <div class="bar" style="left:510px;height:420px"></div>
+      <div class="bar yb" style="left:670px;height:540px"></div>
+      <div class="ax"></div>
+      <svg id="arr" viewBox="0 0 820 640"><path id="arrp" d="M40 470 L250 360 L400 400 L640 170 M560 160 H660 V260"/></svg>
+    </div>
+    <div class="ct" id="s4t"><span class="tag" id="s4tag">Someone else does it</span></div>
+  </div>
+
+  <div id="s5" class="sc gs">
+    <div class="grid lt"></div>
+    <svg id="warn" viewBox="0 0 100 100"><path id="warnp" d="M50 8 L94 88 H6 Z M50 36 V60 M50 73 V74"/></svg>
+    <div class="ct kick" id="s5k"><span class="sp">But</span> <span class="sp">this</span> <span class="sp">is</span> <span class="sp">where</span></div>
+    <div class="ct giant" id="s5g1"><span class="sp">New</span> <span class="sp">owners</span></div>
+    <div class="ct giant" id="s5g2" style="position:absolute"><span class="sp">Go</span> <span class="sp">wrong</span></div>
+    <div class="vig"></div>
+  </div>
+
+  <div id="s6" class="sc gs">
+    <div class="mrow" id="m1" style="top:200px"><div class="mx"><svg viewBox="0 0 100 100"><path d="M20 20 L80 80 M80 20 L20 80"/></svg></div><div class="mi">Mistake 01 · Wrong</div><div class="mw">Machines</div></div>
+    <div class="mrow" id="m2" style="top:450px"><div class="mx"><svg viewBox="0 0 100 100"><path d="M20 20 L80 80 M80 20 L20 80"/></svg></div><div class="mi">Mistake 02 · Wrong</div><div class="mw">Budget</div></div>
+    <div class="ct kick" id="s6k"><span class="sp">A</span> <span class="sp">plant</span> <span class="sp">that</span> <span class="sp">eats</span></div>
+    <div class="gauge" id="g1">
+      <svg viewBox="0 0 440 300"><path class="gtrack" d="M60 250 A160 160 0 0 1 380 250"/><path class="gfill" id="gf1" d="M60 250 A160 160 0 0 1 380 250"/><line class="gneedle" id="gn1" x1="220" y1="250" x2="220" y2="120"/><circle cx="220" cy="250" r="20" fill="#1F211C"/></svg>
+      <div class="gt">Water</div><div class="gs2">Running cost</div>
+    </div>
+    <div class="gauge" id="g2">
+      <svg viewBox="0 0 440 300"><path class="gtrack" d="M60 250 A160 160 0 0 1 380 250"/><path class="gfill" id="gf2" d="M60 250 A160 160 0 0 1 380 250"/><line class="gneedle" id="gn2" x1="220" y1="250" x2="220" y2="120"/><circle cx="220" cy="250" r="20" fill="#1F211C"/></svg>
+      <div class="gt">Power</div><div class="gs2">Running cost</div>
+    </div>
+    <div class="ct" id="s6t"><span class="tag yl" id="s6tag">Mistake 03</span></div>
+  </div>
+
+  <div id="s7" class="sc gs">
+    <div class="grid lt"></div>
+    <div class="ring"></div><div class="ring"></div><div class="ring"></div>
+    <div id="lgw"><img src="assets/img/logo_white.png" alt="Starfish" /><div class="sh"><i></i></div></div>
+    <div class="ct kick" id="s7fx"><span class="sp">Fixes</span> <span class="sp">that</span></div>
+    <div class="ct kick" id="s7k"><span class="sp">Before</span> <span class="sp">you</span> <span class="sp">buy</span></div>
+    <div id="wm"><svg class="ico" viewBox="0 0 100 100"><path d="M18 8 H82 V92 H18 Z M18 26 H82 M28 17 H40 M50 59 m-21 0 a21 21 0 1 0 42 0 a21 21 0 1 0 -42 0 M38 62 C44 56 50 66 58 58"/></svg></div>
+    <div class="ct" id="s7t"><span class="tag yl" id="s7tag">A single machine</span></div>
+    <div class="vig"></div>
+  </div>
+
+  <div id="s8" class="sc gs">
+    <div class="grid"></div>
+    <div id="s8bubs"></div>
+    <div class="ct" id="n18">0</div>
+    <div class="ct" id="s8tag"><span class="tag" id="s8t">Years</span></div>
+    <div class="ct kick" id="s8k"><span class="sp">In</span> <span class="sp">laundry</span></div>
+  </div>
+
+  <div id="s9" class="sc gs">
+    <div class="ct kick" id="s9k"><span class="sp">Choose</span> <span class="sp">the</span> <span class="sp">right</span></div>
+    <div class="ct giant" id="s9g"><span class="sp"><span class="hb">Model</span></span></div>
+    <div class="md" id="md1"><div class="pic"><img src="assets/img/laund.png" alt="" /></div><div class="ix">01 / 03</div><div class="nm">Laundro-<br/>mat</div></div>
+    <div class="md" id="md2"><div class="pic"><img src="assets/img/dry.png" alt="" /></div><div class="ix">02 / 03</div><div class="nm">Dry<br/>cleaning</div></div>
+    <div class="md" id="md3"><div class="pic"><img src="assets/img/wet.png" alt="" /></div><div class="ix">03 / 03</div><div class="nm">Commercial<br/>plant</div></div>
+    <div class="ct" id="s9t"><span class="tag" id="s9tag">Sized for you</span></div>
+  </div>
+
+  <div id="s10" class="sc gs">
+    <div id="s10h" class="kick" style="font-size:44px">Then we</div>
+    <div id="pc">
+      <svg class="path" viewBox="0 0 1080 2400">
+        <path class="ghost" d="M305 565 C305 820 785 810 785 1065 C785 1320 305 1310 305 1565"/>
+        <path id="pth" d="M305 565 C305 820 785 810 785 1065 C785 1320 305 1310 305 1565"/>
+      </svg>
+      <div class="nd" id="nd1" style="left:200px;top:460px"><svg class="ico" viewBox="0 0 100 100"><circle cx="50" cy="50" r="36"/><path d="M36 34 H64 M36 46 H64 M42 34 C62 34 62 58 42 58 L62 72"/></svg></div>
+      <div class="nl" id="nl1" style="left:450px;top:470px"><div class="ix">01</div><div class="nm">Plan your budget</div></div>
+      <div class="nd" id="nd2" style="left:680px;top:960px"><svg class="ico" viewBox="0 0 100 100"><path d="M10 86 V46 L32 58 V46 L54 58 V46 L72 56 V16 H86 V86 Z M24 72 H34 M46 72 H56"/></svg></div>
+      <div class="nl r" id="nl2" style="left:70px;top:970px"><div class="ix">02</div><div class="nm">Set up your plant</div></div>
+      <div class="nd" id="nd3" style="left:200px;top:1460px"><svg class="ico" viewBox="0 0 100 100"><path d="M66 14 a20 20 0 0 0 -18 28 L16 74 a8 8 0 0 0 11 11 L59 53 a20 20 0 0 0 27 -19 L74 46 L61 40 L55 27 Z"/></svg></div>
+      <div class="nl" id="nl3" style="left:450px;top:1470px"><div class="ix">03</div><div class="nm">Keep it serviced</div><div id="la">Long after</div></div>
+    </div>
+  </div>
+
+  <div id="s13" class="sc gs">
+    <div class="grid"></div>
+    <img id="s13lg" src="assets/img/logo_black.png" alt="Starfish" />
+    <div class="ct kick" id="s13k">Plan your laundry business</div>
+    <div id="num2">93457 57898</div>
+    <div class="ct" id="s13w">starfishlaundrymachines.com</div>
+  </div>
+
+  <div id="wy" class="wipe"></div>
+  <div id="wk" class="wipe"></div>
+  <div id="flash"></div>
+  <div id="grainw"><div id="grain"></div></div>
+</div>
+
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+const IR = { immediateRender: false };
+const Y = "#F6D200", INK = "#1F211C";
+const END = 51;
+
+/* ---------- DOM helpers ---------- */
+function split(el){
+  const nodes = [...el.childNodes]; el.innerHTML = "";
+  nodes.forEach(n => {
+    if (n.nodeType === 3) {
+      [...n.textContent].forEach(c => { const s = document.createElement("span"); s.className = "ch"; s.textContent = c === " " ? " " : c; el.appendChild(s); });
+    } else { n.classList.add("ch"); el.appendChild(n); }
+  });
+}
+document.querySelectorAll(".sp").forEach(split);
+
+function addBubs(id, list, cls) {
+  const host = document.getElementById(id);
+  list.forEach(b => { const d = document.createElement("div"); d.className = "bub" + (cls ? " " + cls : ""); d.style.cssText = `left:${b[0]}px;top:${b[1]}px;width:${b[2]}px;height:${b[2]}px`; host.appendChild(d); });
+}
+addBubs("hbubs", [[120,1500,70],[900,1420,96],[220,1720,44],[800,1700,60],[60,1180,36],[990,1240,48],[430,1820,30],[660,1600,54]]);
+addBubs("s8bubs", [[120,1500,70],[900,1420,96],[220,1720,44],[800,1700,60],[60,1300,36],[990,1340,48],[430,1820,30],[660,1600,54],[300,1450,40]]);
+
+// week cells
+const week = document.getElementById("week");
+"MTWTFSS".split("").forEach((c, i) => { const d = document.createElement("div"); d.className = "d"; d.style.left = (i * 134) + "px"; d.innerHTML = `<b>${c}</b><svg viewBox="0 0 44 44"><path d="M10 23 L18 31 L34 14"/></svg>`; week.appendChild(d); });
+
+// phone number rolling digits
+const numt = document.getElementById("numt");
+const NUM = "93457 57898";
+const DIGT = [46.48, 46.72, 46.96, 47.52, 47.84, 0, 48.36, 48.64, 48.96, 49.24, 49.48];
+NUM.split("").forEach((c, i) => {
+  if (c === " ") { const g = document.createElement("span"); g.className = "gap"; numt.appendChild(g); return; }
+  const s = document.createElement("span"); s.className = "dg"; s.id = "dg" + i;
+  let col = "";
+  for (let k = 0; k < 7; k++) col += `<b>${(+c + 3 + k * 7) % 10}</b>`;
+  col += `<b>${c}</b>`;
+  s.innerHTML = `<span class="col">${col}</span>`; numt.appendChild(s);
+});
+
+/* ---------- timeline helpers ---------- */
+function show(sel, a, b) { tl.set(sel, { autoAlpha: 1 }, a); if (b != null) tl.set(sel, { autoAlpha: 0 }, b); }
+function rise(sel, t, st = 0.03, d = 0.7) { tl.fromTo(sel + " .ch", { yPercent: 115 }, { yPercent: 0, stagger: st, duration: d, ease: "expo.out", ...IR }, t); }
+function riseW(sel, times, d = 0.6) { // word-by-word on the spoken word
+  document.querySelectorAll(sel + " > .sp").forEach((sp, i) => {
+    tl.fromTo(sp.querySelectorAll(".ch"), { yPercent: 115 }, { yPercent: 0, stagger: 0.02, duration: d, ease: "expo.out", ...IR }, times[Math.min(i, times.length - 1)]);
+  });
+}
+function sink(sel, t, st = 0.012) { tl.to(sel + " .ch", { yPercent: -115, stagger: st, duration: 0.3, ease: "power3.in", ...IR }, t); }
+function push(a, b, s0 = 1.0, s1 = 1.05, y0 = 0, y1 = -20) { tl.fromTo("#avw", { scale: s0, y: y0 }, { scale: s1, y: y1, duration: b - a, ease: "none", ...IR }, a); }
+function punch(a, b, s0 = 1.12, y0 = 0) {
+  tl.fromTo("#avw", { scale: s0, y: y0 }, { scale: 1.0, y: 0, duration: 0.55, ease: "expo.out", ...IR }, a);
+  push(a + 0.55, b, 1.0, 1.035, 0, -14);
+}
+function wipe(sel, t, up = true) {
+  tl.fromTo(sel, { yPercent: up ? 100 : -100 }, { yPercent: 0, duration: 0.17, ease: "power3.in", ...IR }, t - 0.17);
+  tl.to(sel, { yPercent: up ? -100 : 100, duration: 0.24, ease: "power3.out", ...IR }, t + 0.02);
+}
+function pop(sel, t, r = -3) { tl.fromTo(sel, { scale: 0, rotation: -8 }, { scale: 1, rotation: r, duration: 0.5, ease: "back.out(2.2)", ...IR }, t); }
+function flash(t, o = 0.7) { tl.fromTo("#flash", { opacity: o }, { opacity: 0, duration: 0.35, ease: "power2.out", ...IR }, t); }
+function shake(sel, t, amp = 16) { tl.fromTo(sel, { x: amp }, { x: 0, duration: 0.4, ease: "elastic.out(1.2,0.25)", ...IR }, t); }
+function bg(c, t) { tl.set("#bg", { backgroundColor: c }, t); }
+
+/* ---------- initial states ---------- */
+gsap.set(".sc", { autoAlpha: 0 });
+gsap.set(".sp .ch", { yPercent: 115 });
+gsap.set(".wipe", { yPercent: 100 });
+gsap.set("#avw", { transformOrigin: "50% 42%" });
+gsap.set(".tag", { scale: 0 });
+gsap.set("#h2line", { scaleX: 0 });
+gsap.set(".bub", { opacity: 0 });
+gsap.set(".ico path, .ico circle", { strokeDasharray: 400, strokeDashoffset: 400 });
+gsap.set(".cust", { scale: 0, rotation: -6, transformOrigin: "50% 50%" });
+gsap.set("#week .d", { rotationX: -100, transformPerspective: 700, transformOrigin: "50% 0%", opacity: 0 });
+gsap.set("#week .d svg path", { strokeDasharray: 40, strokeDashoffset: 40 });
+gsap.set("#chart .bar", { scaleY: 0 });
+gsap.set("#chart .ax", { scaleX: 0, transformOrigin: "0 50%" });
+gsap.set("#arrp", { strokeDasharray: 1100, strokeDashoffset: 1100 });
+gsap.set("#warnp", { strokeDasharray: 400, strokeDashoffset: 400 });
+gsap.set("#warn", { transformOrigin: "50% 50%" });
+gsap.set(".mrow", { x: -1100 });
+gsap.set(".mrow .mx", { scale: 0, rotation: -90, transformOrigin: "50% 50%" });
+gsap.set(".gauge", { opacity: 0, y: 60 });
+gsap.set(".gfill", { strokeDasharray: 503, strokeDashoffset: 503 });
+gsap.set(".gneedle", { rotation: -90, svgOrigin: "220 250" });
+gsap.set("#s7 .ring", { scale: 0, opacity: 1 });
+gsap.set("#lgw", { scale: 0.55, opacity: 0, transformOrigin: "50% 50%" });
+gsap.set("#wm", { scale: 0 });
+gsap.set("#n18", { opacity: 0 });
+gsap.set(".md", { x: 900, rotation: 8, transformOrigin: "50% 100%" });
+gsap.set("#pth", { strokeDasharray: 1500, strokeDashoffset: 1500 });
+gsap.set(".nd", { scale: 0 });
+gsap.set(".nl", { opacity: 0, y: 40 });
+gsap.set("#la", { scale: 0, transformOrigin: "0% 50%" });
+gsap.set("#s10h", { opacity: 0 });
+gsap.set("#num", { scaleX: 0, transformOrigin: "50% 50%" });
+gsap.set(".dg", { opacity: 0 });
+gsap.set("#web", { opacity: 0, y: 24 });
+gsap.set("#webb", { scaleX: 0 });
+gsap.set("#endlg", { y: 320 });
+gsap.set("#s13lg, #s13k, #num2, #s13w", { opacity: 0, y: 40 });
+
+/* ---------- grain ---------- */
+const gp = { p: 0 }; const gEl = document.getElementById("grain");
+tl.to(gp, { p: 1, duration: END, ease: "none", onUpdate() { const f = Math.floor(gp.p * END * 15); gEl.style.transform = `translate(${(f * 37) % 60 - 30}px, ${(f * 53) % 80 - 40}px)`; } }, 0);
+
+/* ================= S1 HOOK 0 - 5.18 (presenter, yellow) ================= */
+bg(Y, 0);
+show("#s1b", 0, 5.3); show("#s1f", 0, 5.3);
+tl.fromTo("#avw", { scale: 1.2, y: 40 }, { scale: 1.0, y: 0, duration: 1.0, ease: "expo.out", ...IR }, 0);
+push(1.0, 4.48, 1.0, 1.04, 0, -14);
+tl.fromTo(".grid", { backgroundPosition: "0px 0px" }, { backgroundPosition: "0px -160px", duration: 5.3, ease: "none", ...IR }, 0);
+riseW("#h1k", [0.0, 0.36, 0.48]);
+riseW("#h1g", [0.72, 0.88], 0.7);
+pop("#h_tag", 1.04);
+tl.to("#h_tag", { scale: 1.07, duration: 0.12, yoyo: true, repeat: 1, ease: "power1.inOut" }, 1.6);
+sink("#h1k", 1.85); sink("#h1g", 1.88, 0.02);
+tl.to("#h_tag", { scale: 0, rotation: 8, duration: 0.3, ease: "back.in(2)" }, 1.9);
+riseW("#h2k", [2.0, 2.4, 2.72, 3.04]);
+rise("#h2g", 3.36, 0.035, 0.7);
+tl.to("#h2line", { scaleX: 1, duration: 0.35, ease: "power3.out" }, 3.95);
+sink("#h2k", 4.3); sink("#h2g", 4.32, 0.02);
+tl.to("#h2line", { scaleX: 0, transformOrigin: "100% 50%", duration: 0.25, ease: "power3.in" }, 4.3);
+// LAUNDRY.
+punch(4.48, 5.18, 1.14, 20);
+pop("#h_tag2", 4.48, -2);
+tl.fromTo("#h_tag2", { y: 0 }, { y: -10, duration: 0.6, ease: "none", ...IR }, 4.6);
+document.querySelectorAll("#hbubs .bub").forEach((b, i) => {
+  tl.fromTo(b, { y: 200, opacity: 0, scale: 0.4 }, { y: -500 - (i % 4) * 90, opacity: 0.95, scale: 1, duration: 1.0, ease: "power1.out", ...IR }, 4.5 + (i % 5) * 0.05);
+});
+
+/* ================= S2 CUSTOMERS 5.18 - 9.75 (ink) ================= */
+show("#s2", 5.0, 9.9);
+tl.fromTo("#s2", { clipPath: "circle(0% at 50% 70%)" }, { clipPath: "circle(150% at 50% 70%)", duration: 0.4, ease: "power3.in", ...IR }, 5.0);
+riseW("#s2k", [5.3, 5.36]);
+rise("#s2g", 5.42, 0.025, 0.7);
+[["#c1", 5.6], ["#c2", 6.48], ["#c3", 7.44], ["#c4", 8.4]].forEach(([id, t], i) => {
+  tl.to(id, { scale: 1, rotation: [-3, 2, 2, -2][i], duration: 0.55, ease: "back.out(1.8)" }, t - 0.1);
+  tl.to(id + " .ico path", { strokeDashoffset: 0, duration: 0.6, ease: "power2.out" }, t);
+  tl.fromTo(id + " .ci", { scale: 0.6 }, { scale: 1, duration: 0.5, ease: "back.out(3)", ...IR }, t);
+});
+tl.fromTo("#s2 .cust", { y: 0 }, { y: -30, duration: 4, ease: "none", ...IR }, 5.6);
+tl.to("#s2 .cust", { scale: 0, rotation: 12, stagger: 0.04, duration: 0.3, ease: "back.in(2)" }, 9.45);
+sink("#s2k", 9.4); sink("#s2g", 9.42, 0.01);
+
+/* ================= S3 EVERY DAY 9.75 - 13.55 (yellow) ================= */
+show("#s3", 9.7, 13.6);
+wipe("#wy", 9.75);
+riseW("#s3k", [9.84, 10.4]);
+rise("#s3g1", 10.72, 0.035, 0.7);
+rise("#s3g2", 11.04, 0.035, 0.7);
+document.querySelectorAll("#week .d").forEach((d, i) => {
+  const t = 11.84 + i * 0.17;
+  tl.to(d, { rotationX: 0, opacity: 1, duration: 0.45, ease: "back.out(1.6)" }, t);
+  tl.to(d.querySelector("path"), { strokeDashoffset: 0, duration: 0.25, ease: "power2.out" }, t + 0.25);
+});
+pop("#s3tag", 12.4, -2);
+tl.to("#week .d", { y: -16, duration: 0.14, yoyo: true, repeat: 1, stagger: 0.03, ease: "power1.inOut" }, 12.8);
+tl.to("#s3tag", { scale: 1.07, duration: 0.12, yoyo: true, repeat: 1 }, 12.8);
+tl.to("#s3 .ct, #week", { y: -120, opacity: 0, duration: 0.3, ease: "power3.in" }, 13.3);
+
+/* ================= S4 PAY FOR IT 13.55 - 16.5 (white) ================= */
+show("#s4", 13.5, 16.55);
+tl.fromTo("#s4", { clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0% 0 0 0)", duration: 0.3, ease: "power3.out", ...IR }, 13.5);
+riseW("#s4k", [13.68, 13.92, 14.12, 14.24]);
+riseW("#s4g", [14.72, 14.96, 15.1], 0.65);
+tl.to("#chart .ax", { scaleX: 1, duration: 0.5, ease: "expo.out" }, 13.75);
+tl.to("#chart .bar", { scaleY: 1, stagger: 0.22, duration: 0.6, ease: "back.out(1.6)" }, 13.9);
+tl.to("#arrp", { strokeDashoffset: 0, duration: 1.0, ease: "power2.inOut" }, 14.6);
+pop("#s4tag", 15.36, -2);
+tl.fromTo("#chart", { y: 0 }, { y: -20, duration: 2.6, ease: "none", ...IR }, 13.9);
+
+/* ================= S5 GO WRONG 16.5 - 19.35 (ink) ================= */
+show("#s5", 16.5, 19.4);
+wipe("#wk", 16.55, false);
+tl.to("#warnp", { strokeDashoffset: 0, duration: 0.7, ease: "power2.out" }, 16.64);
+tl.fromTo("#warn", { scale: 0.6, rotation: -10 }, { scale: 1, rotation: 0, duration: 0.6, ease: "back.out(2)", ...IR }, 16.64);
+riseW("#s5k", [16.64, 16.88, 17.2, 17.36]);
+riseW("#s5g1", [17.68, 17.92], 0.65);
+riseW("#s5g2", [18.32, 18.56], 0.55);
+flash(18.56, 0.55);
+shake("#s5g2", 18.56, 30); shake("#warn", 18.56, 24);
+tl.fromTo("#warn", { rotation: -6 }, { rotation: 0, duration: 0.5, ease: "elastic.out(1.4,0.25)", ...IR }, 18.56);
+tl.fromTo("#s5g2", { skewX: -14 }, { skewX: 0, duration: 0.3, ease: "power3.out", ...IR }, 18.56);
+tl.to("#s5 .ct, #warn", { scale: 1.6, opacity: 0, duration: 0.3, ease: "power3.in" }, 19.12);
+
+/* ================= S6 MISTAKES 19.35 - 24.45 (white) ================= */
+show("#s6", 19.3, 24.5);
+tl.fromTo("#s6", { clipPath: "circle(0% at 50% 50%)" }, { clipPath: "circle(150% at 50% 50%)", duration: 0.35, ease: "power3.in", ...IR }, 19.12);
+[["#m1", 19.44], ["#m2", 20.56]].forEach(([id, t]) => {
+  tl.to(id, { x: 0, duration: 0.5, ease: "expo.out" }, t - 0.12);
+  tl.to(id + " .mx", { scale: 1, rotation: 0, duration: 0.45, ease: "back.out(2.6)" }, t + 0.24);
+  shake(id, t + 0.3, 14);
+});
+riseW("#s6k", [21.68, 21.84, 22.24, 22.36]);
+[["#g1", "#gf1", "#gn1", 22.72], ["#g2", "#gf2", "#gn2", 23.52]].forEach(([g, f, n, t]) => {
+  tl.to(g, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, t - 0.2);
+  tl.to(f, { strokeDashoffset: 0, duration: 0.7, ease: "power2.in" }, t);
+  tl.to(n, { rotation: 88, duration: 0.7, ease: "power2.in" }, t);
+  tl.to(n, { rotation: 80, duration: 0.08, yoyo: true, repeat: 5, ease: "none" }, t + 0.7);
+});
+pop("#s6tag", 22.3, -2);
+tl.to("#s6 .mrow", { x: 1100, stagger: 0.05, duration: 0.35, ease: "power3.in" }, 24.1);
+tl.to("#s6 .gauge, #s6 .ct", { y: 200, opacity: 0, duration: 0.3, ease: "power3.in" }, 24.12);
+
+/* ================= S7 STARFISH FIXES 24.45 - 28.3 (ink) ================= */
+show("#s7", 24.4, 28.35);
+wipe("#wy", 24.45);
+document.querySelectorAll("#s7 .ring").forEach((r, i) => {
+  tl.fromTo(r, { scale: 0, opacity: 1 }, { scale: 2.6, opacity: 0, duration: 1.4, ease: "power2.out", ...IR }, 24.56 + i * 0.16);
+});
+tl.to("#lgw", { scale: 1, opacity: 1, duration: 0.7, ease: "expo.out" }, 24.56);
+tl.fromTo("#lgw .sh i", { x: 0 }, { x: 1200, duration: 0.9, ease: "power2.inOut", ...IR }, 24.8);
+riseW("#s7fx", [25.2, 25.68]);
+tl.to("#lgw", { y: -560, scale: 0.6, duration: 0.6, ease: "expo.inOut" }, 25.75);
+tl.to("#s7fx", { opacity: 0, y: -40, duration: 0.25, ease: "power3.in" }, 26.0);
+riseW("#s7k", [25.92, 26.4, 26.56]);
+tl.to("#wm", { scale: 1, duration: 0.5, ease: "back.out(2)" }, 26.4);
+tl.to("#wm .ico path", { strokeDashoffset: 0, duration: 0.8, ease: "power2.out" }, 26.5);
+tl.fromTo("#wm svg", { rotation: 0 }, { rotation: 0, duration: 0.1, ...IR }, 26.5);
+pop("#s7tag", 27.04, -2);
+tl.to("#wm", { rotation: 6, duration: 0.08, yoyo: true, repeat: 5, ease: "none" }, 27.5);
+tl.to("#s7 #wm, #s7 .ct, #lgw", { scale: 0, opacity: 0, duration: 0.3, ease: "back.in(2)" }, 28.05);
+
+/* ================= S8 18 YEARS 28.3 - 30.5 (yellow) ================= */
+show("#s8", 28.3, 30.55);
+tl.fromTo("#s8", { clipPath: "circle(0% at 50% 50%)" }, { clipPath: "circle(150% at 50% 50%)", duration: 0.35, ease: "power3.in", ...IR }, 28.1);
+tl.to("#n18", { opacity: 1, duration: 0.1 }, 28.4);
+const c18 = { v: 0 }; const n18 = document.getElementById("n18");
+tl.fromTo(c18, { v: 0 }, { v: 18, duration: 0.55, ease: "power2.out", onUpdate() { n18.textContent = Math.round(c18.v); }, ...IR }, 28.45);
+tl.fromTo("#n18", { scale: 0.6 }, { scale: 1, duration: 0.7, ease: "back.out(1.8)", ...IR }, 28.45);
+pop("#s8t", 29.12, -3);
+riseW("#s8k", [29.48, 29.6]);
+document.querySelectorAll("#s8bubs .bub").forEach((b, i) => {
+  tl.fromTo(b, { y: 200, opacity: 0 }, { y: -700 - (i % 3) * 100, opacity: 0.9, duration: 1.8, ease: "power1.out", ...IR }, 28.5 + i * 0.08);
+});
+tl.to("#s8 .ct", { y: -200, opacity: 0, stagger: 0.04, duration: 0.3, ease: "power3.in" }, 30.25);
+
+/* ================= S9 CHOOSE MODEL 30.5 - 36.0 (white) ================= */
+show("#s9", 30.5, 36.05);
+wipe("#wk", 30.55);
+riseW("#s9k", [31.12, 31.4, 31.52]);
+rise("#s9g", 31.84, 0.04, 0.7);
+// cards
+tl.to("#md1", { x: 0, rotation: -2, duration: 0.55, ease: "expo.out" }, 32.4);
+tl.to("#md1", { x: -140, scale: 0.88, rotation: -6, duration: 0.5, ease: "expo.out" }, 33.2);
+tl.to("#md2", { x: 0, rotation: 2, duration: 0.55, ease: "expo.out" }, 33.2);
+tl.to("#md1", { x: -260, scale: 0.78, rotation: -10, duration: 0.5, ease: "expo.out" }, 34.45);
+tl.to("#md2", { x: -130, scale: 0.88, rotation: -5, duration: 0.5, ease: "expo.out" }, 34.45);
+tl.to("#md3", { x: 0, rotation: 0, duration: 0.55, ease: "expo.out" }, 34.45);
+// fan out
+tl.to("#md1", { x: -330, y: 120, scale: 0.5, rotation: -6, duration: 0.6, ease: "expo.inOut" }, 35.3);
+tl.to("#md2", { x: 0, y: 120, scale: 0.5, rotation: 0, duration: 0.6, ease: "expo.inOut" }, 35.3);
+tl.to("#md3", { x: 330, y: 120, scale: 0.5, rotation: 6, duration: 0.6, ease: "expo.inOut" }, 35.3);
+pop("#s9tag", 35.4, -2);
+tl.to("#s9 .md", { y: 1200, stagger: 0.04, duration: 0.3, ease: "power3.in" }, 35.85);
+sink("#s9k", 35.8); sink("#s9g", 35.82);
+
+/* ================= S10 PROCESS 36.0 - 41.5 (white) ================= */
+show("#s10", 36.0, 41.6);
+tl.to("#s10h", { opacity: 1, duration: 0.3 }, 36.16);
+tl.to("#pth", { strokeDashoffset: 1500, duration: 0.01 }, 36.0);
+tl.to("#nd1", { scale: 1, duration: 0.45, ease: "back.out(2.4)" }, 36.7);
+tl.to("#nd1 .ico path, #nd1 .ico circle", { strokeDashoffset: 0, duration: 0.6 }, 36.84);
+tl.to("#nl1", { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 36.84);
+tl.to("#pth", { strokeDashoffset: 750, duration: 0.8, ease: "power1.inOut" }, 37.0);
+tl.to("#nd2", { scale: 1, duration: 0.45, ease: "back.out(2.4)" }, 37.65);
+tl.to("#nd2 .ico path", { strokeDashoffset: 0, duration: 0.6 }, 37.76);
+tl.to("#nl2", { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 37.76);
+tl.to("#pc", { y: -500, duration: 1.4, ease: "power2.inOut" }, 37.9);
+tl.to("#s10h", { opacity: 0, duration: 0.25 }, 37.9);
+tl.to("#pth", { strokeDashoffset: 0, duration: 0.8, ease: "power1.inOut" }, 38.1);
+tl.to("#nd3", { scale: 1, duration: 0.45, ease: "back.out(2.4)" }, 38.85);
+tl.to("#nd3 .ico path", { strokeDashoffset: 0, duration: 0.6 }, 38.96);
+tl.to("#nl3", { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 38.96);
+tl.fromTo("#nd3", { rotation: 0 }, { rotation: 360, duration: 1.2, ease: "power2.inOut", ...IR }, 39.3);
+tl.to("#la", { scale: 1, duration: 0.45, ease: "back.out(2.6)" }, 40.24);
+tl.to("#la", { scale: 1.08, duration: 0.12, yoyo: true, repeat: 1 }, 40.7);
+tl.to("#pc", { y: -560, duration: 1.2, ease: "none" }, 39.3);
+
+/* ================= S11 PLANNED RIGHT 41.5 - 44.9 (presenter, yellow) ================= */
+show("#avw", 41.4); tl.set("#avw", { autoAlpha: 0 }, 5.3);
+bg(Y, 41.5);
+show("#s11b", 41.5, 44.9); show("#s11f", 41.5, 44.9);
+wipe("#wy", 41.5);
+punch(41.5, 44.9, 1.15, 30);
+riseW("#s11k", [41.6, 41.84, 42.4]);
+riseW("#s11g", [42.92, 43.36], 0.7);
+pop("#s11tag", 43.68, -3);
+tl.to("#s11tag", { scale: 1.07, duration: 0.12, yoyo: true, repeat: 1 }, 44.24);
+sink("#s11k", 44.7); sink("#s11g", 44.72, 0.02);
+tl.to("#s11tag", { scale: 0, duration: 0.25, ease: "back.in(2)" }, 44.7);
+
+/* ================= S12 CTA 44.9 - 49.75 (presenter, white) ================= */
+bg("#ffffff", 44.92);
+show("#s12", 44.9, 49.9);
+wipe("#wy", 44.92);
+push(44.92, 49.75, 1.0, 1.05, 0, -16);
+riseW("#s12k", [44.96, 45.2, 45.68]);
+tl.to("#num", { scaleX: 1, duration: 0.45, ease: "expo.out" }, 45.8);
+NUM.split("").forEach((c, i) => {
+  if (c === " ") return; const t = DIGT[i];
+  tl.set("#dg" + i, { opacity: 1 }, t - 0.32);
+  tl.fromTo(`#dg${i} .col`, { yPercent: 0 }, { yPercent: -87.5, duration: 0.34, ease: "power2.out", ...IR }, t - 0.32);
+  tl.fromTo("#dg" + i, { scale: 1.25 }, { scale: 1, duration: 0.25, ease: "back.out(3)", ...IR }, t);
+});
+tl.to("#endlg", { y: 0, duration: 0.7, ease: "expo.out" }, 45.4);
+tl.to("#web", { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 47.0);
+tl.to("#webb", { scaleX: 1, duration: 0.6, ease: "expo.out" }, 47.1);
+tl.fromTo("#num", { scale: 1 }, { scale: 1.04, duration: 0.15, yoyo: true, repeat: 1, ...IR }, 49.5);
+
+/* ================= S13 END CARD 49.75 - 51 (yellow) ================= */
+show("#s13", 49.7);
+wipe("#wk", 49.75);
+tl.to("#s13lg", { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 49.8);
+tl.to("#s13k", { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 49.9);
+tl.to("#num2", { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 50.0);
+tl.to("#s13w", { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 50.1);
+
+tl.set({}, {}, END);
+})();
+</script>
+</body>
+</html>

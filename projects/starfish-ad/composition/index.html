@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Inter Tight"; src: url("assets/fonts/InterTight.ttf") format("truetype"); font-weight: 100 900; font-display: block; }
+:root { --y:#F6D200; --ink:#1F211C; --w:#ffffff; --g:#9a9b95; }
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:#fff; }
+#root { position:relative; width:1080px; height:1920px; overflow:hidden; font-family:"Inter Tight", sans-serif; background:#fff; color:var(--ink); }
+.abs { position:absolute; }
+.full { position:absolute; left:0; top:0; width:1080px; height:1920px; }
+.full video { position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; }
+.hide { opacity:0; }
+/* presenter */
+#avw { position:absolute; left:0; top:0; width:1080px; height:1920px; transform-origin:50% 38%; }
+#av { position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; }
+/* text */
+.ct { position:absolute; left:60px; width:960px; text-align:center; }
+.k { font:800 64px/1 "Inter Tight"; letter-spacing:-0.02em; text-transform:uppercase; }
+.h { font:900 128px/0.92 "Inter Tight"; letter-spacing:-0.045em; text-transform:uppercase; }
+.wd { display:inline-block; }
+.ln { display:block; overflow:hidden; padding:0.04em 0.06em; }
+.ln > span { display:inline-block; }
+.hl { position:relative; display:inline-block; padding:0 0.14em; }
+.hl > i { position:absolute; left:0; right:0; top:0.06em; bottom:0.02em; background:var(--y); transform-origin:0 50%; z-index:0; }
+.hl > b { position:relative; z-index:1; font-weight:inherit; }
+.ub { position:absolute; height:16px; background:var(--y); transform-origin:0 50%; }
+.pill { display:inline-block; background:var(--y); color:var(--ink); font:800 34px/1 "Inter Tight"; letter-spacing:0.12em; text-transform:uppercase; padding:14px 22px 13px; border-radius:999px; }
+.shadeT { position:absolute; left:0; top:0; width:1080px; height:900px; background:linear-gradient(to bottom, rgba(10,11,9,0.78) 0%, rgba(10,11,9,0.42) 45%, rgba(10,11,9,0) 100%); }
+.shadeB { position:absolute; left:0; bottom:0; width:1080px; height:800px; background:linear-gradient(to top, rgba(10,11,9,0.75) 0%, rgba(10,11,9,0) 100%); }
+.wt { color:#fff; }
+.yt { color:var(--y); }
+/* b-roll label */
+.lab { position:absolute; left:80px; top:250px; width:920px; }
+.lab .kk { font:700 46px/1 "Inter Tight"; letter-spacing:0.16em; color:#fff; text-transform:uppercase; margin-bottom:18px; display:flex; align-items:center; gap:18px; }
+.lab .kk .n { background:var(--y); color:var(--ink); border-radius:10px; padding:8px 12px 7px; font:800 32px/1 "Inter Tight"; letter-spacing:0.04em; }
+.lab .big { font:900 150px/0.9 "Inter Tight"; letter-spacing:-0.045em; color:#fff; text-transform:uppercase; }
+.lab .bar { width:240px; height:16px; background:var(--y); margin-top:26px; transform-origin:0 50%; }
+/* wash dry press */
+.stamp { position:absolute; left:0; width:1080px; top:760px; text-align:center; font:900 200px/0.9 "Inter Tight"; letter-spacing:-0.05em; color:#fff; text-transform:uppercase; text-shadow:0 18px 60px rgba(0,0,0,0.45); }
+.stamp .dot { color:var(--y); }
+#steps3 { position:absolute; left:140px; top:1300px; width:800px; height:70px; }
+#steps3 .tr { position:absolute; left:35px; right:35px; top:31px; height:8px; background:rgba(255,255,255,0.35); border-radius:4px; }
+#steps3 .fill { position:absolute; left:35px; top:31px; height:8px; width:730px; background:var(--y); border-radius:4px; transform-origin:0 50%; transform:scaleX(0); }
+#steps3 .s { position:absolute; top:0; width:70px; height:70px; border-radius:50%; background:rgba(255,255,255,0.35); border:6px solid rgba(255,255,255,0); }
+#steps3 .s.on { background:var(--y); }
+#steps3 .t { position:absolute; top:92px; width:220px; margin-left:-75px; text-align:center; font:800 30px/1 "Inter Tight"; letter-spacing:0.14em; color:#fff; }
+/* week */
+#week { position:absolute; left:120px; top:470px; width:840px; display:flex; justify-content:space-between; }
+#week .d { width:96px; height:96px; border-radius:50%; border:5px solid var(--ink); display:flex; align-items:center; justify-content:center; font:800 36px/1 "Inter Tight"; color:var(--ink); }
+#week .d.on { background:var(--y); border-color:var(--y); }
+/* 18 years */
+#yrs { position:absolute; left:0; width:1080px; top:0; height:620px; }
+#yrs .c { position:absolute; left:360px; top:80px; width:360px; height:360px; border-radius:50%; background:var(--y); }
+#yrs .n { position:absolute; left:0; width:1080px; top:118px; text-align:center; font:900 320px/0.86 "Inter Tight"; letter-spacing:-0.05em; color:var(--ink); font-variant-numeric:tabular-nums; }
+#yrs .y { position:absolute; left:0; width:1080px; top:468px; text-align:center; font:900 72px/1 "Inter Tight"; letter-spacing:0.14em; color:var(--ink); }
+/* logo scene */
+#lg { background:var(--y); }
+#lg img { position:absolute; left:120px; top:780px; width:840px; }
+#lg .sh { position:absolute; left:120px; top:780px; width:840px; height:294px; overflow:hidden; -webkit-mask-image:url(assets/img/logo_black.png); mask-image:url(assets/img/logo_black.png); -webkit-mask-size:840px 294px; mask-size:840px 294px; }
+#lg .sh i { position:absolute; top:0; left:-300px; width:200px; height:294px; background:linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.9) 50%, rgba(255,255,255,0) 100%); transform:skewX(-20deg); }
+#lg .tg { position:absolute; left:0; width:1080px; top:1150px; text-align:center; text-transform:uppercase; font:800 40px/1 "Inter Tight"; letter-spacing:0.3em; color:var(--ink); }
+/* categories */
+#cat { background:#fff; }
+#cat .blob { position:absolute; left:140px; top:640px; width:800px; height:800px; border-radius:50%; background:var(--y); }
+#cat .item { position:absolute; left:0; top:0; width:1080px; height:1920px; opacity:0; }
+#cat .item .ix { position:absolute; left:80px; top:210px; font:800 34px/1 "Inter Tight"; letter-spacing:0.12em; color:var(--ink); }
+#cat .item .ix b { background:var(--ink); color:var(--y); border-radius:10px; padding:8px 12px 7px; margin-right:14px; }
+#cat .item .nm { position:absolute; left:80px; top:285px; font:900 128px/0.9 "Inter Tight"; letter-spacing:-0.045em; color:var(--ink); text-transform:uppercase; }
+#cat .item .pic { position:absolute; left:140px; top:620px; width:800px; height:860px; display:flex; align-items:flex-end; justify-content:center; }
+#cat .item .pic img { max-width:800px; max-height:860px; filter:drop-shadow(0 30px 40px rgba(31,33,28,0.28)); }
+#cat .item .vid { position:absolute; left:190px; top:640px; width:700px; height:840px; border-radius:40px; overflow:hidden; box-shadow:0 30px 60px rgba(31,33,28,0.3); }
+#cat .item .vid video { position:absolute; left:0; top:0; width:700px; height:840px; object-fit:cover; }
+#catbar { position:absolute; left:80px; top:1540px; width:920px; display:flex; gap:14px; }
+#catbar span { flex:1; height:10px; border-radius:5px; background:#e7e7e2; overflow:hidden; position:relative; }
+#catbar span i { position:absolute; inset:0; background:var(--ink); transform-origin:0 50%; transform:scaleX(0); }
+#catlogo { position:absolute; left:780px; top:196px; width:220px; }
+/* one complete setup */
+#setup .row { position:absolute; left:70px; top:430px; width:940px; height:170px; display:flex; justify-content:space-between; align-items:flex-end; }
+#setup .row .m { width:170px; height:170px; border-radius:30px; background:var(--y); display:flex; align-items:flex-end; justify-content:center; overflow:hidden; }
+#setup .row .m img { max-width:140px; max-height:150px; margin-bottom:8px; }
+/* process */
+#proc { background:var(--ink); }
+#proc video { opacity:0.28; }
+#proc .hd { position:absolute; left:80px; top:200px; }
+#proc .hd .kk { font:800 36px/1 "Inter Tight"; letter-spacing:0.18em; color:var(--y); }
+#proc .hd .tt { font:900 100px/0.95 "Inter Tight"; letter-spacing:-0.04em; color:#fff; margin-top:14px; text-transform:uppercase; }
+#proc .line { position:absolute; left:134px; top:600px; width:8px; height:780px; background:rgba(255,255,255,0.18); border-radius:4px; }
+#proc .line i { position:absolute; left:0; top:0; width:8px; height:780px; background:var(--y); border-radius:4px; transform-origin:50% 0; transform:scaleY(0); }
+#proc .st { position:absolute; left:80px; width:920px; display:flex; align-items:center; gap:40px; opacity:0; }
+#proc .st .c { flex:none; width:116px; height:116px; border-radius:50%; background:var(--y); color:var(--ink); font:900 52px/116px "Inter Tight"; text-align:center; }
+#proc .st .t { font:900 72px/1 "Inter Tight"; letter-spacing:-0.03em; color:#fff; text-transform:uppercase; }
+#proc .st .s { font:600 34px/1.2 "Inter Tight"; color:#c9cac4; margin-top:8px; }
+/* water & energy */
+.bdg { position:absolute; left:80px; display:flex; align-items:center; gap:34px; opacity:0; }
+.bdg .ic { flex:none; width:150px; height:150px; border-radius:50%; background:var(--y); display:flex; align-items:center; justify-content:center; }
+.bdg .tx { font:900 108px/0.9 "Inter Tight"; letter-spacing:-0.045em; color:#fff; text-transform:uppercase; }
+.bdg .tx small { display:block; font:800 38px/1 "Inter Tight"; letter-spacing:0.18em; color:var(--y); margin-bottom:12px; }
+/* cta */
+#cta .lgo { position:absolute; left:290px; top:120px; width:500px; }
+#cta .card { position:absolute; left:90px; top:330px; width:900px; height:150px; border-radius:75px; background:var(--y); display:flex; align-items:center; padding:0 40px 0 24px; gap:28px; box-shadow:0 20px 50px rgba(31,33,28,0.18); }
+#cta .card .ic { flex:none; width:104px; height:104px; border-radius:50%; background:var(--ink); display:flex; align-items:center; justify-content:center; }
+#cta .card .ph { font:900 80px/1 "Inter Tight"; letter-spacing:-0.01em; word-spacing:0.22em; color:var(--ink); white-space:nowrap; }
+#cta .web { position:absolute; left:0; width:1080px; top:510px; text-align:center; font:700 40px/1 "Inter Tight"; letter-spacing:0.02em; color:var(--ink); }
+#wipe { position:absolute; left:0; top:0; width:1080px; height:1920px; background:var(--y); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="43" data-width="1080" data-height="1920">
+
+  <!-- presenter: multi-angle track (wide / medium / close cut on phrases) -->
+  <div id="avw"><video id="av" class="clip" src="assets/media/avatar_angles.mp4" muted playsinline data-start="0" data-duration="43" data-track-index="1"></video></div>
+
+  <!-- S1 hook (medium) -->
+  <div class="ct" id="s1" style="top:120px">
+    <span class="ln"><span class="k" style="font-size:66px">India's most</span></span>
+    <span class="ln"><span class="h hl" style="font-size:132px"><i></i><b>Underrated</b></span></span>
+    <span class="ln"><span class="k" style="font-size:66px">business?</span></span>
+  </div>
+
+  <!-- S4 needs fabric (close) -->
+  <div class="ct" id="s4" style="top:120px">
+    <span class="ln"><span class="k" style="font-size:58px">all of them</span></span>
+    <span class="ln"><span class="h" style="font-size:116px">Need <span class="hl"><i></i><b>fabric</b></span></span></span>
+  </div>
+
+  <!-- S6 every single day (wide) -->
+  <div class="ct" id="s6" style="top:140px">
+    <span class="ln"><span class="k" style="font-size:70px">Every single</span></span>
+    <span class="ln"><span class="h hl" style="font-size:170px"><i></i><b>Day.</b></span></span>
+  </div>
+  <div id="week"><div class="d">M</div><div class="d">T</div><div class="d">W</div><div class="d">T</div><div class="d">F</div><div class="d">S</div><div class="d">S</div></div>
+
+  <!-- S6b 18 years (wide) -->
+  <div id="yrs" class="hide"><div class="c"></div><div class="n"><span id="yn">18</span></div><div class="y">YEARS</div></div>
+
+  <!-- S7 one name (close) -->
+  <div class="ct" id="s7" style="top:110px">
+    <span class="ln"><span class="k" style="font-size:58px">One name</span></span>
+    <span class="ln"><span class="h" style="font-size:104px">has <span class="hl"><i></i><b>powered it</b></span></span></span>
+  </div>
+
+  <!-- S10 one complete setup (wide) -->
+  <div id="setup" class="full hide" style="pointer-events:none">
+    <div class="ct" style="top:120px">
+      <span class="ln"><span class="k" style="font-size:66px">One</span></span>
+      <span class="ln"><span class="h hl" style="font-size:118px"><i></i><b>Complete setup</b></span></span>
+    </div>
+    <div class="row"><div class="m"><img src="assets/img/wet.png" /></div><div class="m"><img src="assets/img/dry.png" /></div><div class="m"><img src="assets/img/laund.png" /></div><div class="m"><img src="assets/img/iron.png" /></div><div class="m" style="background:var(--ink)"><svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="#F6D200" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:36px"><path d="M20 6 9 17l-5-5"/></svg></div></div>
+  </div>
+
+  <!-- S11 planned with you (close) -->
+  <div class="ct" id="s11" style="top:120px">
+    <span class="ln"><span class="k" style="font-size:58px">They plan it</span></span>
+    <span class="ln"><span class="h hl" style="font-size:120px"><i></i><b>With you</b></span></span>
+  </div>
+
+  <!-- S15 brand line (medium) -->
+  <div id="s15" class="hide"><img src="assets/img/logo_black.png" style="position:absolute;left:250px;top:120px;width:580px" /><div style="position:absolute;left:0;width:1080px;top:345px;text-align:center;font:800 40px/1 'Inter Tight';letter-spacing:0.32em;color:#1F211C">LAUNDRY MACHINES</div></div>
+
+  <!-- S16 clean starts here (close) -->
+  <div class="ct" id="s16" style="top:120px">
+    <span class="ln"><span class="k" style="font-size:58px">Clean</span></span>
+    <span class="ln"><span class="h hl" style="font-size:118px"><i></i><b>starts here.</b></span></span>
+  </div>
+
+  <!-- S17 CTA (wide) -->
+  <div id="cta" class="full hide">
+    <img class="lgo" src="assets/img/logo_black.png" />
+    <div class="card"><div class="ic"><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#F6D200" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></div><div class="ph" id="ph">+91 93457 57898</div></div>
+    <div class="web">starfishlaundrymachines.com</div>
+  </div>
+
+  <!-- S2 LAUNDRY slam (b-roll) -->
+  <div class="full hide" id="b_drum">
+    <video id="v_drum" class="clip" src="assets/media/drum.mp4" muted playsinline data-start="2.29" data-duration="1.4" data-track-index="2"></video>
+    <div class="full" style="background:rgba(10,11,9,0.42)"></div>
+    <div id="lau" style="position:absolute;left:0;width:1080px;top:770px;text-align:center;font:900 214px/0.9 'Inter Tight';letter-spacing:-0.055em;color:#fff;text-shadow:0 20px 60px rgba(0,0,0,0.5)">LAUNDRY<span style="color:#F6D200">.</span></div>
+    <div class="ub" id="laub" style="left:290px;top:990px;width:500px"></div>
+  </div>
+
+  <!-- S3 hotel / hospital / clothing brand -->
+  <div class="full hide" id="b_hotel"><video id="v_hotel" class="clip" src="assets/media/hotel.mp4" muted playsinline data-start="3.62" data-duration="1.4" data-track-index="3"></video><div class="shadeT"></div>
+    <div class="lab"><div class="kk"><span class="n">01</span>Every</div><div class="big">Hotel</div><div class="bar"></div></div></div>
+  <div class="full hide" id="b_hosp"><video id="v_hosp" class="clip" src="assets/media/hospital.mp4" muted playsinline data-start="4.92" data-duration="1.3" data-track-index="4"></video><div class="shadeT"></div>
+    <div class="lab"><div class="kk"><span class="n">02</span>Every</div><div class="big">Hospital</div><div class="bar"></div></div></div>
+  <div class="full hide" id="b_cloth"><video id="v_cloth" class="clip" src="assets/media/clothing.mp4" muted playsinline data-start="6.12" data-duration="1.42" data-track-index="5"></video><div class="shadeT"></div>
+    <div class="lab"><div class="kk"><span class="n">03</span>Every</div><div class="big">Clothing<br/>brand</div><div class="bar"></div></div></div>
+
+  <!-- S5 washed / dried / pressed -->
+  <div class="full hide" id="b_wash"><video id="v_wash" class="clip" src="assets/media/washed.mp4" muted playsinline data-start="8.28" data-duration="0.75" data-track-index="2"></video><div class="shadeB"></div><div class="full" style="background:rgba(10,11,9,0.22)"></div></div>
+  <div class="full hide" id="b_dry"><video id="v_dry" class="clip" src="assets/media/dried.mp4" muted playsinline data-start="8.96" data-duration="0.6" data-track-index="3"></video><div class="shadeB"></div><div class="full" style="background:rgba(10,11,9,0.22)"></div></div>
+  <div class="full hide" id="b_press"><video id="v_press" class="clip" src="assets/media/pressed.mp4" muted playsinline data-start="9.48" data-duration="1.2" data-track-index="4"></video><div class="shadeB"></div><div class="full" style="background:rgba(10,11,9,0.22)"></div></div>
+  <div class="full hide" id="wdp" style="pointer-events:none">
+    <div class="stamp" id="w1">Washed<span class="dot">.</span></div>
+    <div class="stamp" id="w2" style="opacity:0">Dried<span class="dot">.</span></div>
+    <div class="stamp" id="w3" style="opacity:0">Pressed<span class="dot">.</span></div>
+    <div id="steps3"><div class="tr"></div><div class="fill" id="s3f"></div>
+      <div class="s" id="d1" style="left:0"></div><div class="s" id="d2" style="left:365px"></div><div class="s" id="d3" style="left:730px"></div>
+      <div class="t" style="left:0">WASH</div><div class="t" style="left:365px">DRY</div><div class="t" style="left:730px">PRESS</div></div>
+  </div>
+
+  <!-- S8 logo reveal -->
+  <div class="full hide" id="lg"><img id="lgi" src="assets/img/logo_black.png" /><div class="sh"><i id="shn"></i></div><div class="tg" id="lgt">Laundry machines</div></div>
+
+  <!-- S9 categories -->
+  <div class="full hide" id="cat">
+    <div class="blob" id="blob"></div>
+    <img id="catlogo" src="assets/img/logo_black.png" />
+    <div class="item" id="c1"><div class="ix"><b>01</b>OF 05</div><div class="nm">Wet<br/>cleaning</div><div class="pic"><img src="assets/img/wet.png" style="height:760px" /></div></div>
+    <div class="item" id="c2"><div class="ix"><b>02</b>OF 05</div><div class="nm">Dry<br/>cleaning</div><div class="pic"><img src="assets/img/dry.png" style="height:760px" /></div></div>
+    <div class="item" id="c3"><div class="ix"><b>03</b>OF 05</div><div class="nm">Laundro-<br/>mats</div><div class="pic"><img src="assets/img/laund.png" style="height:840px" /></div></div>
+    <div class="item" id="c4"><div class="ix"><b>04</b>OF 05</div><div class="nm">Steam<br/>ironing</div><div class="pic"><img src="assets/img/iron.png" style="width:800px" /></div></div>
+    <div class="item" id="c5"><div class="ix"><b>05</b>OF 05</div><div class="nm">Finishing<br/>machines</div><div class="vid"><video id="v_iron" class="clip" src="assets/media/ironer.mp4" muted playsinline data-start="20.85" data-duration="1.7" data-track-index="6"></video></div></div>
+    <div id="catbar"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></div>
+  </div>
+
+  <!-- S12 process -->
+  <div class="full hide" id="proc">
+    <video id="v_proc" class="clip" src="assets/media/process.mp4" muted playsinline data-start="26.0" data-duration="4.7" data-track-index="7"></video>
+    <div class="full" style="background:linear-gradient(to right, rgba(31,33,28,0.92) 0%, rgba(31,33,28,0.55) 100%)"></div>
+    <div class="hd"><div class="kk">HOW STARFISH WORKS</div><div class="tt">Planned<br/>with you</div></div>
+    <div class="line"><i id="pl"></i></div>
+    <div class="st" id="p1" style="top:540px"><div class="c">1</div><div><div class="t">Consultation</div><div class="s">We understand your business</div></div></div>
+    <div class="st" id="p2" style="top:800px"><div class="c">2</div><div><div class="t">Budgeting</div><div class="s">Right machines for your budget</div></div></div>
+    <div class="st" id="p3" style="top:1060px"><div class="c">3</div><div><div class="t">Plant setup</div><div class="s">Installation and live demo</div></div></div>
+    <div class="st" id="p4" style="top:1320px"><div class="c">4</div><div><div class="t">Service</div><div class="s">Support long after the sale</div></div></div>
+  </div>
+
+  <!-- S13 water & energy -->
+  <div class="full hide" id="b_water">
+    <video id="v_water" class="clip" src="assets/media/water.mp4" muted playsinline data-start="30.6" data-duration="2.9" data-track-index="2"></video>
+    <div class="shadeT" style="height:1100px"></div>
+    <div class="bdg" id="bw" style="top:250px"><div class="ic"><svg width="80" height="80" viewBox="0 0 24 24" fill="#1F211C"><path d="M12 2.5c3.6 4.4 6.5 8.2 6.5 11.6A6.5 6.5 0 0 1 5.5 14.1C5.5 10.7 8.4 6.9 12 2.5z"/></svg></div><div class="tx"><small>Machines that</small>Save water</div></div>
+    <div class="bdg" id="be" style="top:520px"><div class="ic"><svg width="80" height="80" viewBox="0 0 24 24" fill="#1F211C"><path d="M13.5 2 4 13.5h6.5L9.5 22 20 9.5h-6.5z"/></svg></div><div class="tx"><small>and</small>Energy</div></div>
+  </div>
+
+  <!-- S14 across india -->
+  <div class="full hide" id="b_india">
+    <video id="v_india" class="clip" src="assets/media/india.mp4" muted playsinline data-start="33.42" data-duration="2.5" data-track-index="3"></video>
+    <div class="shadeT" style="height:1100px"></div>
+    <div style="position:absolute;left:80px;top:250px;width:920px">
+      <div id="in1" style="font:800 56px/1.05 'Inter Tight';letter-spacing:-0.01em;color:#fff;text-transform:uppercase">Built for businesses</div>
+      <div id="in2" style="font:900 156px/0.9 'Inter Tight';letter-spacing:-0.05em;color:#F6D200;text-transform:uppercase;margin-top:16px">Across<br/>India</div>
+      <div class="ub" id="inb" style="position:relative;width:260px;margin-top:30px"></div>
+    </div>
+  </div>
+
+  <div id="wipe"></div>
+</div>
+
+<script>
+const tl = gsap.timeline({ paused: true });
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+const IR = { immediateRender: false };
+
+function show(sel, a, b) { tl.set(sel, { opacity: 1 }, a); if (b != null) tl.set(sel, { opacity: 0 }, b); }
+// lines rise from a mask, staggered by given times
+function lines(sel, times) {
+  const ls = document.querySelectorAll(sel + " .ln > span");
+  ls.forEach((el, i) => tl.fromTo(el, { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.42, ease: "power3.out", ...IR }, times[Math.min(i, times.length - 1)]));
+}
+function hl(sel, t) { tl.fromTo(sel + " .hl > i", { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "power3.inOut", ...IR }, t); }
+function textOut(sel, t) { tl.to(sel, { opacity: 0, y: -30, duration: 0.18, ease: "power2.in", ...IR }, t); tl.set(sel, { y: 0 }, t + 0.2); }
+// presenter slow drift per camera angle (feels like a live camera)
+function drift(a, b) { tl.fromTo("#avw", { scale: 1 }, { scale: 1.035, duration: b - a, ease: "none", ...IR }, a); }
+
+// hide all text blocks initially
+["#s1", "#s4", "#s6", "#s7", "#s11", "#s16"].forEach(s => tl.set(s, { opacity: 1 }, 0));
+gsap.set("#week .d", { opacity: 0 }); gsap.set("#wipe", { y: 1920 });
+gsap.set(".ln > span", { yPercent: 110, opacity: 0 }); gsap.set(".hl > i", { scaleX: 0 });
+gsap.set(".lab .kk, .lab .big", { opacity: 0 }); gsap.set(".lab .bar, .ub", { scaleX: 0 });
+
+// ---------- presenter angles: drift ----------
+drift(0, 2.29); drift(7.44, 8.28); drift(10.6, 14.1); drift(14.1, 16.0); drift(22.5, 24.25); drift(24.25, 26.0); drift(35.8, 37.7); drift(37.7, 39.2); drift(39.2, 43);
+
+// ---------- S1 hook 0 - 2.29 ----------
+lines("#s1", [0.05, 0.55, 1.45]); hl("#s1", 0.75);
+tl.set("#s1", { opacity: 0 }, 2.29);
+
+// ---------- S2 LAUNDRY 2.29 - 3.62 ----------
+show("#b_drum", 2.29, 3.62);
+tl.fromTo("#v_drum", { scale: 1.25 }, { scale: 1.0, duration: 1.33, ease: "power2.out", ...IR }, 2.29);
+tl.fromTo("#lau", { opacity: 0, scale: 1.6, filter: "blur(18px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.28, ease: "power4.out", ...IR }, 2.68);
+tl.fromTo("#laub", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power3.out", ...IR }, 2.95);
+tl.fromTo("#b_drum", { x: 0 }, { keyframes: [{ x: -14, duration: 0.04 }, { x: 10, duration: 0.04 }, { x: -6, duration: 0.04 }, { x: 0, duration: 0.04 }] , ...IR }, 2.7);
+
+// ---------- S3 hotel / hospital / brand ----------
+function labIn(id, t) {
+  tl.fromTo(id + " .kk", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out", ...IR }, t);
+  tl.fromTo(id + " .big", { opacity: 0, yPercent: 40 }, { opacity: 1, yPercent: 0, duration: 0.36, ease: "power3.out", ...IR }, t + 0.05);
+  tl.fromTo(id + " .bar", { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "power3.inOut", ...IR }, t + 0.2);
+}
+show("#b_hotel", 3.62, 4.92); show("#b_hosp", 4.92, 6.12); show("#b_cloth", 6.12, 7.44);
+[["#b_hotel", 3.62, 1.3], ["#b_hosp", 4.92, 1.2], ["#b_cloth", 6.12, 1.32]].forEach(([id, t, d]) => {
+  tl.fromTo(id + " video", { scale: 1.12 }, { scale: 1.0, duration: d, ease: "power1.out", ...IR }, t);
+  tl.fromTo(id, { x: 260 }, { x: 0, duration: 0.22, ease: "power3.out", ...IR }, t);
+});
+labIn("#b_hotel", 3.8); labIn("#b_hosp", 4.95); labIn("#b_cloth", 6.15);
+
+// ---------- S4 needs fabric 7.44 - 8.28 ----------
+tl.set("#s4", { opacity: 1 }, 0);
+lines("#s4", [7.46, 7.56]); hl("#s4", 7.7);
+tl.set("#s4", { opacity: 0 }, 8.28);
+
+// ---------- S5 washed dried pressed 8.28 - 10.6 ----------
+show("#b_wash", 8.28, 8.96); show("#b_dry", 8.96, 9.48); show("#b_press", 9.48, 10.6); show("#wdp", 8.28, 10.6);
+tl.fromTo("#v_wash", { scale: 1.15 }, { scale: 1.0, duration: 0.7, ease: "none", ...IR }, 8.28);
+tl.fromTo("#v_dry", { scale: 1.15 }, { scale: 1.0, duration: 0.55, ease: "none", ...IR }, 8.96);
+tl.fromTo("#v_press", { scale: 1.0 }, { scale: 1.12, duration: 1.12, ease: "none", ...IR }, 9.48);
+[["#w1", 8.32, 8.96], ["#w2", 9.0, 9.48], ["#w3", 9.52, null]].forEach(([w, a, b]) => {
+  tl.fromTo(w, { opacity: 0, scale: 1.35 }, { opacity: 1, scale: 1, duration: 0.2, ease: "power4.out", ...IR }, a);
+  if (b) tl.set(w, { opacity: 0 }, b);
+});
+tl.fromTo("#steps3", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out", ...IR }, 8.3);
+tl.set("#d1", { className: "s on" }, 8.34); tl.set("#d2", { className: "s on" }, 9.02); tl.set("#d3", { className: "s on" }, 9.54);
+tl.fromTo("#s3f", { scaleX: 0 }, { scaleX: 0.5, duration: 0.5, ease: "power2.inOut", ...IR }, 8.5);
+tl.to("#s3f", { scaleX: 1, duration: 0.45, ease: "power2.inOut", ...IR }, 9.08);
+tl.fromTo("#w3", { scale: 1 }, { scale: 1.06, duration: 1.0, ease: "none", ...IR }, 9.72);
+
+// ---------- S6 every single day 10.6 - 12.55 ----------
+tl.set("#s6", { opacity: 1 }, 0);
+lines("#s6", [10.68, 11.05]); hl("#s6", 11.2);
+const W = document.querySelectorAll("#week .d");
+W.forEach((d, i) => { tl.fromTo(d, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2.5)", ...IR }, 10.75 + i * 0.06); tl.set(d, { className: "d on" }, 11.2 + i * 0.16); });
+textOut("#s6", 12.5); tl.to("#week", { opacity: 0, y: -30, duration: 0.18, ...IR }, 12.5);
+
+// ---------- S6b 18 years 12.65 - 14.1 ----------
+tl.set("#yrs", { opacity: 1 }, 12.65); tl.set("#yrs", { opacity: 0 }, 14.1);
+tl.fromTo("#yrs .c", { scale: 0 }, { scale: 1, duration: 0.45, ease: "back.out(1.8)", ...IR }, 12.7);
+tl.fromTo("#yrs .y", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.3, ...IR }, 13.2);
+const yc = { v: 0 };
+tl.fromTo(yc, { v: 0 }, { v: 18, duration: 1.0, ease: "power2.out", onUpdate: () => { document.querySelector("#yn").textContent = Math.round(yc.v); }, ...IR }, 12.75);
+tl.call(() => { document.querySelector("#yn").textContent = "0"; }, null, 12.66);
+
+// ---------- S7 one name 14.1 - 16.0 ----------
+tl.set("#s7", { opacity: 1 }, 0);
+lines("#s7", [14.18, 14.6]); hl("#s7", 15.05);
+tl.set("#s7", { opacity: 0 }, 16.0);
+
+// ---------- S8 logo reveal 16.0 - 17.25 ----------
+tl.fromTo("#wipe", { y: 1920 }, { y: 0, duration: 0.18, ease: "power3.in", ...IR }, 15.86);
+show("#lg", 16.04, 17.25); tl.set("#wipe", { y: 1920 }, 16.05);
+tl.fromTo("#lgi", { scale: 0.8, opacity: 0, filter: "blur(16px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.4, ease: "power4.out", ...IR }, 16.08);
+tl.fromTo("#lgi", { y: 0 }, { y: -8, duration: 1.1, ease: "none", ...IR }, 16.1);
+tl.fromTo("#shn", { x: 0 }, { x: 1400, duration: 0.7, ease: "power2.inOut", ...IR }, 16.35);
+tl.fromTo("#lgt", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out", ...IR }, 16.45);
+
+// ---------- S9 categories 17.25 - 22.5 ----------
+show("#cat", 17.2, 22.5);
+tl.fromTo("#cat", { y: 1920 }, { y: 0, duration: 0.25, ease: "power3.out", ...IR }, 17.0);
+tl.set("#lg", { opacity: 0 }, 17.25);
+tl.fromTo("#blob", { scale: 0 }, { scale: 1, duration: 0.45, ease: "back.out(1.5)", ...IR }, 17.15);
+tl.fromTo("#catlogo", { opacity: 0 }, { opacity: 1, duration: 0.3, ...IR }, 17.3);
+const CT = [17.25, 18.26, 19.18, 20.14, 20.86, 22.5];
+const bars = document.querySelectorAll("#catbar span i");
+for (let i = 0; i < 5; i++) {
+  const id = "#c" + (i + 1), a = CT[i], b = CT[i + 1];
+  tl.set(id, { opacity: 1 }, a);
+  tl.fromTo(id + " .nm", { opacity: 0, yPercent: 35 }, { opacity: 1, yPercent: 0, duration: 0.3, ease: "power3.out", ...IR }, a);
+  tl.fromTo(id + " .ix", { opacity: 0 }, { opacity: 1, duration: 0.2, ...IR }, a);
+  const pic = id + (i === 4 ? " .vid" : " .pic");
+  tl.fromTo(pic, { x: 700, rotation: 6 }, { x: 0, rotation: 0, duration: 0.38, ease: "power3.out", ...IR }, a);
+  tl.fromTo(pic, { scale: 1 }, { scale: 1.04, duration: b - a - 0.2, ease: "none", ...IR }, a + 0.38);
+  tl.fromTo(bars[i], { scaleX: 0 }, { scaleX: 1, duration: b - a, ease: "none", ...IR }, a);
+  if (i < 4) { tl.to(pic, { x: -760, rotation: -6, duration: 0.2, ease: "power2.in", ...IR }, b - 0.12); tl.set(id, { opacity: 0 }, b + 0.02); }
+}
+tl.fromTo("#blob", { x: 0 }, { keyframes: [{ x: 40, duration: 1.0 }, { x: -40, duration: 2.0 }, { x: 0, duration: 1.9 }], ease: "sine.inOut", ...IR }, 17.4);
+
+// ---------- S10 one complete setup 22.5 - 24.25 ----------
+show("#setup", 22.5, 24.25);
+lines("#setup", [22.56, 22.86]); hl("#setup", 23.05);
+tl.fromTo("#setup .m", { opacity: 0, y: 80, scale: 0.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, stagger: 0.1, ease: "back.out(2)", ...IR }, 22.62);
+
+// ---------- S11 with you 24.25 - 26.0 ----------
+tl.set("#s11", { opacity: 1 }, 0);
+lines("#s11", [24.34, 24.9]); hl("#s11", 25.1);
+tl.set("#s11", { opacity: 0 }, 26.0);
+
+// ---------- S12 process 26.0 - 30.6 ----------
+show("#proc", 25.98, 30.6);
+tl.fromTo("#proc", { clipPath: "circle(0% at 50% 30%)" }, { clipPath: "circle(150% at 50% 30%)", duration: 0.35, ease: "power2.in", ...IR }, 25.9);
+tl.fromTo("#v_proc", { scale: 1.12 }, { scale: 1.0, duration: 4.6, ease: "none", ...IR }, 26.0);
+tl.fromTo("#proc .hd", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out", ...IR }, 26.05);
+[["#p1", 26.0], ["#p2", 27.1], ["#p3", 27.98], ["#p4", 28.8]].forEach(([p, t], i) => {
+  tl.fromTo(p, { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out", ...IR }, t);
+  tl.fromTo(p + " .c", { scale: 0 }, { scale: 1, duration: 0.35, ease: "back.out(2.5)", ...IR }, t);
+  if (i > 0) tl.to("#pl", { scaleY: i / 3, duration: 0.35, ease: "power2.out", ...IR }, t - 0.1);
+});
+tl.set("#pl", { scaleY: 0 }, 0);
+tl.fromTo("#p4 .c", { boxShadow: "0 0 0 0 rgba(246,210,0,0.6)" }, { boxShadow: "0 0 0 30px rgba(246,210,0,0)", duration: 0.8, repeat: 1, ease: "power2.out", ...IR }, 29.2);
+
+// ---------- S13 water and energy 30.6 - 33.42 ----------
+show("#b_water", 30.6, 33.42);
+tl.fromTo("#v_water", { scale: 1.0 }, { scale: 1.1, duration: 2.82, ease: "none", ...IR }, 30.6);
+tl.fromTo("#bw", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out", ...IR }, 30.75);
+tl.fromTo("#bw .ic", { scale: 0 }, { scale: 1, duration: 0.4, ease: "back.out(2.5)", ...IR }, 30.75);
+tl.fromTo("#be", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out", ...IR }, 32.26);
+tl.fromTo("#be .ic", { scale: 0 }, { scale: 1, duration: 0.4, ease: "back.out(2.5)", ...IR }, 32.26);
+
+// ---------- S14 across India 33.42 - 35.8 ----------
+show("#b_india", 33.42, 35.8);
+tl.fromTo("#v_india", { scale: 1.15 }, { scale: 1.0, duration: 2.4, ease: "power1.out", ...IR }, 33.42);
+tl.fromTo("#in1", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out", ...IR }, 33.48);
+tl.fromTo("#in2", { opacity: 0, yPercent: 30 }, { opacity: 1, yPercent: 0, duration: 0.4, ease: "power3.out", ...IR }, 34.55);
+tl.fromTo("#inb", { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "power3.inOut", ...IR }, 34.85);
+
+// ---------- S15 brand line 35.8 - 37.7 ----------
+show("#s15", 35.8, 37.7);
+tl.fromTo("#s15 img", { opacity: 0, y: 30, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "power3.out", ...IR }, 35.92);
+tl.fromTo("#s15 div", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out", ...IR }, 36.4);
+
+// ---------- S16 clean starts here 37.7 - 39.2 ----------
+tl.set("#s16", { opacity: 1 }, 0);
+lines("#s16", [37.74, 37.98]); hl("#s16", 38.2);
+tl.set("#s16", { opacity: 0 }, 39.2);
+
+// ---------- S17 CTA 39.2 - 43 ----------
+show("#cta", 39.2, null);
+tl.fromTo("#cta .lgo", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out", ...IR }, 39.22);
+tl.fromTo("#cta .card", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.8)", ...IR }, 39.3);
+tl.fromTo("#cta .card .ic", { rotation: -25 }, { keyframes: [{ rotation: 18, duration: 0.08 }, { rotation: -14, duration: 0.08 }, { rotation: 10, duration: 0.08 }, { rotation: 0, duration: 0.08 }], ...IR }, 39.8);
+tl.fromTo("#cta .web", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out", ...IR }, 39.7);
+tl.fromTo("#cta .card", { boxShadow: "0 0 0 0 rgba(246,210,0,0.7)" }, { boxShadow: "0 0 0 34px rgba(246,210,0,0)", duration: 1.0, repeat: 2, ease: "power2.out", ...IR }, 40.4);
+
+tl.set({}, {}, 43);
+</script>
+</body>
+</html>
