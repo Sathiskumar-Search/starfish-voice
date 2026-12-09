@@ -25,5 +25,6 @@ Goal: leads (calls for a consultation). Length: about 50 s, 9:16.
 | 41.6 to 44.7 | Your laundry business, planned right from day one. | PRESENTER (lip-synced) |
 | 45.0 to 49.8 | Call Starfish today. 93457 57898. | PRESENTER + number CTA |
 
-Presenter clip = hook (0 to 5.3) + 0.5 s gap + ending (41.45 to 49.95) in one
-14.2 s generation (credit limit).
+Presenter clip (audio/avatar_cut13.mp3, 13.8 s) = hook (0 to 5.18) + 0.3 s gap +
+ending (41.5 to 49.9) in one generation, sized to the credits left. Full
+voiceover: audio/vo_full.mp3 (49.8 s).
