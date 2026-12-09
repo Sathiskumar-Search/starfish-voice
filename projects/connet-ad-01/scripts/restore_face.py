@@ -2,14 +2,19 @@
 real detail again. Faces are found with OpenCV YuNet, landmarks are smoothed over time so the
 crop does not jitter, each face is aligned to the FFHQ 512 template, restored, and pasted back
 through a feathered oval mask. The audio of the input is kept.
-usage: python restore_face.py <arch_dir> <GFPGANv1.4.pth> <yunet.onnx> <in.mp4> <out.mp4> [weight]"""
+usage: python restore_face.py <arch_dir> <weights.pth> <yunet.onnx> <in.mp4> <out.mp4> [weight]
+Set MODEL=codeformer (weights codeformer.pth) to use CodeFormer instead; CF_W is its fidelity
+(0 = most detail, 1 = closest to the input), default 0.5. CodeFormer rebuilds a very soft
+Wav2Lip mouth much better than GFPGAN."""
+import os
 import subprocess, sys
 import cv2, numpy as np, torch
 
 arch, ckpt, yunet, src, out = sys.argv[1:6]
 WEIGHT = float(sys.argv[6]) if len(sys.argv) > 6 else 0.8
 sys.path.insert(0, arch)
-from gfpganv1_clean_arch import GFPGANv1Clean  # noqa: E402
+MODEL = os.environ.get("MODEL", "gfpgan")
+CF_W = float(os.environ.get("CF_W", "0.5"))
 
 T512 = np.array([[192.98138, 239.94708], [318.90277, 240.1936], [256.63416, 314.01935],
                  [201.26117, 371.41043], [313.08905, 371.15118]], np.float32)
@@ -41,11 +46,18 @@ Ls = np.array([L[max(0, i - k):i + k + 1].mean(0) for i in range(len(L))])
 print("landmarks", len(Ls), "frames", flush=True)
 
 # ---- model ----
-net = GFPGANv1Clean(out_size=512, num_style_feat=512, channel_multiplier=2, decoder_load_path=None,
-                    fix_decoder=False, num_mlp=8, input_is_latent=True, different_w=True, narrow=1,
-                    sft_half=True)
-sd = torch.load(ckpt, map_location="cpu", weights_only=True)
-net.load_state_dict(sd.get("params_ema", sd), strict=True)
+if MODEL == "codeformer":
+    from codeformer_arch import CodeFormer
+    net = CodeFormer(dim_embd=512, codebook_size=1024, n_head=8, n_layers=9,
+                     connect_list=["32", "64", "128", "256"])
+    net.load_state_dict(torch.load(ckpt, map_location="cpu", weights_only=True)["params_ema"])
+else:
+    from gfpganv1_clean_arch import GFPGANv1Clean
+    net = GFPGANv1Clean(out_size=512, num_style_feat=512, channel_multiplier=2, decoder_load_path=None,
+                        fix_decoder=False, num_mlp=8, input_is_latent=True, different_w=True, narrow=1,
+                        sft_half=True)
+    sd = torch.load(ckpt, map_location="cpu", weights_only=True)
+    net.load_state_dict(sd.get("params_ema", sd), strict=True)
 net.eval()
 torch.set_num_threads(4)
 
@@ -69,7 +81,7 @@ for i in range(len(Ls)):
     x = torch.from_numpy(crop[:, :, ::-1].copy().transpose(2, 0, 1)).float()[None] / 255.0
     x = (x - 0.5) / 0.5
     with torch.no_grad():
-        y = net(x, return_rgb=False)[0]
+        y = net(x, w=CF_W, adain=True)[0] if MODEL == "codeformer" else net(x, return_rgb=False)[0]
     y = ((y.clamp(-1, 1)[0].numpy().transpose(1, 2, 0)[:, :, ::-1] + 1) * 127.5).astype(np.float32)
     y = WEIGHT * y + (1 - WEIGHT) * crop.astype(np.float32)
     Mi = cv2.invertAffineTransform(M)

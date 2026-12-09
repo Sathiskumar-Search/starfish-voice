@@ -25,8 +25,10 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:#e8e8ea; }
 /* presenter */
 #stage { position:absolute; left:0; top:0; width:1080px; height:1920px; transform-origin:0 0; mix-blend-mode:multiply; }
 .pbox { position:absolute; left:216px; top:520px; width:648px; height:1152px;
-  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 89%), linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
-  -webkit-mask-composite: source-in; mask-image: linear-gradient(to bottom, #000 72%, transparent 89%), linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%); mask-composite: intersect; }
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 7%, #000 72%, transparent 89%), linear-gradient(to right, transparent 0%, #000 9%, #000 91%, transparent 100%);
+  -webkit-mask-composite: source-in; mask-image: linear-gradient(to bottom, transparent 0%, #000 7%, #000 72%, transparent 89%), linear-gradient(to right, transparent 0%, #000 9%, #000 91%, transparent 100%); mask-composite: intersect; }
+.pbox video { filter:brightness(1.05); }
+.dq { display:none !important; }
 .pbox video, .pbox img { position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover; }
 .gf { opacity:0; }
 /* headings (guide section 2) */
@@ -78,8 +80,6 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:#e8e8ea; }
 #cta .l { font:800 40px/1.1 "Inter Tight"; color:var(--navy); letter-spacing:-0.02em; }
 #cta .l small { display:block; font:600 28px/1.2 "Inter Tight"; color:#8a8a92; }
 #cta .b { height:106px; padding:0 42px; border-radius:53px; background:linear-gradient(135deg, var(--red2), var(--redd)); color:#fff; font:900 40px/106px "Inter Tight"; letter-spacing:-0.02em; }
-#wm { position:absolute; left:0; top:1240px; width:1080px; text-align:center; font:900 230px/1 "Inter Tight"; color:rgba(255,255,255,0.16);
-  -webkit-text-stroke:1.5px rgba(255,255,255,0.22); transform:rotate(-28deg); letter-spacing:-0.04em; pointer-events:none; }
 </style>
 </head>
 <body>
@@ -147,7 +147,6 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:#e8e8ea; }
 
   <!-- S7 close look -->
   <div id="cta"><div class="l">connet.in<small>+91 70927 26608 · Coimbatore</small></div><div class="b">Let's Connect</div></div>
-  <div id="wm">CONNET</div>
 </div>
 
 <script>
@@ -187,7 +186,6 @@ const CF = { x: 540 - 2.0 * 546, y: 300 - 2.0 * 693, scale: 2.0 };
 // decor squares rotate slowly over the video
 tl.fromTo("#dq1", { rotation: 0 }, { rotation: 180, duration: 32.45, ease: "none" }, 0);
 tl.fromTo("#dq2", { rotation: 0 }, { rotation: -180, duration: 32.45, ease: "none" }, 0);
-tl.fromTo("#wm", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 1.0);
 
 // ---------- S1 hook: glitch reveal + very fast zoom-out ----------
 const GF = [0.0, 0.067, 0.133, 0.2, 0.25, 0.3];
@@ -202,21 +200,21 @@ out("#h1", 5.51);
 cam(5.55, R);
 popIn("#r1", 5.75); popIn("#r2", 6.85); popIn("#r3", 7.95);
 counter("#c1", 128, 3, 8.05, 1.1);
-topIn("#h2", 5.8); hdIn("#h2", 8.05);
+topIn("#h2", 5.8); hdIn("#h2", 6.95);
 out("#r1", 9.33); out("#r2", 9.36); out("#r3", 9.39); out("#h2", 9.33);
 
 // ---------- S3 grey full-screen scene ----------
 tl.fromTo("#grey", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.inOut" }, 9.35);
 tl.set("#stage", LZ, 9.9);
 popIn("#t1", 9.6, {}, -3); popIn("#t2", 10.6, {}, 2); popIn("#t3", 11.35, {}, 2); popIn("#t4", 12.3, {}, -2);
-topIn("#h3", 9.7); hdIn("#h3", 13.2);
+topIn("#h3", 9.7); hdIn("#h3", 11.6);
 [1, 2, 3, 4].forEach((k, i) => { tl.fromTo("#t" + k + " .qm", { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(2)" }, 13.3 + i * 0.12);
   tl.to("#t" + k, { rotation: "+=4", duration: 0.08, yoyo: true, repeat: 5, ease: "none", ...IR }, 13.4 + i * 0.12); });
 tl.to("#grey", { opacity: 0, duration: 0.35, ease: "power2.inOut", ...IR }, 14.78);
 
 // ---------- S4 CONNET intro: zoom out from the close framing ----------
 zoom(14.85, C, 1.0);
-topIn("#h4", 15.0); hdIn("#h4", 16.25, 0.05); sfIn("#h4", 17.2, 0.09);
+topIn("#h4", 15.0); hdIn("#h4", 15.75, 0.05); sfIn("#h4", 16.6, 0.09);
 out("#h4", 19.77);
 
 // ---------- S5 services: presenter moves left, checklist on the right ----------
@@ -232,7 +230,7 @@ cam(24.25, R);
 popIn("#chart", 24.4);
 tl.to("#chart .bar", { scaleY: 1, duration: 0.7, stagger: 0.12, ease: "back.out(1.4)" }, 26.1);
 counter("#c2", 0, 128, 26.2, 1.2);
-topIn("#h6", 24.45); hdIn("#h6", 27.0, 0.06);
+topIn("#h6", 24.45); hdIn("#h6", 26.0, 0.06);
 zoom(26.9, RZ, 1.0);
 out("#chart", 28.1); out("#h6", 28.2);
 
@@ -242,7 +240,7 @@ tl.to("#stage", { x: CF.x - 0.04 * 546, y: CF.y - 0.04 * 693, scale: 2.04, durat
 tl.fromTo("#dots", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 28.4);
 tl.fromTo("#wave", { opacity: 0, x: 0 }, { opacity: 0.9, duration: 0.5 }, 28.5);
 tl.to("#wave", { x: -370, duration: 2.0, ease: "none", ...IR }, 28.5);
-tl.to(["#dq1", "#dq2", "#wm"], { opacity: 0, duration: 0.4, ...IR }, 28.3);
+tl.to(["#dq1", "#dq2"], { opacity: 0, duration: 0.4, ...IR }, 28.3);
 tl.fromTo("#bigword .sm", { opacity: 0, y: 20, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: E3 }, 28.5);
 tl.fromTo("#bigword", { opacity: 0, scale: 0.86, filter: "blur(16px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.75, ease: E3 }, 28.85);
 popIn("#cta", 29.05);
