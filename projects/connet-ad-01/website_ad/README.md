@@ -6,7 +6,8 @@ Made with ElevenLabs (flow "CONNET Website Ad (English)"):
 - B-roll: Kling 3 Pro, 6 s (problem, slowed to 7.95 s) and 5 s (consultation, slowed to 5.63 s)
 
 Edit: `composition/index.html` (HyperFrames + GSAP, CONNET red #ED3B3B, navy #08394B, Inter Tight).
-Hook uses a tight face crop of the hook clip to hide the avatar's ghosting at hair and knee.
+Hook: tight face crop of the hook clip (hides avatar ghosting), upscaled with Real-ESRGAN. Presenter is never shown above native size; legs run to the frame bottom; only a thin outer-edge feather.
+v2 final is sped up 1.1x (video setpts, audio atempo), 37.1 s: `renders/connet_websites_that_sell_v2.mp4`.
 SFX cues in `composition/cues.json`, mixed with `scripts/sfx.py`, final loudness -14 LUFS.
 
 | Time | Scene |

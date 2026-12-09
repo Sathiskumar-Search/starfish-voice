@@ -23,9 +23,9 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:#e8e8ea; }
 #bigword .gw .f { position:relative; background:linear-gradient(180deg, var(--red2) 0%, var(--redd) 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
 /* presenter */
 #stage { position:absolute; left:0; top:0; width:1080px; height:1920px; transform-origin:0 0; mix-blend-mode:multiply; }
-.pbox { position:absolute; left:216px; top:520px; width:648px; height:1152px;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 4%, #000 74%, transparent 92%), linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
-  -webkit-mask-composite: source-in; mask-image: linear-gradient(to bottom, transparent 0%, #000 4%, #000 74%, transparent 92%), linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%); mask-composite: intersect; }
+.pbox { position:absolute; left:0; top:0; width:1080px; height:1920px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 3%, #000 100%), linear-gradient(to right, transparent 0%, #000 2.5%, #000 97.5%, transparent 100%);
+  -webkit-mask-composite: source-in; mask-image: linear-gradient(to bottom, transparent 0%, #000 3%, #000 100%), linear-gradient(to right, transparent 0%, #000 2.5%, #000 97.5%, transparent 100%); mask-composite: intersect; }
 .pbox video, .pbox img { position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover; }
 .gf { opacity:0; }
 /* full screen b-roll */
@@ -76,12 +76,12 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:#e8e8ea; }
 .chip { flex:1; border-radius:16px; padding:14px 0; text-align:center; font:800 23px/1 "Inter Tight"; color:#fff; opacity:0; }
 .chip.w { background:var(--wa); } .chip.f { background:var(--navy); } .chip.c { background:var(--red); }
 /* funnel */
-#fun { left:60px; top:1540px; width:960px; height:170px; padding:0 30px; display:flex; align-items:center; justify-content:space-between; opacity:0; }
+#fun { left:590px; top:1490px; width:450px; height:130px; padding:0 24px; display:flex; align-items:center; justify-content:space-between; opacity:0; }
 .fs { text-align:center; opacity:0; }
-.fs .n { font:900 52px/1 "Inter Tight"; color:var(--navy); letter-spacing:-0.03em; }
-.fs .l { font:700 24px/1 "Inter Tight"; color:#8a8a92; margin-top:8px; }
+.fs .n { font:900 36px/1 "Inter Tight"; color:var(--navy); letter-spacing:-0.03em; }
+.fs .l { font:700 18px/1 "Inter Tight"; color:#8a8a92; margin-top:8px; }
 .fs.on .n { color:var(--red); }
-.fa { font:900 50px/1 "Inter Tight"; color:#c9c9cf; opacity:0; }
+.fa { font:900 32px/1 "Inter Tight"; color:#c9c9cf; opacity:0; }
 /* notifications over b-roll 2 */
 .nt { position:absolute; left:110px; width:860px; padding:22px 26px; display:flex; gap:20px; align-items:center; opacity:0; background:rgba(255,255,255,0.96); border-radius:28px; }
 .nt .ap { flex:none; width:76px; height:76px; border-radius:20px; display:flex; align-items:center; justify-content:center; }
@@ -112,7 +112,7 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:#e8e8ea; }
 
   <!-- S1 hook -->
   <div class="br" id="hk" style="opacity:1">
-    <video id="hv" class="clip" src="assets/media/hook.mp4" muted playsinline data-start="0" data-duration="4.5" data-track-index="4"></video>
+    <video id="hv" class="clip" src="assets/media/hook_sr.mp4" muted playsinline data-start="0" data-duration="4.5" data-track-index="4"></video>
     <div class="shade" style="background:linear-gradient(to bottom, rgba(0,0,0,0) 55%, rgba(0,0,0,0.35) 100%)"></div>
       <img style="position:absolute;inset:0;width:1080px;height:1920px" class="gf" id="gf0" src="assets/media/glitch/g0.jpg" /><img style="position:absolute;inset:0;width:1080px;height:1920px" class="gf" id="gf1" src="assets/media/glitch/g1.jpg" />
       <img style="position:absolute;inset:0;width:1080px;height:1920px" class="gf" id="gf2" src="assets/media/glitch/g2.jpg" /><img style="position:absolute;inset:0;width:1080px;height:1920px" class="gf" id="gf3" src="assets/media/glitch/g3.jpg" />
@@ -202,17 +202,18 @@ const flash = (t, a = 0.85) => { tl.fromTo("#flash", { opacity: a }, { opacity: 
 const tick = (s, t) => tl.fromTo(s + " .tk", { scale: 0 }, { scale: 1, duration: 0.45, ease: "back.out(2.2)" }, t);
 
 // camera: anchor at the feet (540, 1640); face is near (540, 830)
-const fr = (X, s = 1, Y = 0) => ({ x: X + 540 * (1 - s), y: Y + 1640 * (1 - s), scale: s });
-const C = fr(0), L = fr(-250), LZ = fr(-250, 1.12), CZ = fr(0, 1.1);
+// presenter shown at native size or smaller (never upscaled), anchored at the bottom so the legs stay in frame
+const fr = (X, s = 0.86, Y = 0) => ({ x: X + 540 * (1 - s), y: Y + 1920 * (1 - s), scale: s });
+const C = fr(0), L = fr(-250), LZ = fr(-235, 0.89), CZ = fr(0, 0.89);
 const cam = (t, f, d = 0.8) => tl.to("#stage", { ...f, duration: d * 1.35, ease: "power2.inOut", ...IR }, t - 0.15);
 const zoom = (t, f, d = 1.0) => tl.to("#stage", { ...f, duration: d, ease: "expo.inOut", ...IR }, t);
-const CF = { x: 540 - 1.9 * 540, y: 470 - 1.9 * 676, scale: 1.9 };
+const CF = { x: 0, y: 170, scale: 1 };
 
 // ---------- S1 hook (0 to 4.5) ----------
+tl.set("#stage", C, 0);
 const GF = [0.0, 0.067, 0.133, 0.2, 0.25, 0.3];
 GF.forEach((t, i) => { tl.set("#gf" + i, { opacity: 1 }, t); tl.set("#gf" + i, { opacity: 0 }, i < 5 ? GF[i + 1] : 0.34); });
-tl.fromTo("#hv", { scale: 1.6, transformOrigin: "50% 35%" }, { scale: 1, duration: 0.62, ease: "expo.out" }, 0);
-tl.to("#hv", { scale: 1.08, transformOrigin: "50% 35%", duration: 2.0, ease: "power2.inOut", ...IR }, 2.4);
+tl.fromTo("#hv", { scale: 1.12, transformOrigin: "50% 35%" }, { scale: 1, duration: 0.62, ease: "expo.out" }, 0);
 popIn("#bubble", 0.3);
 out("#bubble", 1.95);
 topIn("#h1", 2.0); hdIn("#h1", 2.55); sfIn("#h1", 3.2, 0.08);
@@ -273,7 +274,7 @@ popIn("#n1", 31.9); popIn("#n2", 33.6);
 flash(36.03, 0.9);
 tl.set("#b2", { opacity: 0 }, 36.03);
 tl.set("#stage", CF, 36.03);
-tl.to("#stage", { x: CF.x - 0.05 * 540, y: CF.y - 0.05 * 676, scale: 1.95, duration: 4.7, ease: "sine.inOut", ...IR }, 36.1);
+tl.to("#stage", { y: 130, duration: 4.7, ease: "sine.inOut", ...IR }, 36.1);
 tl.set("#dots", { opacity: 1 }, 36.03);
 tl.fromTo("#wave", { opacity: 0, x: 0 }, { opacity: 0.9, duration: 0.5 }, 36.1);
 tl.to("#wave", { x: -370, duration: 4.6, ease: "none", ...IR }, 36.1);
