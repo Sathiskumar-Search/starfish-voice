@@ -121,8 +121,11 @@ for b0 in range(0, n_frames, BS):
         # feathered mask: lower ~55% of the box, soft edges
         mh, mw = y2 - y1, x2 - x1
         mask = np.zeros((mh, mw), np.float32)
-        cv2.ellipse(mask, (mw // 2, int(mh * 0.72)), (int(mw * 0.36), int(mh * 0.30)), 0, 0, 360, 1, -1)
-        mask = cv2.GaussianBlur(mask, (0, 0), max(2, mw * 0.06))[..., None]
+        # kept well inside the box so the blur never reaches the box edge (no hard line on the neck)
+        cv2.ellipse(mask, (mw // 2, int(mh * 0.68)), (int(mw * 0.33), int(mh * 0.22)), 0, 0, 360, 1, -1)
+        mask = cv2.GaussianBlur(mask, (0, 0), max(2, mw * 0.05))
+        edge = np.minimum.outer(np.minimum(np.arange(mh), np.arange(mh)[::-1]), np.minimum(np.arange(mw), np.arange(mw)[::-1]))
+        mask = (mask * np.clip(edge / (0.08 * mw), 0, 1))[..., None]
         reg = f[y1:y2, x1:x2].astype(np.float32)
         f[y1:y2, x1:x2] = (p * mask + reg * (1 - mask)).astype(np.uint8)
         vw.write(f)
