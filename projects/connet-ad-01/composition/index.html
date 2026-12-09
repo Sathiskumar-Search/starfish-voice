@@ -83,7 +83,7 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:#e8e8ea; }
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="30.45" data-width="1080" data-height="1920">
+<div id="root" data-composition-id="main" data-start="0" data-duration="32.45" data-width="1080" data-height="1920">
   <div id="dots"></div>
   <svg id="wave" viewBox="0 0 1480 220"><path id="wavep" d="" fill="none" stroke="#ED3B3B" stroke-width="7" stroke-linecap="round"/></svg>
   <div id="bigword"><div class="sm">let's connect.</div><span class="gw"><span class="o">GROW</span><span class="f">GROW</span></span></div>
@@ -92,7 +92,7 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:#e8e8ea; }
 
   <div id="stage">
     <div class="pbox">
-      <video id="pv" src="assets/media/presenter.mp4" muted playsinline data-start="0" data-duration="30.45" data-track-index="1"></video>
+      <video id="pv" src="assets/media/presenter.mp4" muted playsinline data-start="0" data-duration="32.45" data-track-index="1"></video>
       <img class="gf" id="gf0" src="assets/media/glitch/g0.jpg" /><img class="gf" id="gf1" src="assets/media/glitch/g1.jpg" />
       <img class="gf" id="gf2" src="assets/media/glitch/g2.jpg" /><img class="gf" id="gf3" src="assets/media/glitch/g3.jpg" />
       <img class="gf" id="gf4" src="assets/media/glitch/g4.jpg" /><img class="gf" id="gf5" src="assets/media/glitch/g5.jpg" />
@@ -157,7 +157,15 @@ document.querySelectorAll('[data-split="w"]').forEach(el => { el.innerHTML = el.
 // red wave path (static shape, moved by the timeline)
 (function(){ let d = "M0 110"; for (let x = 0; x <= 1480; x += 10) d += " L" + x + " " + (110 + 70 * Math.sin(x / 1480 * Math.PI * 4)).toFixed(1); document.getElementById("wavep").setAttribute("d", d); })();
 
-const tl = gsap.timeline({ paused: true });
+// time warp: the cues below were written against the first voice-over; W() maps them onto the
+// ElevenLabs voice by anchoring each line's start and end (piecewise linear)
+const WA = [0, 0.34, 0.35, 5.49, 5.69, 9.31, 9.51, 14.77, 14.97, 19.75, 19.95, 24.17, 24.37, 28.29, 28.49, 30.21, 30.45];
+const WB = [0, 0.34, 0.39, 5.07, 5.37, 9.69, 10.03, 15.07, 15.41, 20.53, 20.81, 26.09, 26.37, 30.21, 30.49, 32.25, 32.45];
+const W = t => { for (let i = 1; i < WA.length; i++) if (t <= WA[i]) return WB[i - 1] + (t - WA[i - 1]) * (WB[i] - WB[i - 1]) / (WA[i] - WA[i - 1]); return t + 2; };
+const TL = gsap.timeline({ paused: true });
+const tl = new Proxy(TL, { get(o, k) { const v = o[k];
+  if (["to", "from", "fromTo", "set"].includes(k)) return (...a) => { const i = a.length - 1; if (typeof a[i] === "number") a[i] = W(a[i]); v.apply(o, a); return tl; };
+  return typeof v === "function" ? v.bind(o) : v; } });
 const E3 = "power3.out", IR = { immediateRender: false };
 const hdIn = (s, t, st = 0.035) => tl.fromTo(s + " .hd .ch", { opacity: 0, yPercent: 60, scale: 0.9, filter: "blur(14px)" }, { opacity: 1, yPercent: 0, scale: 1, filter: "blur(0px)", duration: 0.8, stagger: st, ease: E3 }, t);
 const sfIn = (s, t, st = 0.06) => tl.fromTo(s + " .sb .wd", { opacity: 0, y: 18, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.65, stagger: st, ease: E3 }, t);
@@ -177,8 +185,8 @@ const zoom = (t, f, d = 1.0) => tl.to("#stage", { ...f, duration: d, ease: "expo
 const CF = { x: 540 - 2.0 * 546, y: 300 - 2.0 * 693, scale: 2.0 };
 
 // decor squares rotate slowly over the video
-tl.fromTo("#dq1", { rotation: 0 }, { rotation: 180, duration: 30.45, ease: "none" }, 0);
-tl.fromTo("#dq2", { rotation: 0 }, { rotation: -180, duration: 30.45, ease: "none" }, 0);
+tl.fromTo("#dq1", { rotation: 0 }, { rotation: 180, duration: 32.45, ease: "none" }, 0);
+tl.fromTo("#dq2", { rotation: 0 }, { rotation: -180, duration: 32.45, ease: "none" }, 0);
 tl.fromTo("#wm", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 1.0);
 
 // ---------- S1 hook: glitch reveal + very fast zoom-out ----------
@@ -240,8 +248,8 @@ tl.fromTo("#bigword", { opacity: 0, scale: 0.86, filter: "blur(16px)" }, { opaci
 popIn("#cta", 29.05);
 
 window.__timelines = window.__timelines || {};
-window.__timelines["main"] = tl;
-tl.seek(0);
+window.__timelines["main"] = TL;
+TL.seek(0);
 </script>
 </body>
 </html>
