@@ -34,3 +34,11 @@ voiceover: audio/vo_full.mp3 (49.8 s).
 - Clip 0.00 to 5.18 s = voiceover 0.00 to 5.18 s (hook, ends on "Laundry.")
 - Clip 5.48 to 13.64 s = voiceover 41.50 to 49.66 s (closing line, CTA and phone number)
 - Middle of the edit (VO 5.2 to 41.5 s): motion graphics over `audio/vo_full.mp3`.
+
+## Final edit
+`renders/starfish_newbiz_concept.mp4` (51 s, 1080x1920, -14 LUFS).
+- Presenter (lip-synced, background removed) only at 0 to 5.2 s and 41.5 s to 49.7 s.
+- Motion graphics over the voiceover for 5.2 to 41.5 s: customers grid, every-day week strip,
+  "pay for it" growth chart, "go wrong" warning, three mistakes with water and power gauges,
+  Starfish logo reveal, 18 years counter, model cards, budget / plant / service path.
+- End card 49.7 to 51 s. Composition: `composition/index.html`; mix: `scripts/mix_newbiz.py`.
