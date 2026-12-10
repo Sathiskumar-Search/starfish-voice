@@ -25,6 +25,8 @@ Planned: `ANTHROPIC_API_KEY`, `LLM_MODEL_TRIAGE`, `LLM_MODEL_STANDARD`, `LLM_MOD
 | `API_BASE_URL` | yes | Server-side only. Default `http://localhost:8000`. |
 | `NEXT_PUBLIC_SUPABASE_URL` | prod | Public. |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | prod | Public publishable (or legacy anon) key. Never the service role key. |
+| `API_PROTECTION_BYPASS` | preview | Server-side only. Vercel automation bypass secret of the API project, sent as `x-vercel-protection-bypass`. Secret. |
+| `DEMO_ALLOW_NO_AUTH` | preview | `true` lets a production build open without Supabase. Only behind Vercel Authentication. |
 
 ## Compose
 

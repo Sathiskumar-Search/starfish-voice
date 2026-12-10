@@ -15,9 +15,11 @@ export async function proxy(request: NextRequest) {
   const isPublic = PUBLIC_PATHS.some((p) => path === p || path.startsWith(`${p}/`));
 
   if (!url || !key) {
-    // No auth configured. Allowed only for local development; production shows /login,
+    // No auth configured. Allowed for local development; production shows /login,
     // which explains the missing configuration.
-    if (process.env.NODE_ENV === "production" && !isPublic) {
+    // DEMO_ALLOW_NO_AUTH=true is for protected preview deployments only (see DEPLOYMENT_GUIDE.md).
+    const demoAllowed = process.env.DEMO_ALLOW_NO_AUTH === "true";
+    if (process.env.NODE_ENV === "production" && !demoAllowed && !isPublic) {
       return NextResponse.redirect(new URL("/login", request.url));
     }
     return NextResponse.next();

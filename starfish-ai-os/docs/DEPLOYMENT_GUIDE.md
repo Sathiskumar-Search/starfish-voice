@@ -34,6 +34,17 @@ cd backend && ruff check app tests && ruff format --check app tests && mypy app 
 cd frontend && npx next typegen && npm run typecheck && npm run lint && npm test && npm run build
 ```
 
+## Protected preview on Vercel (demo mode)
+
+A preview for the StarFish team to click through, with demo data and no real sign-in. Vercel Authentication must stay on for both projects, so only members of the Vercel team can open them.
+
+1. **API project.** Vercel: Add New, Project, import `starfish-voice`, name `starfish-ai-os-api`, Root Directory `starfish-ai-os/backend` (framework is detected as FastAPI from `index.py`). Environment variables (Preview): `ENVIRONMENT=development`, `AUTH_DEV_BYPASS=true`. Deploy.
+2. In the API project: Settings, Deployment Protection, Protection Bypass for Automation, create a secret. Copy it.
+3. **Web project.** Import the same repository again, name `starfish-ai-os`, Root Directory `starfish-ai-os/frontend`. Environment variables (Preview): `API_BASE_URL=<API preview or branch URL>`, `API_PROTECTION_BYPASS=<secret from step 2>`, `DEMO_ALLOW_NO_AUTH=true`. Deploy.
+4. Open the web project's preview URL while signed in to Vercel.
+
+`DEMO_ALLOW_NO_AUTH` and `AUTH_DEV_BYPASS` must never be set on a deployment without Vercel Authentication, and never in production once Supabase is connected.
+
 ## Staging and production
 
 Not deployed. Before any external deployment, get explicit approval from StarFish. Requirements:

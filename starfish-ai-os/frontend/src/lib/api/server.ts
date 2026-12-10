@@ -16,6 +16,9 @@ export async function apiGet<T>(path: string): Promise<ApiResult<T>> {
   // Per-user data: always render at request time, never during prerendering.
   await connection();
   const headers: Record<string, string> = { Accept: "application/json" };
+  // Lets the web server reach an API deployment that sits behind Vercel Deployment Protection.
+  const bypass = process.env.API_PROTECTION_BYPASS;
+  if (bypass) headers["x-vercel-protection-bypass"] = bypass;
   const supabase = await createSupabaseServerClient();
   if (supabase) {
     const { data } = await supabase.auth.getSession();
