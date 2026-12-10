@@ -1,0 +1,42 @@
+[project]
+name = "starfish-ai-os-backend"
+version = "0.1.0"
+description = "StarFish AI OS API: FastAPI modular monolith"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.166",
+  "uvicorn[standard]>=0.56",
+  "pydantic-settings>=2.16",
+  "pyjwt[crypto]>=2.15",
+  "httpx>=0.29",
+  "sqlalchemy>=2.1",
+  "psycopg[binary]>=3.3",
+  "alembic>=1.20",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=9", "ruff>=0.17", "mypy>=2.4"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "ASYNC"]
+ignore = ["B008"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S105", "S106"]
+"app/services/demo_data.py" = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["tests.*"]
+disallow_untyped_defs = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

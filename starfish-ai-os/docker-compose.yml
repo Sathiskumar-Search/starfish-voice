@@ -1,0 +1,58 @@
+# StarFish AI OS local stack. See docs/DEPLOYMENT_GUIDE.md.
+#   docker compose up --build                      # db + api + web
+#   docker compose --profile automation up -d n8n  # optional n8n
+# Development defaults only. Do not reuse these passwords anywhere else.
+name: starfish-ai-os
+
+services:
+  db:
+    # PostgreSQL 16 with pgvector for knowledge retrieval (Milestone 6).
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: starfish
+      POSTGRES_PASSWORD: starfish
+      POSTGRES_DB: starfish
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: [db-data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U starfish"]
+      interval: 5s
+      retries: 10
+
+  api:
+    build: ./backend
+    env_file:
+      - path: ./backend/.env
+        required: false
+    environment:
+      DATABASE_URL: postgresql+psycopg://starfish:starfish@db:5432/starfish
+      CORS_ORIGINS: '["http://localhost:3000"]'
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      db: { condition: service_healthy }
+
+  web:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_SUPABASE_URL: ${NEXT_PUBLIC_SUPABASE_URL:-}
+        NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:-}
+    environment:
+      API_BASE_URL: http://api:8000
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on: [api]
+
+  n8n:
+    # Optional workflow automation (Milestone 7). Bound to localhost only.
+    image: n8nio/n8n:latest
+    profiles: [automation]
+    environment:
+      N8N_HOST: localhost
+      N8N_SECURE_COOKIE: "false"
+      GENERIC_TIMEZONE: Asia/Kolkata
+    ports: ["127.0.0.1:5678:5678"]
+    volumes: [n8n-data:/home/node/.n8n]
+
+volumes:
+  db-data:
+  n8n-data:
