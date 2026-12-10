@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Env files (never commit secrets)
+.env
+.env.*
+!.env.example
+
+# Generated static preview (published as a claude.ai page)
+preview/

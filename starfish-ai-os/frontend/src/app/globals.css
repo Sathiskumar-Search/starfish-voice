@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+/*
+ * StarFish AI OS design tokens.
+ * Source of truth: Figma file "StarFish AI OS - Premium UI", collections "SF Color" and
+ * "SF Dimension". Keep names in step with the Figma variables (see docs/DESIGN_SYSTEM.md).
+ */
+@theme {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: #f7f7f4;
+  --color-surface: #ffffff;
+  --color-subtle: #f3f3ef;
+  --color-hover: #efefea;
+
+  --color-sidebar: #121317;
+  --color-sidebar-hover: #1d1f25;
+  --color-sidebar-active: #25272e;
+  --color-sidebar-border: #24262c;
+  --color-sidebar-text: #a6a9b1;
+
+  --color-line: #e8e7e1;
+  --color-line-strong: #d9d8d1;
+
+  --color-ink: #16171b;
+  --color-ink-2: #4b4e57;
+  --color-ink-3: #8a8d95;
+
+  --color-brand: #fcc800;
+  --color-brand-hover: #f2bf00;
+  --color-brand-soft: #fff6cf;
+  --color-brand-ink: #7a5e00;
+
+  --color-success: #15803d;
+  --color-success-soft: #e7f6ec;
+  --color-danger: #c62828;
+  --color-danger-soft: #fdecec;
+  --color-info: #1d4ed8;
+  --color-info-soft: #e8eefd;
+  --color-warning: #b45309;
+  --color-warning-soft: #fef3e2;
+  --color-ai: #6d28d9;
+  --color-ai-soft: #f1eafe;
+
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  --shadow-card: 0 1px 2px rgb(22 23 27 / 0.04), 0 2px 8px -2px rgb(22 23 27 / 0.05);
+  --shadow-overlay: 0 24px 64px -16px rgb(22 23 27 / 0.25);
+
+  --text-overline: 11px;
+  --text-overline--line-height: 14px;
+  --text-overline--letter-spacing: 0.06em;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand;
+  }
+}
+
+@utility eyebrow {
+  @apply text-overline font-semibold uppercase text-ink-3;
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
