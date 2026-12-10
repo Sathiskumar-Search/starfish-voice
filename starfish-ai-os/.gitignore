@@ -12,3 +12,6 @@ htmlcov/
 .env
 .env.*
 !.env.example
+
+# Generated static preview (published as a claude.ai page)
+preview/
