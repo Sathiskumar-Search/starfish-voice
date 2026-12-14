@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Inter Tight"; src: url("assets/fonts/InterTight.ttf") format("truetype"); font-weight: 100 900; font-display: block; }
+@font-face { font-family: "Quote"; src: url("assets/fonts/LiberationSerif-BoldItalic.ttf") format("truetype"); font-weight: 700; font-style: italic; font-display: block; }
+:root { --y:#F6D200; --ink:#1F211C; --cream:#F7F3EA; }
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:#000; }
+#root { position:relative; width:1080px; height:1920px; overflow:hidden; font-family:"Inter Tight", sans-serif; color:var(--ink); background:var(--ink); }
+.sc { position:absolute; left:0; top:0; width:1080px; height:1920px; opacity:0; overflow:hidden; }
+.ct { position:absolute; left:60px; width:960px; text-align:center; }
+.q { font:700 italic 92px/1.08 "Quote", serif; letter-spacing:-0.01em; }
+.q .mk { color:var(--y); }
+.echo { opacity:0; }
+.sub { font:800 60px/1.1 "Inter Tight"; letter-spacing:-0.02em; }
+.kick { font:800 34px/1 "Inter Tight"; letter-spacing:0.3em; text-transform:uppercase; }
+.chip { display:inline-block; background:var(--ink); color:#fff; font:800 54px/1 "Inter Tight"; padding:22px 34px 20px; border-radius:22px; }
+.chip.y { background:var(--y); color:var(--ink); }
+.w { display:inline-block; opacity:0; }
+
+/* top logo */
+#logo { position:absolute; left:50%; top:64px; width:330px; height:116px; margin-left:-165px; background:#fff; border-radius:60px; z-index:80; box-shadow:0 14px 40px rgba(0,0,0,0.22); display:flex; align-items:center; justify-content:center; }
+#logo img { width:250px; }
+
+/* presenter */
+#pw { position:absolute; inset:0; z-index:5; opacity:0; }
+#pw video { position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; }
+#pshade { position:absolute; left:0; bottom:0; width:1080px; height:700px; background:linear-gradient(rgba(0,0,0,0), rgba(0,0,0,0.55)); }
+#cap { position:absolute; left:60px; width:960px; top:1500px; text-align:center; z-index:30; }
+#cap .c { position:absolute; left:0; width:960px; opacity:0; }
+#cap .c span { display:inline-block; background:rgba(31,33,28,0.86); color:#fff; font:800 56px/1.15 "Inter Tight"; padding:18px 30px 16px; border-radius:20px; }
+#cap .c span b { color:var(--y); font-weight:900; }
+
+/* poet */
+#s_poet { background:var(--ink); }
+#poet_t { top:560px; color:#fff; font:900 150px/0.9 "Inter Tight"; letter-spacing:-0.04em; }
+#poet_t i { display:block; font:700 italic 70px/1.2 "Quote", serif; color:var(--y); letter-spacing:0; margin:6px 0; }
+#poet_k { top:1120px; color:rgba(255,255,255,0.7); }
+#poet_n { top:1190px; color:var(--y); font:700 italic 104px/1.05 "Quote", serif; }
+#poet_line { position:absolute; left:340px; top:1090px; width:400px; height:4px; background:var(--y); }
+
+/* cloth */
+#s_cloth, #s_white { background:var(--cream); }
+.cloth { position:absolute; left:170px; top:820px; width:740px; height:620px; border-radius:26px; background:
+  repeating-linear-gradient(0deg, rgba(0,0,0,0.035) 0 2px, transparent 2px 9px),
+  repeating-linear-gradient(90deg, rgba(0,0,0,0.03) 0 2px, transparent 2px 9px), #fff;
+  box-shadow:0 40px 80px rgba(60,45,20,0.25); overflow:hidden; }
+.cloth .fold { position:absolute; left:0; top:0; width:100%; height:100%; background:linear-gradient(115deg, rgba(0,0,0,0) 40%, rgba(0,0,0,0.06) 48%, rgba(0,0,0,0) 56%); }
+.st { position:absolute; border-radius:50%; background:radial-gradient(circle at 40% 40%, #7a5a33, #4d361b 70%); opacity:0.85; filter:blur(1px); }
+.lbl { position:absolute; opacity:0; }
+#cl_q { top:420px; }
+#sweep { position:absolute; top:-40px; left:-300px; width:260px; height:700px; background:linear-gradient(90deg, rgba(255,255,255,0), #fff 40%, #fff 60%, rgba(255,255,255,0)); transform:rotate(12deg); }
+#glow { position:absolute; left:170px; top:820px; width:740px; height:620px; border-radius:26px; box-shadow:0 0 0 rgba(246,210,0,0); }
+.spark { position:absolute; width:46px; height:46px; opacity:0; }
+.spark:before, .spark:after { content:""; position:absolute; left:20px; top:0; width:6px; height:46px; background:var(--y); border-radius:3px; }
+.spark:after { transform:rotate(90deg); }
+
+/* soil */
+#s_soil { background:radial-gradient(ellipse at 50% 70%, #9a6b3e, #5a3a1c 60%, #2e1d0d); }
+#soil_ground { position:absolute; left:-40px; top:1400px; width:1160px; height:600px; background:radial-gradient(ellipse at 50% 0%, #7b5129, #3b2410 70%); border-radius:50% 50% 0 0; }
+.grain { position:absolute; width:12px; height:12px; border-radius:50%; background:#e9d9bd; opacity:0.75; }
+#so_q { top:520px; color:#fff; }
+
+/* stone */
+#s_stone { background:radial-gradient(ellipse at 50% 40%, #4a4d52, #1d1f22 70%); }
+#stone { position:absolute; left:120px; top:1080px; width:840px; height:380px; border-radius:46% 54% 40% 48% / 60% 55% 45% 40%; background:radial-gradient(ellipse at 35% 30%, #8d9196, #55595e 55%, #2e3134); box-shadow:inset -30px -40px 60px rgba(0,0,0,0.5), 0 40px 70px rgba(0,0,0,0.6); }
+#crack { position:absolute; left:120px; top:1080px; width:840px; height:380px; }
+#st_q { top:440px; color:#fff; }
+
+/* beat */
+#s_beat { background:#000; }
+#bv { position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; }
+#btop { position:absolute; left:0; top:0; width:1080px; height:900px; background:linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0)); }
+#bbot { position:absolute; left:0; bottom:0; width:1080px; height:800px; background:linear-gradient(rgba(0,0,0,0), rgba(0,0,0,0.8)); }
+#bt_q { top:300px; color:#fff; font-size:84px; }
+.hit { position:absolute; left:0; width:1080px; text-align:center; font:900 170px/1 "Inter Tight"; letter-spacing:-0.05em; color:#fff; text-transform:uppercase; opacity:0; }
+#hit3 { color:var(--y); font-size:120px; }
+
+/* flood */
+#s_flood { background:linear-gradient(#0d2a44, #114a73 60%, #1a6fa3); }
+.wave { position:absolute; left:-1080px; width:3240px; height:1400px; }
+#fl_q { top:330px; color:#fff; }
+#fcard { position:absolute; left:240px; top:1000px; width:600px; height:600px; border-radius:50%; overflow:hidden; border:10px solid rgba(255,255,255,0.9); opacity:0; box-shadow:0 30px 80px rgba(0,0,0,0.4); }
+#fcard video { width:100%; height:100%; object-fit:cover; }
+.fw { position:absolute; left:0; width:1080px; text-align:center; font:900 96px/1 "Inter Tight"; color:#fff; letter-spacing:-0.03em; opacity:0; text-transform:uppercase; }
+
+/* grace */
+#s_grace { background:radial-gradient(ellipse at 50% 0%, #fff6cf, #f3c84a 40%, #b97a17 85%); }
+#rays { position:absolute; left:-460px; top:-1000px; width:2000px; height:2000px; background:repeating-conic-gradient(from 0deg, rgba(255,255,255,0.35) 0deg 6deg, rgba(255,255,255,0) 6deg 18deg); border-radius:50%; }
+.mote { position:absolute; width:16px; height:16px; border-radius:50%; background:#fff; box-shadow:0 0 18px 6px rgba(255,255,255,0.7); opacity:0; }
+#gr_q { top:620px; color:var(--ink); }
+#gr_s { top:1320px; color:var(--ink); }
+
+/* 18 years */
+#s_18 { background:var(--y); }
+#n18 { top:250px; font:900 560px/0.82 "Inter Tight"; letter-spacing:-0.06em; color:var(--ink); }
+#y18 { top:720px; }
+#row { position:absolute; left:60px; top:960px; width:960px; height:420px; display:flex; gap:24px; }
+.tile { flex:1; background:#fff; border-radius:28px; overflow:hidden; position:relative; opacity:0; box-shadow:0 24px 50px rgba(31,33,28,0.25); }
+.tile video, .tile img { position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover; }
+.tile img.ct2 { object-fit:contain; padding:18px; }
+.tile span { position:absolute; left:0; bottom:0; width:100%; text-align:center; background:var(--ink); color:#fff; font:800 26px/1 "Inter Tight"; letter-spacing:0.12em; padding:14px 0 12px; text-transform:uppercase; }
+#flow { position:absolute; left:60px; width:960px; top:1470px; text-align:center; font:900 76px/1.1 "Inter Tight"; letter-spacing:-0.03em; opacity:0; }
+#flow em { font-style:normal; display:inline-block; margin:0 18px; }
+
+/* closing tagline over presenter */
+#tagp { position:absolute; left:0; width:1080px; top:1460px; text-align:center; z-index:31; opacity:0; }
+#tagp span { display:inline-block; background:var(--y); color:var(--ink); font:900 80px/1 "Inter Tight"; letter-spacing:-0.02em; padding:24px 40px 20px; border-radius:24px; text-transform:uppercase; }
+
+/* end card */
+#s_end { background:var(--ink); z-index:40; }
+#end_logo { position:absolute; left:190px; top:700px; width:700px; }
+#end_t { top:1040px; color:var(--y); font:900 104px/0.95 "Inter Tight"; letter-spacing:-0.04em; text-transform:uppercase; }
+#end_s { top:1300px; color:rgba(255,255,255,0.65); }
+#end_bar { position:absolute; left:390px; top:1250px; width:300px; height:6px; background:var(--y); }
+
+#flash { position:absolute; inset:0; background:#fff; z-index:60; opacity:0; }
+#grainw { position:absolute; inset:0; z-index:70; opacity:0.05; background:url(assets/img/grain.png); mix-blend-mode:overlay; pointer-events:none; }
+.z10 { z-index:10; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-width="1080" data-height="1920" data-duration="84.5">
+  <audio id="vo" src="assets/audio/vo.mp3" data-start="0" data-duration="81.68" data-track-index="0"></audio>
+
+  <!-- presenter (three windows of the lip-synced take) -->
+  <div id="pw">
+    <div id="pv1w" style="position:absolute;inset:0;"><video id="pv1" class="clip" src="assets/media/talk.mp4" muted playsinline data-start="0" data-media-start="0" data-duration="7.95" data-track-index="1"></video></div>
+    <div id="pv2w" style="position:absolute;inset:0;"><video id="pv2" class="clip" src="assets/media/talk.mp4" muted playsinline data-start="64.5" data-media-start="7.95" data-duration="7.55" data-track-index="1"></video></div>
+    <div id="pv3w" style="position:absolute;inset:0;"><video id="pv3" class="clip" src="assets/media/talk.mp4" muted playsinline data-start="79.1" data-media-start="15.5" data-duration="2.58" data-track-index="1"></video></div>
+    <div id="pshade"></div>
+  </div>
+  <div id="cap">
+    <div class="c" id="c1"><span>Welcome to <b>Starfish</b></span></div>
+    <div class="c" id="c2"><span>Why does a laundry machine company<br>have a <b>philosophy?</b></span></div>
+    <div class="c" id="c3"><span>Let me explain ours, <b>line by line</b></span></div>
+    <div class="c" id="c4"><span>That is how we see <b>every cloth</b></span></div>
+    <div class="c" id="c5"><span><b>No stain is final.</b></span></div>
+    <div class="c" id="c6"><span>Everything can come out<br><b>clean and white again</b></span></div>
+  </div>
+  <div id="tagp"><span>Starting to Finishing</span></div>
+
+  <!-- POET -->
+  <div class="sc z10" id="s_poet">
+    <div class="ct" id="poet_t"><span class="w">PHILOSOPHY</span><i class="w">of</i><span class="w">LIFE</span></div>
+    <div id="poet_line"></div>
+    <div class="ct kick" id="poet_k"><span class="w">from the great Tamil poet</span></div>
+    <div class="ct" id="poet_n"><span class="w">Kaviarasu Kannadasan</span></div>
+  </div>
+
+  <!-- CLOTH -->
+  <div class="sc z10" id="s_cloth">
+    <div class="ct q" id="cl_q"><span class="w"><span class="mk">“</span>Life is</span> <span class="w">dirty cloth<span class="mk">”</span></span></div>
+    <div class="cloth" id="cloth1"><div class="fold"></div></div>
+    <div class="lbl chip" id="lb1" style="left:90px;top:1500px;">Mistakes</div>
+    <div class="lbl chip" id="lb2" style="left:660px;top:1500px;">Worries</div>
+    <div class="lbl chip y" id="lb3" style="left:200px;top:1640px;">The dust of everyday life</div>
+  </div>
+
+  <!-- SOIL -->
+  <div class="sc z10" id="s_soil">
+    <div id="soil_ground"></div>
+    <div id="grains"></div>
+    <div class="ct q" id="so_q"><span class="w"><span class="mk">“</span>Salty soil</span><br><span class="w">is our birth<span class="mk">”</span></span></div>
+    <div class="ct sub" id="so_s1" style="top:980px;color:#fff;"><span class="w">We come from the earth</span></div>
+    <div class="ct sub" id="so_s2" style="top:1080px;color:var(--y);"><span class="w">and it leaves its mark on us</span></div>
+  </div>
+
+  <!-- STONE -->
+  <div class="sc z10" id="s_stone">
+    <div class="ct q" id="st_q"><span class="w"><span class="mk">“</span>On the wicked stone</span><br><span class="w">of worldly life<span class="mk">”</span></span></div>
+    <div class="ct q echo" id="st_e" style="top:680px;color:rgba(255,255,255,0.28);font-size:58px;">On the wicked stone of worldly life</div>
+    <div id="stone"></div>
+    <svg id="crack" viewBox="0 0 840 380"><path id="crk" d="M420 20 L395 110 L440 170 L400 250 L430 360 M440 170 L540 210 L600 190 M400 250 L300 280" stroke="#15171a" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="ct sub" id="st_s1" style="top:1560px;color:#fff;"><span class="w">Life is not soft.</span> <span class="w" style="color:var(--y)">It is a hard stone.</span></div>
+    <div class="ct sub" id="st_s2" style="top:1680px;color:rgba(255,255,255,0.8);"><span class="w">It tests us every single day.</span></div>
+  </div>
+
+  <!-- BEAT -->
+  <div class="sc z10" id="s_beat">
+    <video id="bv" class="clip" src="assets/media/dhobi.mp4" muted playsinline data-start="34.7" data-duration="8.9" data-playback-rate="0.562" data-track-index="2"></video>
+    <div id="btop"></div><div id="bbot"></div>
+    <div class="ct q" id="bt_q"><span class="w"><span class="mk">“</span>In forceful beating,</span><br><span class="w">in complete squeeze<span class="mk">”</span></span></div>
+    <div class="ct q echo" id="bt_e" style="top:540px;color:rgba(255,255,255,0.32);font-size:52px;">In forceful beating, in complete squeeze</div>
+    <div class="hit" id="hit1" style="top:1150px;">Beaten.</div>
+    <div class="hit" id="hit2" style="top:1330px;">Squeezed.</div>
+    <div class="hit" id="hit3" style="top:1500px;">Completely.</div>
+    <div class="ct sub" id="bt_s" style="top:1680px;color:#fff;font-size:54px;"><span class="w">Just like a cloth on the washing stone.</span></div>
+  </div>
+
+  <!-- FLOOD -->
+  <div class="sc z10" id="s_flood">
+    <svg class="wave" id="wv1" viewBox="0 0 3240 1400" preserveAspectRatio="none" style="top:1920px;"><path d="M0 120 Q 135 40 270 120 T 540 120 T 810 120 T 1080 120 T 1350 120 T 1620 120 T 1890 120 T 2160 120 T 2430 120 T 2700 120 T 2970 120 T 3240 120 V1400 H0Z" fill="rgba(120,200,255,0.35)"/></svg>
+    <svg class="wave" id="wv2" viewBox="0 0 3240 1400" preserveAspectRatio="none" style="top:1920px;"><path d="M0 120 Q 135 200 270 120 T 540 120 T 810 120 T 1080 120 T 1350 120 T 1620 120 T 1890 120 T 2160 120 T 2430 120 T 2700 120 T 2970 120 T 3240 120 V1400 H0Z" fill="rgba(200,235,255,0.35)"/></svg>
+    <div class="ct q" id="fl_q"><span class="w"><span class="mk">“</span>In the flood of</span><br><span class="w">the river Adi Shiva<span class="mk">”</span></span></div>
+    <div class="ct q echo" id="fl_e" style="top:570px;color:rgba(255,255,255,0.3);font-size:64px;">In the flood of the river Adi Shiva</div>
+    <div class="fw" id="fw0" style="top:780px;font-size:64px;font-weight:800;text-transform:none;">But then comes the flood.</div>
+    <div id="fcard"><video id="fv" class="clip" src="assets/media/water.mp4" muted playsinline data-start="47.8" data-duration="2.0" data-track-index="2"></video></div>
+    <div class="fw" id="fw1" style="top:1660px;">Clean.</div>
+    <div class="fw" id="fw2" style="top:1660px;">Powerful.</div>
+    <div class="fw" id="fw3" style="top:1660px;color:var(--y);">Endless water.</div>
+  </div>
+
+  <!-- WHITE -->
+  <div class="sc z10" id="s_white">
+    <div class="ct q" id="wh_q" style="top:420px;"><span class="w"><span class="mk">“</span>All the dirt</span><br><span class="w">becomes white<span class="mk">”</span></span></div>
+    <div id="glow"></div>
+    <div class="cloth" id="cloth2"><div class="fold"></div><div id="sweep"></div></div>
+    <div class="spark" id="sp1" style="left:150px;top:800px;"></div>
+    <div class="spark" id="sp2" style="left:880px;top:900px;"></div>
+    <div class="spark" id="sp3" style="left:840px;top:1400px;"></div>
+    <div class="ct sub" id="wh_s1" style="top:1530px;"><span class="w">Every stain is gone.</span></div>
+    <div class="ct sub" id="wh_s2" style="top:1640px;color:#b08a00;"><span class="w">What was dirty is pure again.</span></div>
+  </div>
+
+  <!-- GRACE -->
+  <div class="sc z10" id="s_grace">
+    <div id="rays"></div>
+    <div id="motes"></div>
+    <div class="ct q" id="gr_q"><span class="w"><span class="mk" style="color:#fff">“</span>Under the shadow</span><br><span class="w">of his grace,</span><br><span class="w">all these creatures live,</span><br><span class="w">Adi Shiva<span class="mk" style="color:#fff">”</span></span></div>
+    <div class="ct sub" id="gr_s"><span class="w">Everything that lives,</span><br><span class="w">lives under that grace.</span></div>
+  </div>
+
+  <!-- 18 YEARS -->
+  <div class="sc z10" id="s_18">
+    <div class="ct" id="n18">18</div>
+    <div class="ct sub" id="y18"><span class="w">YEARS of Starfish machines</span></div>
+    <div id="row">
+      <div class="tile" id="t1"><video id="tv1" class="clip" src="assets/media/drum.mp4" muted playsinline data-start="74.3" data-duration="4.8" data-playback-rate="0.34" data-track-index="3"></video><span>Wash</span></div>
+      <div class="tile" id="t2"><img class="ct2" src="assets/img/iron.png"><span>Iron</span></div>
+      <div class="tile" id="t3"><img class="ct2" src="assets/img/final_hero.png"><span>Finish</span></div>
+    </div>
+    <div id="flow"><em id="f1">First wash</em><em id="f2">→</em><em id="f3">Final finish</em></div>
+  </div>
+
+  <!-- END -->
+  <div class="sc" id="s_end">
+    <img id="end_logo" src="assets/img/logo_white.png">
+    <div id="end_bar"></div>
+    <div class="ct" id="end_t"><span class="w">Starting to</span><br><span class="w">Finishing</span></div>
+    <div class="ct kick" id="end_s"><span class="w">Starfish · Philosophy of Life</span></div>
+  </div>
+
+  <div id="logo"><img src="assets/img/logo_black.png"></div>
+  <div id="flash"></div>
+  <div id="grainw"></div>
+</div>
+
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+const IR = { immediateRender:false };
+
+function scene(id, a, b){
+  tl.fromTo(id, {opacity:0}, {opacity:1, duration:0.3, ease:"power1.out", ...IR}, a);
+  if (b) tl.to(id, {opacity:0, duration:0.3, ease:"power1.in"}, b - 0.3);
+}
+function wIn(sel, t, st){
+  tl.fromTo(sel, {opacity:0, y:50, filter:"blur(8px)"}, {opacity:1, y:0, filter:"blur(0px)", duration:0.5, stagger:st||0.12, ease:"expo.out", ...IR}, t);
+}
+function cap(id, a, b){
+  tl.fromTo(id, {opacity:0, y:30}, {opacity:1, y:0, duration:0.3, ease:"back.out(2)", ...IR}, a);
+  tl.to(id, {opacity:0, duration:0.2}, b - 0.2);
+}
+function flash(t){ tl.fromTo("#flash", {opacity:0.7}, {opacity:0, duration:0.35, ...IR}, t); }
+function slowPush(id, a, b, s){ tl.fromTo(id, {scale:1}, {scale:s||1.06, duration:b-a, ease:"none", ...IR}, a); }
+
+/* logo pop */
+tl.fromTo("#logo", {y:-200}, {y:0, duration:0.6, ease:"back.out(1.8)", ...IR}, 0.1);
+
+/* ===== PRESENTER 1  0 - 7.95 ===== */
+tl.set("#pw", {opacity:1}, 0);
+tl.set("#pv2w", {opacity:0}, 0); tl.set("#pv3w", {opacity:0}, 0);
+slowPush("#pw", 0, 7.95, 1.05);
+cap("#c1", 0.15, 1.85);
+cap("#c2", 1.95, 5.4);
+cap("#c3", 5.5, 7.95);
+
+/* ===== POET 7.95 - 12.39 ===== */
+scene("#s_poet", 7.95, 12.55);
+wIn("#poet_t .w", 8.05, 0.18);
+tl.fromTo("#poet_line", {scaleX:0}, {scaleX:1, duration:0.6, ease:"expo.out"}, 9.0);
+tl.set("#poet_line", {scaleX:0}, 0);
+wIn("#poet_k .w", 9.1);
+wIn("#poet_n .w", 10.4);
+tl.fromTo("#poet_n", {scale:0.92}, {scale:1, duration:1.8, ease:"power2.out", ...IR}, 10.4);
+
+/* ===== CLOTH 12.39 - 20.9 ===== */
+scene("#s_cloth", 12.39, 21.05);
+flash(12.39);
+wIn("#cl_q .w", 12.5, 0.3);
+tl.fromTo("#cloth1", {y:120, rotation:-4, opacity:0}, {y:0, rotation:0, opacity:1, duration:0.8, ease:"expo.out", ...IR}, 12.6);
+slowPush("#s_cloth", 12.39, 21.0, 1.05);
+const STAINS = [[120,90,120],[430,60,80],[560,300,150],[200,360,100],[380,220,60],[90,480,70],[600,500,90],[300,470,50],[480,420,40],[650,120,55]];
+const c1 = document.getElementById("cloth1"), c2 = document.getElementById("cloth2");
+STAINS.forEach((s,i)=>{
+  [c1,c2].forEach((c,k)=>{
+    const d=document.createElement("div"); d.className="st s"+k; d.style.left=s[0]+"px"; d.style.top=s[1]+"px"; d.style.width=s[2]+"px"; d.style.height=(s[2]*0.82)+"px";
+    d.style.borderRadius=(40+i*3)+"% "+(60-i*2)+"% "+(50+i)+"% "+(45-i)+"%"; c.appendChild(d);
+  });
+});
+tl.set("#cloth1 .st", {scale:0}, 0);
+tl.fromTo("#cloth1 .st", {scale:0}, {scale:1, duration:0.25, stagger:0.2, ease:"back.out(3)", ...IR}, 14.6);
+tl.fromTo("#lb1", {opacity:0, scale:0.6}, {opacity:1, scale:1, duration:0.35, ease:"back.out(2.5)", ...IR}, 17.3);
+tl.fromTo("#lb2", {opacity:0, scale:0.6}, {opacity:1, scale:1, duration:0.35, ease:"back.out(2.5)", ...IR}, 18.3);
+tl.fromTo("#lb3", {opacity:0, scale:0.6}, {opacity:1, scale:1, duration:0.35, ease:"back.out(2.5)", ...IR}, 19.1);
+
+/* ===== SOIL 20.9 - 26.8 ===== */
+scene("#s_soil", 20.9, 26.95);
+const G = document.getElementById("grains");
+for (let i=0;i<60;i++){
+  const g=document.createElement("div"); g.className="grain"; const x=(i*173)%1080, sz=6+(i*7)%14;
+  g.style.left=x+"px"; g.style.top="-40px"; g.style.width=sz+"px"; g.style.height=sz+"px"; G.appendChild(g);
+  tl.fromTo(g, {y:0}, {y:1500+(i*37)%300, duration:2.5+(i%5)*0.4, ease:"power1.in", ...IR}, 20.9 + (i%20)*0.18);
+}
+wIn("#so_q .w", 21.2, 0.35);
+wIn("#so_s1 .w", 23.4);
+wIn("#so_s2 .w", 25.0);
+tl.fromTo("#soil_ground", {y:300}, {y:0, duration:1.2, ease:"expo.out", ...IR}, 21.0);
+
+/* ===== STONE 26.8 - 34.7 ===== */
+scene("#s_stone", 26.8, 34.85);
+wIn("#st_q .w", 27.0, 0.3);
+tl.fromTo("#st_e", {opacity:0, y:-20}, {opacity:1, y:0, duration:0.6, ease:"power2.out", ...IR}, 28.3);
+tl.fromTo("#stone", {y:400, opacity:0}, {y:0, opacity:1, duration:0.7, ease:"expo.out", ...IR}, 27.2);
+const crk = document.getElementById("crk"); const L = 900; crk.style.strokeDasharray=L; crk.style.strokeDashoffset=L;
+tl.to("#crk", {strokeDashoffset:0, duration:0.9, ease:"power2.out"}, 31.0);
+tl.fromTo("#stone", {x:-10}, {x:0, duration:0.3, ease:"elastic.out(1,0.3)", ...IR}, 31.0);
+wIn("#st_s1 .w", 29.6, 1.4);
+wIn("#st_s2 .w", 32.4);
+
+/* ===== BEAT 34.7 - 43.6 ===== */
+scene("#s_beat", 34.7, 43.75);
+slowPush("#bv", 34.7, 43.6, 1.1);
+wIn("#bt_q .w", 35.0, 1.4);
+tl.fromTo("#bt_e", {opacity:0}, {opacity:1, duration:0.6, ...IR}, 37.2);
+[["#hit1",38.16],["#hit2",39.24],["#hit3",40.45]].forEach(([h,t])=>{
+  tl.fromTo(h, {opacity:0, scale:1.8}, {opacity:1, scale:1, duration:0.22, ease:"power4.out", ...IR}, t);
+  tl.fromTo("#s_beat", {x:-18}, {x:0, duration:0.35, ease:"elastic.out(1,0.3)", ...IR}, t+0.05);
+});
+tl.to("#hit2", {scaleX:0.82, duration:0.5, ease:"power2.inOut", yoyo:true, repeat:1}, 39.5);
+wIn("#bt_s .w", 41.4);
+
+/* ===== FLOOD 43.6 - 50.6 ===== */
+scene("#s_flood", 43.6, 50.75);
+flash(43.6);
+wIn("#fl_q .w", 43.9, 0.35);
+tl.fromTo("#fl_e", {opacity:0}, {opacity:1, duration:0.6, ...IR}, 45.0);
+tl.fromTo("#fw0", {opacity:0, y:30}, {opacity:1, y:0, duration:0.4, ease:"expo.out", ...IR}, 46.44);
+tl.fromTo("#wv1", {y:0}, {y:-1100, duration:3.2, ease:"power2.out", ...IR}, 46.4);
+tl.fromTo("#wv2", {y:0}, {y:-950, duration:3.6, ease:"power2.out", ...IR}, 46.6);
+tl.fromTo("#wv1", {x:0}, {x:540, duration:7, ease:"none", ...IR}, 43.6);
+tl.fromTo("#wv2", {x:0}, {x:-540, duration:7, ease:"none", ...IR}, 43.6);
+tl.fromTo("#fcard", {opacity:0, scale:0.5}, {opacity:1, scale:1, duration:0.5, ease:"back.out(1.8)", ...IR}, 47.6);
+tl.to("#fcard", {opacity:0, scale:1.2, duration:0.3}, 49.8);
+[["#fw1",48.05,48.6],["#fw2",48.6,49.3],["#fw3",49.3,50.6]].forEach(([w,a,b])=>{
+  tl.fromTo(w, {opacity:0, scale:1.4}, {opacity:1, scale:1, duration:0.2, ease:"power3.out", ...IR}, a);
+  if (b < 50.5) tl.to(w, {opacity:0, duration:0.1}, b-0.05);
+});
+
+/* ===== WHITE 50.6 - 56.7 ===== */
+scene("#s_white", 50.6, 56.85);
+wIn("#wh_q .w", 50.9, 0.35);
+tl.fromTo("#cloth2", {y:80, opacity:0}, {y:0, opacity:1, duration:0.6, ease:"expo.out", ...IR}, 50.7);
+tl.set("#cloth2 .st", {scale:1, opacity:0.85}, 0);
+tl.fromTo("#sweep", {x:0}, {x:1400, duration:1.0, ease:"power2.inOut", ...IR}, 52.6);
+tl.fromTo("#cloth2 .st", {scale:1, opacity:0.85}, {scale:0, opacity:0, duration:0.3, stagger:0.06, ease:"power2.in", ...IR}, 52.75);
+tl.fromTo("#glow", {boxShadow:"0 0 0px 0px rgba(246,210,0,0)"}, {boxShadow:"0 0 120px 40px rgba(246,210,0,0.55)", duration:0.6, ...IR}, 53.6);
+["#sp1","#sp2","#sp3"].forEach((s,i)=>{ tl.fromTo(s, {opacity:0, scale:0, rotation:0}, {opacity:1, scale:1, rotation:90, duration:0.4, ease:"back.out(3)", yoyo:true, repeat:1, ...IR}, 53.7+i*0.25); });
+wIn("#wh_s1 .w", 52.75);
+wIn("#wh_s2 .w", 54.7);
+
+/* ===== GRACE 56.7 - 64.5 ===== */
+scene("#s_grace", 56.7, 64.6);
+flash(56.7);
+tl.fromTo("#rays", {rotation:0}, {rotation:25, duration:8, ease:"none", ...IR}, 56.7);
+const M = document.getElementById("motes");
+for (let i=0;i<26;i++){
+  const m=document.createElement("div"); m.className="mote"; m.style.left=((i*211)%1000+40)+"px"; m.style.top=(1300+(i*97)%500)+"px"; M.appendChild(m);
+  tl.fromTo(m, {opacity:0, y:0}, {opacity:0.9, y:-400-(i*53)%300, duration:4+(i%4), ease:"sine.out", ...IR}, 57+(i%9)*0.4);
+}
+wIn("#gr_q .w", 57.0, 0.95);
+wIn("#gr_s .w", 61.7, 0.9);
+
+/* ===== PRESENTER 2  64.5 - 72.05 ===== */
+tl.set("#pv1w", {opacity:0}, 64.5); tl.set("#pv2w", {opacity:1}, 64.5);
+slowPush("#pw", 64.5, 72.05, 1.06);
+cap("#c4", 64.8, 67.6);
+cap("#c5", 67.85, 69.35);
+cap("#c6", 69.42, 72.0);
+
+/* ===== 18 YEARS 72.05 - 79.1 ===== */
+scene("#s_18", 72.05, 79.25);
+flash(72.05);
+tl.fromTo("#n18", {scale:2.2, opacity:0}, {scale:1, opacity:1, duration:0.6, ease:"expo.out", ...IR}, 72.35);
+wIn("#y18 .w", 72.9);
+["#t1","#t2","#t3"].forEach((t,i)=>{ tl.fromTo(t, {opacity:0, y:120}, {opacity:1, y:0, duration:0.5, ease:"back.out(1.7)", ...IR}, 74.3+i*0.45); });
+tl.fromTo("#flow", {opacity:0, y:40}, {opacity:1, y:0, duration:0.5, ease:"expo.out", ...IR}, 76.5);
+tl.fromTo("#f2", {x:-30}, {x:30, duration:0.5, yoyo:true, repeat:3, ease:"sine.inOut", ...IR}, 77.0);
+
+/* ===== PRESENTER 3  79.1 - 81.68 ===== */
+tl.set("#pv2w", {opacity:0}, 79.1); tl.set("#pv3w", {opacity:1}, 79.1);
+tl.fromTo("#tagp", {opacity:0, scale:0.6}, {opacity:1, scale:1, duration:0.4, ease:"back.out(2.4)", ...IR}, 80.2);
+
+/* ===== END 81.68 - 84.5 ===== */
+scene("#s_end", 81.6);
+tl.to("#logo", {y:-220, duration:0.4, ease:"power2.in"}, 81.5);
+tl.fromTo("#end_logo", {scale:0.7, opacity:0}, {scale:1, opacity:1, duration:0.6, ease:"expo.out", ...IR}, 81.75);
+wIn("#end_t .w", 82.1, 0.25);
+tl.fromTo("#end_bar", {scaleX:0}, {scaleX:1, duration:0.6, ease:"expo.out"}, 82.5);
+tl.set("#end_bar", {scaleX:0}, 0);
+wIn("#end_s .w", 82.8);
+
+tl.set({}, {}, 84.5);
+})();
+</script>
+</body>
+</html>
