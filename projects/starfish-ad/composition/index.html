@@ -74,6 +74,13 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:#fff; }
 #cat .item .pic img { max-width:800px; max-height:860px; filter:drop-shadow(0 30px 40px rgba(31,33,28,0.28)); }
 #cat .item .vid { position:absolute; left:190px; top:640px; width:700px; height:840px; border-radius:40px; overflow:hidden; box-shadow:0 30px 60px rgba(31,33,28,0.3); }
 #cat .item .vid video { position:absolute; left:0; top:0; width:700px; height:840px; object-fit:cover; }
+#cat .item .vid { background:#fff; }
+.fin { position:absolute; inset:0; }
+.fin .hero { position:absolute; left:40px; top:40px; width:620px; height:582px; object-fit:contain; }
+.fin .frow { position:absolute; left:22px; right:22px; bottom:26px; display:flex; gap:8px; }
+.fin .fm { flex:1; display:flex; flex-direction:column; align-items:center; }
+.fin .fm img { width:118px; height:136px; object-fit:contain; }
+.fin .fm span { margin-top:6px; font:800 17px/1.1 "Inter Tight"; letter-spacing:0.02em; text-transform:uppercase; color:#1f211c; text-align:center; white-space:nowrap; }
 #catbar { position:absolute; left:80px; top:1540px; width:920px; display:flex; gap:14px; }
 #catbar span { flex:1; height:10px; border-radius:5px; background:#e7e7e2; overflow:hidden; position:relative; }
 #catbar span i { position:absolute; inset:0; background:var(--ink); transform-origin:0 50%; transform:scaleX(0); }
@@ -214,7 +221,7 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:#fff; }
     <div class="item" id="c2"><div class="ix"><b>02</b>OF 05</div><div class="nm">Dry<br/>cleaning</div><div class="pic"><img src="assets/img/dry.png" style="height:760px" /></div></div>
     <div class="item" id="c3"><div class="ix"><b>03</b>OF 05</div><div class="nm">Laundro-<br/>mats</div><div class="pic"><img src="assets/img/laund.png" style="height:840px" /></div></div>
     <div class="item" id="c4"><div class="ix"><b>04</b>OF 05</div><div class="nm">Steam<br/>ironing</div><div class="pic"><img src="assets/img/iron.png" style="width:800px" /></div></div>
-    <div class="item" id="c5"><div class="ix"><b>05</b>OF 05</div><div class="nm">Finishing<br/>machines</div><div class="vid"><video id="v_iron" class="clip" src="assets/media/ironer.mp4" muted playsinline data-start="20.85" data-duration="1.7" data-track-index="6"></video></div></div>
+    <div class="item" id="c5"><div class="ix"><b>05</b>OF 05</div><div class="nm">Finishing<br/>machines</div><div class="vid"><div class="fin"><img class="hero" src="assets/img/fin/final_hero.png" alt="" /><div class="frow"><div class="fm"><img src="assets/img/fin/final_curved.png" alt="" /><span>Curved bed</span></div><div class="fm"><img src="assets/img/fin/final_flat.png" alt="" /><span>Flat bed</span></div><div class="fm"><img src="assets/img/fin/final_collar.png" alt="" /><span>Collar &amp; cuff</span></div><div class="fm"><img src="assets/img/fin/final_body.png" alt="" /><span>Body</span></div><div class="fm"><img src="assets/img/fin/final_leg.png" alt="" /><span>Leg</span></div></div></div></div></div>
     <div id="catbar"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></div>
   </div>
 
@@ -369,6 +376,7 @@ for (let i = 0; i < 5; i++) {
   tl.fromTo(bars[i], { scaleX: 0 }, { scaleX: 1, duration: b - a, ease: "none", ...IR }, a);
   if (i < 4) { tl.to(pic, { x: -760, rotation: -6, duration: 0.2, ease: "power2.in", ...IR }, b - 0.12); tl.set(id, { opacity: 0 }, b + 0.02); }
 }
+tl.fromTo("#c5 .fm", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.3, stagger: 0.07, ease: "back.out(2)", ...IR }, 21.2);
 tl.fromTo("#blob", { x: 0 }, { keyframes: [{ x: 40, duration: 1.0 }, { x: -40, duration: 2.0 }, { x: 0, duration: 1.9 }], ease: "sine.inOut", ...IR }, 17.4);
 
 // ---------- S10 one complete setup 22.5 - 24.25 ----------

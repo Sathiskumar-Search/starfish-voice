@@ -109,6 +109,14 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:#fff; }
 .cd .pic { position:absolute; left:40px; top:40px; width:560px; height:560px; display:flex; align-items:center; justify-content:center; border-radius:30px; background:#f4f4f0; }
 .cd .pic img { max-width:500px; max-height:520px; filter:drop-shadow(0 24px 30px rgba(31,33,28,0.25)); }
 .cd .pic video { position:absolute; left:0; top:0; width:560px; height:560px; object-fit:cover; border-radius:30px; }
+#cd4 .pic { background:#fff; box-shadow:inset 0 0 0 2px #ecece6; }
+.fin { position:absolute; inset:0; }
+#cd4 .fin img { filter:none; max-width:none; max-height:none; }
+.fin .hero { position:absolute; left:70px; top:14px; width:420px; height:394px; object-fit:contain; }
+.fin .frow { position:absolute; left:10px; right:10px; bottom:12px; display:flex; gap:4px; }
+.fin .fm { flex:1; display:flex; flex-direction:column; align-items:center; }
+.fin .fm img { width:96px; height:110px; object-fit:contain; }
+.fin .fm span { margin-top:4px; font:800 13px/1.1 "Inter Tight"; text-transform:uppercase; color:#1f211c; text-align:center; white-space:nowrap; }
 .cd .ix { position:absolute; left:48px; top:640px; font:800 32px/1 "Inter Tight"; letter-spacing:0.2em; color:#8a8b85; }
 .cd .nm { position:absolute; left:48px; top:690px; font:900 76px/0.92 "Inter Tight"; letter-spacing:-0.04em; text-transform:uppercase; }
 #s10h { position:absolute; left:80px; top:190px; font:800 40px/1 "Inter Tight"; letter-spacing:0.24em; text-transform:uppercase; }
@@ -323,7 +331,7 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:#fff; }
       <div class="cd" id="cd1"><div class="pic"><img src="assets/img/dry.png" alt="" /></div><div class="ix">02 / 05</div><div class="nm">Dry<br/>cleaning</div></div>
       <div class="cd" id="cd2"><div class="pic"><img src="assets/img/laund.png" alt="" /></div><div class="ix">03 / 05</div><div class="nm">Laundro-<br/>mats</div></div>
       <div class="cd" id="cd3"><div class="pic"><img src="assets/img/iron.png" alt="" /></div><div class="ix">04 / 05</div><div class="nm">Steam<br/>ironing</div></div>
-      <div class="cd" id="cd4"><div class="pic"><video id="v_iron" class="clip" src="assets/media/ironer.mp4" muted playsinline data-start="20.6" data-duration="2.0" data-track-index="3"></video></div><div class="ix">05 / 05</div><div class="nm">Finishing<br/>machines</div></div>
+      <div class="cd" id="cd4"><div class="pic"><div class="fin"><img class="hero" src="assets/img/fin/final_hero.png" alt="" /><div class="frow"><div class="fm"><img src="assets/img/fin/final_curved.png" alt="" /><span>Curved bed</span></div><div class="fm"><img src="assets/img/fin/final_flat.png" alt="" /><span>Flat bed</span></div><div class="fm"><img src="assets/img/fin/final_collar.png" alt="" /><span>Collar &amp; cuff</span></div><div class="fm"><img src="assets/img/fin/final_body.png" alt="" /><span>Body</span></div><div class="fm"><img src="assets/img/fin/final_leg.png" alt="" /><span>Leg</span></div></div></div></div><div class="ix">05 / 05</div><div class="nm">Finishing<br/>machines</div></div>
     </div>
     <div id="cbar"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></div>
     <div id="one"><div class="a">One</div><div class="b">complete<br/>setup</div></div>
