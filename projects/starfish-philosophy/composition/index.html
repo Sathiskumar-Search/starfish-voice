@@ -29,8 +29,9 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:#000; }
 #lg_r { opacity:0; filter:drop-shadow(0 3px 10px rgba(0,0,0,0.55)); }
 
 /* presenter */
-#pw { position:absolute; inset:0; z-index:5; opacity:0; }
-#pw video { position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; }
+#pw { position:absolute; inset:0; z-index:5; opacity:0; background:#fdfdfd; }
+#pcam { position:absolute; left:75px; top:268px; width:930px; height:1653px; -webkit-mask-image:linear-gradient(to bottom, transparent 0px, #000 160px), linear-gradient(to right, transparent 0px, #000 80px, #000 850px, transparent 930px); -webkit-mask-composite:source-in; mask-image:linear-gradient(to bottom, transparent 0px, #000 160px), linear-gradient(to right, transparent 0px, #000 80px, #000 850px, transparent 930px); mask-composite:intersect; }
+#pw video { position:absolute; left:0; top:0; width:930px; height:1653px; object-fit:cover; }
 #pshade { position:absolute; left:0; bottom:0; width:1080px; height:700px; background:linear-gradient(rgba(0,0,0,0), rgba(0,0,0,0.55)); }
 #cap { position:absolute; left:60px; width:960px; top:1500px; text-align:center; z-index:30; }
 #cap .c { position:absolute; left:0; width:960px; opacity:0; }
@@ -131,11 +132,11 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:#000; }
   <audio id="vo" src="assets/audio/vo.mp3" data-start="0" data-duration="81.68" data-track-index="0"></audio>
 
   <!-- presenter (three windows of the lip-synced take) -->
-  <div id="pw">
+  <div id="pw"><div id="pcam">
     <div id="pv1w" style="position:absolute;inset:0;"><video id="pv1" class="clip" src="assets/media/talk.mp4" muted playsinline data-start="0" data-media-start="0" data-duration="7.95" data-track-index="1"></video></div>
     <div id="pv2w" style="position:absolute;inset:0;"><video id="pv2" class="clip" src="assets/media/talk.mp4" muted playsinline data-start="64.5" data-media-start="7.95" data-duration="7.55" data-track-index="1"></video></div>
     <div id="pv3w" style="position:absolute;inset:0;"><video id="pv3" class="clip" src="assets/media/talk.mp4" muted playsinline data-start="79.1" data-media-start="15.5" data-duration="2.58" data-track-index="1"></video></div>
-    <div id="pshade"></div>
+    </div><div id="pshade"></div>
   </div>
   <div id="cap">
     <div class="c" id="c1"><span>Welcome to <b>Starfish</b></span></div>
@@ -281,7 +282,10 @@ tl.fromTo("#logo", {y:-200}, {y:0, duration:0.6, ease:"back.out(1.8)", ...IR}, 0
 /* ===== PRESENTER 1  0 - 7.95 ===== */
 tl.set("#pw", {opacity:1}, 0);
 tl.set("#pv2w", {opacity:0}, 0); tl.set("#pv3w", {opacity:0}, 0);
-slowPush("#pw", 0, 7.95, 1.05);
+tl.set("#pcam", {transformOrigin:"50% 19.5%"}, 0);
+function shot(a, b, s0, s1){ tl.set("#pcam", {scale:s0}, a); tl.fromTo("#pcam", {scale:s0}, {scale:s1, duration:b-a, ease:"none", ...IR}, a); }
+/* camera angles: wide, close-up, medium */
+shot(0, 1.9, 1.0, 1.03); shot(1.9, 5.5, 1.45, 1.5); shot(5.5, 7.95, 1.15, 1.2);
 cap("#c1", 0.15, 1.85);
 cap("#c2", 1.95, 5.4);
 cap("#c3", 5.5, 7.95);
@@ -394,7 +398,7 @@ wIn("#gr_s .w", 61.7, 0.9);
 
 /* ===== PRESENTER 2  64.5 - 72.05 ===== */
 tl.set("#pv1w", {opacity:0}, 64.5); tl.set("#pv2w", {opacity:1}, 64.5);
-slowPush("#pw", 64.5, 72.05, 1.06);
+shot(64.5, 67.85, 1.0, 1.04); shot(67.85, 69.42, 1.5, 1.55); shot(69.42, 72.05, 1.12, 1.18);
 cap("#c4", 64.8, 67.6);
 cap("#c5", 67.85, 69.35);
 cap("#c6", 69.42, 72.0);
@@ -410,6 +414,7 @@ tl.fromTo("#f2", {x:-30}, {x:30, duration:0.5, yoyo:true, repeat:3, ease:"sine.i
 
 /* ===== PRESENTER 3  79.1 - 81.68 ===== */
 tl.set("#pv2w", {opacity:0}, 79.1); tl.set("#pv3w", {opacity:1}, 79.1);
+shot(79.1, 81.68, 1.0, 1.1);
 tl.fromTo("#tagp", {opacity:0, scale:0.6}, {opacity:1, scale:1, duration:0.4, ease:"back.out(2.4)", ...IR}, 80.2);
 
 /* ===== END 81.68 - 84.5 ===== */
