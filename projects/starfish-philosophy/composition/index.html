@@ -23,8 +23,10 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:#000; }
 .w { display:inline-block; opacity:0; }
 
 /* top logo */
-#logo { position:absolute; left:50%; top:64px; width:330px; height:116px; margin-left:-165px; background:#fff; border-radius:60px; z-index:80; box-shadow:0 14px 40px rgba(0,0,0,0.22); display:flex; align-items:center; justify-content:center; }
-#logo img { width:250px; }
+#logo { position:absolute; left:50%; top:78px; width:460px; height:120px; margin-left:-230px; z-index:80; }
+#logo img { position:absolute; left:0; top:0; width:460px; }
+#lg_o { filter:drop-shadow(0 2px 6px rgba(255,255,255,0.55)); }
+#lg_r { opacity:0; filter:drop-shadow(0 3px 10px rgba(0,0,0,0.55)); }
 
 /* presenter */
 #pw { position:absolute; inset:0; z-index:5; opacity:0; }
@@ -97,8 +99,8 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:#000; }
 
 /* 18 years */
 #s_18 { background:var(--y); }
-#n18 { top:250px; font:900 560px/0.82 "Inter Tight"; letter-spacing:-0.06em; color:var(--ink); }
-#y18 { top:720px; }
+#n18 { top:290px; font:900 560px/0.82 "Inter Tight"; letter-spacing:-0.06em; color:var(--ink); }
+#y18 { top:750px; }
 #row { position:absolute; left:60px; top:960px; width:960px; height:420px; display:flex; gap:24px; }
 .tile { flex:1; background:#fff; border-radius:28px; overflow:hidden; position:relative; opacity:0; box-shadow:0 24px 50px rgba(31,33,28,0.25); }
 .tile video, .tile img { position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover; }
@@ -113,7 +115,8 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:#000; }
 
 /* end card */
 #s_end { background:var(--ink); z-index:40; }
-#end_logo { position:absolute; left:190px; top:700px; width:700px; }
+#end_card { position:absolute; left:140px; top:660px; width:800px; height:240px; }
+#end_logo { width:800px; filter:drop-shadow(0 0 40px rgba(246,210,0,0.25)); }
 #end_t { top:1040px; color:var(--y); font:900 104px/0.95 "Inter Tight"; letter-spacing:-0.04em; text-transform:uppercase; }
 #end_s { top:1300px; color:rgba(255,255,255,0.65); }
 #end_bar { position:absolute; left:390px; top:1250px; width:300px; height:6px; background:var(--y); }
@@ -227,6 +230,7 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:#000; }
 
   <!-- 18 YEARS -->
   <div class="sc z10" id="s_18">
+    <div id="band18" style="position:absolute;left:0;top:0;width:1080px;height:330px;background:linear-gradient(#1F211C 0%, #1F211C 45%, rgba(31,33,28,0));"></div>
     <div class="ct" id="n18">18</div>
     <div class="ct sub" id="y18"><span class="w">YEARS of Starfish machines</span></div>
     <div id="row">
@@ -239,13 +243,13 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:#000; }
 
   <!-- END -->
   <div class="sc" id="s_end">
-    <img id="end_logo" src="assets/img/logo_white.png">
+    <div id="end_card"><img id="end_logo" src="assets/img/logo_rev.png"></div>
     <div id="end_bar"></div>
     <div class="ct" id="end_t"><span class="w">Starting to</span><br><span class="w">Finishing</span></div>
     <div class="ct kick" id="end_s"><span class="w">Starfish · Philosophy of Life</span></div>
   </div>
 
-  <div id="logo"><img src="assets/img/logo_black.png"></div>
+  <div id="logo"><img id="lg_o" src="assets/img/logo_orig.png"><img id="lg_r" src="assets/img/logo_rev.png"></div>
   <div id="flash"></div>
   <div id="grainw"></div>
 </div>
@@ -411,12 +415,17 @@ tl.fromTo("#tagp", {opacity:0, scale:0.6}, {opacity:1, scale:1, duration:0.4, ea
 /* ===== END 81.68 - 84.5 ===== */
 scene("#s_end", 81.6);
 tl.to("#logo", {y:-220, duration:0.4, ease:"power2.in"}, 81.5);
-tl.fromTo("#end_logo", {scale:0.7, opacity:0}, {scale:1, opacity:1, duration:0.6, ease:"expo.out", ...IR}, 81.75);
+tl.fromTo("#end_card", {scale:0.7, opacity:0}, {scale:1, opacity:1, duration:0.6, ease:"expo.out", ...IR}, 81.75);
 wIn("#end_t .w", 82.1, 0.25);
 tl.fromTo("#end_bar", {scaleX:0}, {scaleX:1, duration:0.6, ease:"expo.out"}, 82.5);
 tl.set("#end_bar", {scaleX:0}, 0);
 wIn("#end_s .w", 82.8);
 
+/* logo variant per background: reversed (white Star) on dark scenes */
+[[7.95,1],[12.39,0],[20.9,1],[50.6,0],[72.05,1],[79.1,0]].forEach(([t,d])=>{
+  tl.to("#lg_r", {opacity:d, duration:0.3, ease:"none"}, t-0.15);
+  tl.to("#lg_o", {opacity:1-d, duration:0.3, ease:"none"}, t-0.15);
+});
 tl.set({}, {}, 84.5);
 })();
 </script>
