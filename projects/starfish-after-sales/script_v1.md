@@ -37,3 +37,11 @@
 ## Production notes
 - Presenter (lip sync) only at 0 to 9s and 45 to 50s, about 14s, to keep lip sync credits low. Everything else is stock footage and motion graphics.
 - Same timing grid is reused for the Tamil, Hindi, Malayalam, Kannada and Telugu versions.
+
+## Voiceover takes (voiceover/), cloned voice a31759eceefe42b6b20340dc53f3e196, s3-pro, one continuous take each
+| File | Style | Speed | Length | Credits |
+|---|---|---|---|---|
+| A_dynamic_presenter.mp3 | line by line modulation | 1.05 | 46.1s | 1,004 |
+| B_warm_storyteller.mp3 | warm, calm, sincere | 1.0 | 51.3s | 919 |
+| C_energetic_ad.mp3 | punchy ad read, shortened lines | 1.08 | 37.2s | 777 |
+| D_corporate_narrator.mp3 | deep, authoritative | 1.0 | 49.9s | 911 |
