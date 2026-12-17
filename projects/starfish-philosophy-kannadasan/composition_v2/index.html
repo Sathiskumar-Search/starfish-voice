@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="ta" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face { font-family:"Inter Tight"; src:url("assets/fonts/InterTight.ttf") format("truetype"); font-weight:100 900; font-display:block; }
+@font-face { font-family:"TaSans"; src:url("assets/fonts/noto-sans-tamil-tamil-400-normal.woff2") format("woff2"); font-weight:400; font-display:block; }
+@font-face { font-family:"TaSans"; src:url("assets/fonts/noto-sans-tamil-tamil-700-normal.woff2") format("woff2"); font-weight:700; font-display:block; }
+@font-face { font-family:"TaSans"; src:url("assets/fonts/noto-sans-tamil-tamil-900-normal.woff2") format("woff2"); font-weight:900; font-display:block; }
+@font-face { font-family:"TaSerif"; src:url("assets/fonts/noto-serif-tamil-tamil-700-normal.woff2") format("woff2"); font-weight:700; font-display:block; }
+@font-face { font-family:"TaSerif"; src:url("assets/fonts/noto-serif-tamil-tamil-900-normal.woff2") format("woff2"); font-weight:900; font-display:block; }
+:root { --navy:#0A0F24; --ivory:#F6F0E4; --gold:#E2C07A; --gold2:#C9A04E; --line:rgba(226,192,122,0.65); }
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:#000; }
+#root { position:relative; width:1080px; height:1920px; overflow:hidden; font-family:"TaSans","Inter Tight",sans-serif; color:var(--ivory); background:var(--navy); }
+.w { display:inline-block; opacity:0; }
+
+/* presenter: wide framing, full figure on the studio white */
+.pw { position:absolute; inset:0; background:#fbfbfb; overflow:hidden; }
+#pw1 { z-index:5; } #pw2 { z-index:6; opacity:0; }
+.pframe { position:absolute; left:80px; top:284px; width:920px; height:1636px; transform-origin:50% 35%;
+  -webkit-mask-image:linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%); mask-image:linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%); }
+.pframe video { position:absolute; left:0; top:0; width:920px; height:1636px; object-fit:cover; }
+.ptop { position:absolute; left:0; top:0; width:1080px; height:450px; background:linear-gradient(#fbfbfb 0%, #fbfbfb 84%, rgba(251,251,251,0) 100%); pointer-events:none; }
+.pwarm { position:absolute; inset:0; background:radial-gradient(ellipse at 50% 30%, rgba(255,244,222,0) 40%, rgba(232,214,180,0.35) 100%); pointer-events:none; }
+
+/* image scenes */
+.sc { position:absolute; inset:0; opacity:0; overflow:hidden; z-index:10; background:var(--navy); }
+.kbw { position:absolute; inset:0; }
+.kb { position:absolute; left:-54px; top:-96px; width:1188px; height:2112px; object-fit:cover; }
+.topg { position:absolute; left:0; top:0; width:1080px; height:1000px; background:linear-gradient(rgba(6,9,22,0.88) 0%, rgba(6,9,22,0.6) 45%, rgba(6,9,22,0) 100%); }
+.topg.soft { height:760px; background:linear-gradient(rgba(6,9,22,0.7), rgba(6,9,22,0)); }
+
+/* type system */
+.blk { position:absolute; left:70px; width:940px; text-align:center; }
+.kick { font:700 36px/1.3 "TaSans"; color:var(--gold); letter-spacing:0.06em; opacity:0; }
+.kick:before, .kick:after { content:""; display:inline-block; width:60px; height:2px; background:var(--line); vertical-align:middle; margin:0 18px 6px; }
+.poemL { font:900 54px/1.45 "TaSerif"; color:var(--ivory); text-shadow:0 4px 24px rgba(0,0,0,0.55); }
+.poemL .w { margin:0 7px; }
+.qm { display:block; height:70px; font:700 150px/1 Georgia,serif; color:var(--gold); opacity:0; }
+.orn { display:block; margin:26px auto 0; width:320px; height:2px; background:linear-gradient(90deg,transparent,var(--gold),transparent); transform:scaleX(0); }
+.by { margin-top:18px; font:700 34px/1 "TaSans"; color:var(--gold); letter-spacing:0.08em; opacity:0; text-shadow:0 2px 12px rgba(0,0,0,0.95), 0 0 24px rgba(0,0,0,0.7); }
+.ttl { font:900 84px/1.25 "TaSerif"; color:var(--gold); text-shadow:0 6px 30px rgba(0,0,0,0.6); }
+.ttl .w { margin:0 8px; }
+.ttl.sm { font-size:68px; }
+.tag { display:inline-block; font:700 40px/1.2 "TaSans"; color:var(--ivory); padding:16px 34px 13px; border-radius:999px; background:rgba(10,15,36,0.58); border:1.5px solid var(--line); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); box-shadow:0 12px 30px rgba(0,0,0,0.3); opacity:0; white-space:nowrap; }
+.tag.g { background:rgba(226,192,122,0.92); color:var(--navy); border-color:var(--gold); }
+.trow { position:absolute; left:40px; width:1000px; text-align:center; }
+.trow .tag { margin:10px 8px; }
+
+/* logo: one fixed glass bar */
+#logo { position:absolute; left:340px; top:58px; width:400px; height:112px; border-radius:22px; z-index:80;
+  background:rgba(10,15,36,0.88); border:1.5px solid rgba(226,192,122,0.55); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); box-shadow:0 14px 34px rgba(0,0,0,0.25); }
+#logo img { position:absolute; left:45px; top:21px; width:310px; }
+
+/* lower thirds on presenter */
+.card { position:absolute; z-index:20; opacity:0; background:rgba(10,15,36,0.82); border:1.5px solid var(--line); border-radius:26px; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); box-shadow:0 24px 60px rgba(0,0,0,0.35); }
+#name { left:70px; top:1180px; padding:28px 40px 26px; }
+#name .n { font:900 50px/1.2 "TaSerif"; color:var(--ivory); }
+#name .s { margin-top:12px; font:700 28px/1 "Inter Tight"; letter-spacing:0.3em; color:var(--gold); }
+#name .bar { position:absolute; left:40px; top:0; width:120px; height:4px; background:var(--gold); transform:scaleX(0); transform-origin:0 50%; }
+#link { left:110px; top:1200px; width:860px; height:150px; padding:0; }
+#link .a, #link .b { position:absolute; top:40px; width:330px; text-align:center; font:900 56px/1.2 "TaSerif"; color:var(--ivory); }
+#link .a { left:20px; } #link .b { right:20px; }
+#link .inf { position:absolute; left:380px; top:22px; width:100px; text-align:center; font:300 92px/1 "Inter Tight"; color:var(--gold); }
+#brand { left:60px; top:1050px; width:960px; height:400px; }
+#bletters { position:absolute; left:0; top:40px; width:960px; text-align:center; font:900 120px/1 "Inter Tight"; letter-spacing:0.08em; color:var(--gold); }
+#bletters .w { margin:0 2px; }
+#bline { position:absolute; left:120px; top:190px; width:720px; height:2px; background:linear-gradient(90deg,transparent,var(--gold),transparent); transform:scaleX(0); }
+#bmean { position:absolute; left:0; top:220px; width:960px; text-align:center; font:600 54px/1 "Inter Tight"; letter-spacing:0.06em; color:rgba(246,240,228,0.55); opacity:0; }
+#bmean b { color:var(--gold); font-weight:900; }
+#bta { position:absolute; left:0; top:300px; width:960px; text-align:center; font:700 40px/1 "TaSans"; color:var(--ivory); opacity:0; }
+#close1 { left:90px; top:1180px; width:900px; padding:30px 20px 28px; text-align:center; }
+#close1 .t { font:900 60px/1.25 "TaSerif"; color:var(--gold); }
+#close1 .s { margin-top:8px; font:700 34px/1.2 "TaSans"; color:var(--ivory); }
+#tagline { left:90px; top:1150px; width:900px; padding:36px 20px 34px; text-align:center; }
+#tagline .t { font:900 66px/1.1 "Inter Tight"; letter-spacing:0.02em; color:var(--gold); text-transform:uppercase; }
+#tagline .s { margin-top:16px; font:600 50px/1.1 "Inter Tight"; color:var(--ivory); }
+
+/* gold circle for life cycle */
+#cyc { position:absolute; left:90px; top:620px; width:900px; height:900px; }
+#cyc svg { width:900px; height:900px; overflow:visible; }
+
+/* gem glints, particles */
+.glint { position:absolute; width:70px; height:70px; opacity:0; }
+.glint:before, .glint:after { content:""; position:absolute; left:33px; top:0; width:4px; height:70px; border-radius:2px; background:#fff; box-shadow:0 0 16px #fff, 0 0 30px #bfe6ff; }
+.glint:after { transform:rotate(90deg); }
+.pt { position:absolute; border-radius:50%; background:rgba(255,238,200,0.85); box-shadow:0 0 14px 4px rgba(255,220,150,0.6); opacity:0; }
+.ff { position:absolute; width:10px; height:10px; border-radius:50%; background:#fff6b0; box-shadow:0 0 12px 5px rgba(255,230,120,0.7); opacity:0; }
+.slam { position:absolute; left:0; top:640px; width:1080px; text-align:center; font:900 140px/1.2 "TaSerif"; color:var(--gold); opacity:0; text-shadow:0 10px 40px rgba(0,0,0,0.7); }
+
+/* machines */
+#s10 { background:radial-gradient(ellipse at 50% 42%, #1c2550 0%, #0d1230 55%, #060816 100%); }
+#heroCard { position:absolute; left:150px; top:640px; width:780px; height:720px; border-radius:36px; background:#fff; border:3px solid var(--gold); overflow:hidden; box-shadow:0 40px 100px rgba(0,0,0,0.6); opacity:0; }
+#heroCard img { position:absolute; left:20px; top:20px; width:740px; height:680px; object-fit:contain; }
+#heroGlow { position:absolute; left:40px; top:500px; width:1000px; height:1000px; border-radius:50%; background:radial-gradient(circle, rgba(226,192,122,0.28), rgba(226,192,122,0) 65%); opacity:0; }
+.ring2 { position:absolute; left:540px; top:1000px; width:10px; height:10px; margin:-5px; border-radius:50%; border:2px solid var(--line); opacity:0; }
+
+/* captions */
+#capband { position:absolute; left:0; bottom:0; width:1080px; height:560px; z-index:29; background:linear-gradient(rgba(6,9,22,0) 0%, rgba(6,9,22,0.55) 45%, rgba(6,9,22,0.9) 100%); }
+#cap { position:absolute; left:70px; width:940px; top:1545px; height:240px; z-index:30; }
+#cap .c { position:absolute; left:0; top:0; width:960px; text-align:center; opacity:0; font:700 46px/1.45 "TaSans","Inter Tight"; color:#fff; text-shadow:0 3px 16px rgba(0,0,0,0.75); }
+#capline { position:absolute; left:490px; top:1522px; width:100px; height:3px; border-radius:2px; background:var(--gold); z-index:30; }
+
+/* finishing layers */
+#sweep { position:absolute; left:-900px; top:-200px; width:700px; height:2400px; z-index:58; transform:rotate(18deg); background:linear-gradient(90deg, rgba(255,226,160,0), rgba(255,226,160,0.55), rgba(255,250,235,0.85), rgba(255,226,160,0.55), rgba(255,226,160,0)); mix-blend-mode:screen; opacity:0; }
+#leak1, #leak2 { position:absolute; border-radius:50%; z-index:57; mix-blend-mode:screen; pointer-events:none; }
+#leak1 { left:-300px; top:-200px; width:1100px; height:1100px; background:radial-gradient(circle, rgba(255,170,80,0.22), rgba(255,170,80,0) 65%); }
+#leak2 { left:500px; top:1000px; width:1000px; height:1000px; background:radial-gradient(circle, rgba(255,215,150,0.16), rgba(255,215,150,0) 65%); }
+#vig { position:absolute; inset:0; z-index:62; pointer-events:none; background:radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.38) 100%); }
+#grainw { position:absolute; inset:0; z-index:70; opacity:0.06; background:url(assets/img/grain.png); mix-blend-mode:overlay; pointer-events:none; }
+#fade { position:absolute; inset:0; z-index:75; background:#000; opacity:0; }
+
+/* end card */
+#s_end { z-index:65; background:radial-gradient(ellipse at 50% 42%, #1a2250 0%, #0a0f24 60%, #05070f 100%); }
+#end_logo { position:absolute; left:200px; top:700px; width:680px; opacity:0; }
+#end_line { position:absolute; left:240px; top:930px; width:600px; height:2px; background:linear-gradient(90deg,transparent,var(--gold),transparent); transform:scaleX(0); }
+#end_t { position:absolute; left:0; top:985px; width:1080px; text-align:center; font:700 40px/1 "Inter Tight"; letter-spacing:0.36em; color:var(--gold); text-transform:uppercase; }
+#end_s { position:absolute; left:0; top:1065px; width:1080px; text-align:center; font:900 72px/1.1 "Inter Tight"; color:var(--ivory); }
+#end_ta { position:absolute; left:0; top:1185px; width:1080px; text-align:center; font:700 40px/1.2 "TaSans"; color:rgba(246,240,228,0.8); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-width="1080" data-height="1920" data-duration="100">
+  <audio id="vo" src="assets/audio/vo.mp3" data-start="0" data-duration="97.07" data-track-index="0"></audio>
+
+  <!-- presenter, scene 1 -->
+  <div class="pw" id="pw1"><div class="pframe" id="pf1"><video id="pv1" class="clip" src="assets/media/ls1.mp4" muted playsinline data-start="0" data-media-start="0" data-duration="24.0" data-track-index="1"></video></div><div class="ptop"></div><div class="pwarm"></div></div>
+  <!-- presenter, scene 3 -->
+  <div class="pw" id="pw2"><div class="pframe" id="pf2"><video id="pv3" class="clip" src="assets/media/ls3.mp4" muted playsinline data-start="87.18" data-media-start="3.38" data-duration="9.9" data-track-index="1"></video></div><div class="ptop"></div><div class="pwarm"></div></div>
+
+  <!-- presenter overlays -->
+  <div class="card" id="name"><i class="bar"></i><div class="n">ஸ்டார்ஃபிஷ் சரவணகுமார்</div><div class="s">STARFISH INDIA</div></div>
+  <div class="card" id="link"><div class="a">வாழ்க்கை</div><div class="inf">∞</div><div class="b">லாண்ட்ரி</div></div>
+  <div class="card" id="brand">
+    <div id="bletters"><span class="w">S</span><span class="w">T</span><span class="w">A</span><span class="w">R</span><span class="w">F</span><span class="w">I</span><span class="w">S</span><span class="w">H</span></div>
+    <div id="bline"></div>
+    <div id="bmean"><b>STAR</b>TING TO <b>FI</b>NI<b>SH</b>ING</div>
+    <div id="bta">ஆரம்பம் முதல் இறுதி வரை</div>
+  </div>
+  <div class="card" id="close1"><div class="t">ஸ்டார்ஃபிஷ் இந்தியா</div><div class="s">உங்க துணிகளுக்கு ஆரம்பம் முதல் இறுதி வரை பாதுகாப்பு</div></div>
+  <div class="card" id="tagline"><div class="t">Starting to Finishing</div><div class="s">We grow together!</div></div>
+
+  <!-- S1 book -->
+  <div class="sc" id="s1"><div class="kbw"><img class="kb" src="assets/scn/s01.jpg"></div><div class="topg"></div>
+    <div class="blk" style="top:270px"><div class="kick" id="s1k">எங்க கேட்டலாக் புக்ல</div></div>
+    <div class="blk" style="top:360px"><div class="ttl split" id="s1t">கவியரசர் கண்ணதாசன்</div><i class="orn" id="s1o"></i><div class="by" id="s1b">வரிகள்</div></div>
+  </div>
+
+  <!-- S2 life cycle -->
+  <div class="sc" id="s2"><div class="kbw"><img class="kb" src="assets/scn/s02.jpg"></div><div class="topg soft"></div>
+    <div id="cyc"><svg viewBox="0 0 900 900"><circle id="cycC" cx="450" cy="450" r="410" fill="none" stroke="#E2C07A" stroke-width="5" stroke-linecap="round" stroke-dasharray="2576" stroke-dashoffset="2576" opacity="0.85"/><circle id="cycD" cx="450" cy="40" r="14" fill="#F6F0E4"/></svg></div>
+    <div class="trow" style="top:240px"><span class="tag" id="s2a">மனுஷனோட வாழ்க்கை</span></div><div class="trow" style="top:335px"><span class="tag" id="s2b">துணியோட பயணம்</span></div>
+    <div class="blk" style="top:460px"><div class="ttl split" id="s2t">ஒரே சுழற்சி</div></div>
+  </div>
+
+  <!-- S3 soil cloth, poem 1 -->
+  <div class="sc" id="s3"><div class="kbw"><img class="kb" src="assets/scn/s03.jpg"></div><div class="topg"></div>
+    <div class="blk" style="top:270px"><div class="kick" id="p1k">கவியரசர் சொல்றார்</div><span class="qm" id="p1q">“</span>
+      <div class="poemL split" id="p1l1">உயிரே அழுக்குத் துணி,</div><div class="poemL split" id="p1l2">உவர்மண்ணே நம் பிறப்பு.</div>
+      <i class="orn" id="p1o"></i><div class="by" id="p1b">கவியரசர் கண்ணதாசன்</div></div>
+    <div class="trow" style="top:1220px"><span class="tag" id="s3a">உயிர் சுத்தமானது</span></div>
+    <div class="trow" style="top:1330px"><span class="tag g" id="s3b">அனுபவங்கள் = கறைகள்</span></div>
+  </div>
+
+  <!-- S4 boy -->
+  <div class="sc" id="s4"><div class="kbw"><img class="kb" src="assets/scn/s04.jpg"></div><div class="topg soft"></div>
+    <div class="blk" style="top:250px"><div class="ttl sm split" id="s4t">துணியின் பயணம்</div></div>
+    <div class="trow" style="top:380px"><span class="tag s4c">வீடு</span><span class="tag s4c">பள்ளி</span><span class="tag s4c">விளையாட்டு</span><span class="tag s4c">பயணம்</span></div>
+    <div class="trow" style="top:1330px"><span class="tag g" id="s4b">கறையும் அழுக்கும்</span></div>
+  </div>
+
+  <!-- S5 washerman, poem 2 + beat -->
+  <div class="sc" id="s5"><div class="kbw" id="s5w"><img class="kb" src="assets/scn/s05.jpg"></div><div class="topg" id="s5g"></div>
+    <div class="blk" id="p2" style="top:262px"><div class="kick" id="p2k">அடுத்ததா</div><span class="qm" id="p2q">“</span>
+      <div class="poemL split" id="p2l1">பூவுலக வாழ்க்கை எனும்</div><div class="poemL split" id="p2l2">பொல்லாத கல்லினிலே,</div>
+      <div class="poemL split" id="p2l3">மோதி அடிக்கையிலே</div><div class="poemL split" id="p2l4">முற்றும் கசக்கையிலே.</div>
+      <i class="orn" id="p2o"></i><div class="by" id="p2b">கவியரசர் கண்ணதாசன்</div></div>
+    <div class="slam" id="sl1">அடித்து</div><div class="slam" id="sl2">கசக்கி</div><div class="slam" id="sl3">துவைத்து</div>
+    <div class="trow" style="top:1330px"><span class="tag g" id="s5b">அழுக்கு முழுசா போகும்</span></div>
+  </div>
+
+  <!-- S6 gem -->
+  <div class="sc" id="s6"><div class="kbw"><img class="kb" src="assets/scn/s06.jpg"></div><div class="topg"></div>
+    <div class="trow" style="top:250px"><span class="tag s6c">சோதனைகள்</span><span class="tag s6c">வலிகள்</span><span class="tag s6c">உரசல்கள்</span></div>
+    <div class="blk" style="top:400px"><div class="ttl sm split" id="s6t">நம்மள பட்டைதீட்டுது</div></div>
+    <div id="glints"></div>
+  </div>
+
+  <!-- S7 river, poem 3 -->
+  <div class="sc" id="s7"><div class="kbw"><img class="kb" src="assets/scn/s07.jpg"></div><div class="topg"></div>
+    <div class="blk" id="p3" style="top:270px"><div class="kick" id="p3k">அடுத்த வரி</div><span class="qm" id="p3q">“</span>
+      <div class="poemL split" id="p3l1">அருட்பேராற்றல் எனும் ஆற்றில்</div><div class="poemL split" id="p3l2">வரும் வெள்ளத்திலே,</div>
+      <div class="poemL split" id="p3l3">அழுக்கெல்லாம் வெளுக்கட்டுமே.</div>
+      <i class="orn" id="p3o"></i><div class="by" id="p3b">கவியரசர் கண்ணதாசன்</div></div>
+    <div class="blk" style="top:330px"><div class="ttl split" id="s7t">அருட்பேராற்றல்</div></div>
+    <div class="trow" style="top:480px"><span class="tag" id="s7a">தூய்மை</span><span class="tag" id="s7b">புதுப்பிப்பு</span></div>
+    <div id="parts"></div>
+  </div>
+
+  <!-- S8 white -->
+  <div class="sc" id="s8"><div class="kbw"><img class="kb" src="assets/scn/s08.jpg"></div><div class="topg soft"></div>
+    <div class="blk" style="top:250px"><div class="ttl split" id="s8t">பழைய பொலிவு</div></div>
+    <div class="trow" style="top:400px"><span class="tag" id="s8a">சரியான சுத்திகரிப்பு நீர்</span></div>
+    <div class="trow" style="top:1330px"><span class="tag g" id="s8b">வெண்மை</span></div>
+    <div id="glints2"></div>
+  </div>
+
+  <!-- S9 banyan, poem 4 -->
+  <div class="sc" id="s9"><div class="kbw"><img class="kb" src="assets/scn/s09.jpg"></div><div class="topg"></div>
+    <div class="blk" id="p4" style="top:270px"><div class="kick" id="p4k">கடைசியா</div><span class="qm" id="p4q">“</span>
+      <div class="poemL split" id="p4l1">அந்த அருட்பேராற்றலின்</div><div class="poemL split" id="p4l2">நிழல் தனிலே,</div>
+      <div class="poemL split" id="p4l3">இந்த உயிரெல்லாம் வாழுதுடா.</div>
+      <i class="orn" id="p4o"></i><div class="by" id="p4b">கவியரசர் கண்ணதாசன்</div></div>
+    <div class="blk" style="top:290px"><div class="ttl split" id="s9t">அருள் நிழல்</div></div>
+    <div class="trow" style="top:440px"><span class="tag" id="s9a">அமைதி</span><span class="tag" id="s9b">பாதுகாப்பு</span></div>
+    <div id="flies"></div>
+  </div>
+
+  <!-- S10 machines -->
+  <div class="sc" id="s10">
+    <div id="heroGlow"></div>
+    <i class="ring2" id="rg1"></i><i class="ring2" id="rg2"></i><i class="ring2" id="rg3"></i>
+    <div class="blk" style="top:270px"><div class="kick" id="s10k">இதே தத்துவம்</div></div>
+    <div class="blk" style="top:360px"><div class="ttl sm split" id="s10t">எங்க இயந்திரங்கள் மூலமா</div></div>
+    <div id="heroCard"><img src="assets/img/final_hero.png"></div>
+    <div class="trow" style="top:1330px"><span class="tag g" id="s10b">உங்க துணிகளுக்கும்</span></div>
+  </div>
+
+  <!-- S11 family -->
+  <div class="sc" id="s11"><div class="kbw"><img class="kb" src="assets/scn/s10.jpg"></div><div class="topg soft"></div>
+    <div class="blk" style="top:240px"><div class="ttl sm split" id="s11t">ஆரம்பம் முதல் இறுதி வரை</div></div>
+    <div class="trow" style="top:1330px"><span class="tag g" id="s11b">சேதமில்லாத சுத்தமான பராமரிப்பு</span></div>
+  </div>
+
+  <!-- end card -->
+  <div class="sc" id="s_end">
+    <img id="end_logo" src="assets/img/logo_end.png">
+    <i id="end_line"></i>
+    <div id="end_t">Starfish India</div>
+    <div id="end_s" class="split">We grow together!</div>
+    <div id="end_ta">ஆரம்பம் முதல் இறுதி வரை</div>
+  </div>
+
+  <div id="capband"></div>
+  <i id="capline"></i>
+  <div id="cap"></div>
+  <div id="logo"><img src="assets/img/logo_rev.png"></div>
+  <div id="leak1"></div><div id="leak2"></div>
+  <div id="sweep"></div>
+  <div id="vig"></div>
+  <div id="grainw"></div>
+  <div id="fade"></div>
+
+<script>
+(function(){
+const CAPS = [["hello", 0.0, 1.88, "வணக்கம்! நான் ஸ்டார்ஃபிஷ் சரவணகுமார்."], ["link", 2.63, 5.2, "நம்ம வாழ்க்கையும், நாங்க பண்ற லாண்ட்ரி தொழிலும்"], ["link2", 5.56, 7.03, "எவ்வளவு நெருக்கமானது தெரியுமா?"], ["book", 7.45, 8.05, "அதனாலதான், எங்க கேட்டலாக் புக்ல"], ["book2", 8.42, 10.78, "கவியரசர் கண்ணதாசனோட வரிகளைச் சேர்த்திருக்கோம்."], ["brand", 10.78, 12.77, "ஏன்னா, எங்க பிராண்ட் STARFISH-ஓட அர்த்தமே"], ["stf", 13.15, 16.5, "Starting to Finishing – ஆரம்பத்துல இருந்து முடியுற வரைக்கும்!"], ["ring1", 16.97, 18.6, "ஒரு மனுஷனோட வாழ்க்கையா இருக்கட்டும்,"], ["ring2", 19.02, 20.57, "இல்ல ஒரு துணியோட வாஷிங் ப்ராசஸா இருக்கட்டும்,"], ["ring3", 20.94, 23.83, "எல்லாமே இந்த ஆரம்பம் முதல் இறுதிங்கிற சுழற்சிக்குள்ளதான் வருது."], ["p1intro", 24.18, 24.9, "கவியரசர் சொல்றார்..."], ["p1", 24.9, 26.55, "'உயிரே அழுக்குத் துணி, உவர்மண்ணே நம் பிறப்பு.'"], ["soul", 27.13, 28.08, "நம்ம உயிர் சுத்தமானதுதான்,"], ["soul2", 28.54, 31.32, "ஆனா உலகியல் அனுபவங்கள் என்னும் கறைகளால அது அழுக்கடையுது."], ["shirt", 31.74, 35.07, "அதே மாதிரிதான், ஒரு துணியும் நம்ம எல்லா இடங்களுக்கும் போயிட்டு வரும்போது"], ["shirt2", 35.07, 36.41, "கறையும் அழுக்கும் சேர்ந்துடுது."], ["p2intro", 36.93, 37.53, "அடுத்ததா..."], ["p2a", 37.89, 39.5, "'பூவுலக வாழ்க்கை எனும் பொல்லாத கல்லினிலே,"], ["p2b", 39.5, 41.55, "மோதி அடிக்கையிலே முற்றும் கசக்கையிலே.'"], ["beat", 41.91, 46.08, "துணியைக் கல்லில் அடித்து, கசக்கித் துவைச்சாதான் அழுக்கு முழுசா போகும்."], ["trial", 46.52, 47.53, "அதுபோல, வாழ்க்கையில நாம சந்திக்கிற"], ["trial2", 47.53, 49.0, "சோதனைகளும், வலிகளும், உரசல்களும்தான்"], ["gem", 49.45, 50.72, "நம்மள பட்டைதீட்டிச் சுத்தப்படுத்துது."], ["p3intro", 50.82, 51.96, "இப்போ அடுத்த வரி..."], ["p3a", 52.34, 54.99, "'அருட்பேராற்றல் எனும் ஆற்றில் வரும் வெள்ளத்திலே,"], ["p3b", 54.99, 56.22, "அழுக்கெல்லாம் வெளுக்கட்டுமே.'"], ["river", 56.58, 58.09, "சோதனைகளால் கசக்கப்பட்ட உயிர்,"], ["river2", 58.46, 61.34, "தூய்மைப்படுத்தும் அருட்பேராற்றல் என்னும் வெள்ளத்துல கலக்கும்போது"], ["river3", 61.77, 63.52, "அழுக்கெல்லாம் நீங்கி புதுப்பிப்புப் பெறுது."], ["white", 63.52, 64.48, "சரியா அதுபோலத்தான், அழுக்குத் துணியும்"], ["white2", 64.85, 67.38, "சரியான சுத்திகரிப்பு நீரில் படும்போது"], ["white3", 67.38, 68.97, "பழைய பொலிவோடு வெண்மையாக மாறுது."], ["p4intro", 69.32, 69.78, "கடைசியா..."], ["p4a", 70.14, 72.03, "'அந்த அருட்பேராற்றலின் நிழல் தனிலே,"], ["p4b", 72.37, 73.44, "இந்த உயிரெல்லாம் வாழுதுடா.'"], ["tree", 73.88, 75.63, "அந்த அருட்பேராற்றலின் அருள் நிழலில்தான்"], ["tree2", 76.07, 78.37, "ஒவ்வொரு உயிரும் அமைதியா, பாதுகாப்பா வாழுது."], ["mach", 78.37, 81.38, "இதே தத்துவத்தைத்தான், நாங்க எங்க இயந்திரங்கள் மூலமா"], ["mach2", 81.8, 83.46, "உங்க துணிகளுக்கும் கொடுக்கிறோம்,"], ["proc", 83.46, 84.96, "ஆரம்பம் முதல் இறுதி வரை"], ["proc2", 85.26, 86.73, "எந்தச் சேதமும் இல்லாத சுத்தமான பராமரிப்பா."], ["c1", 87.18, 89.4, "வாழ்க்கையைத் தூய்மைப்படுத்த எப்படி அருட்பேராற்றல் தேவையோ,"], ["c2", 89.69, 92.36, "அதுபோல உங்க துணிகளை ஆரம்பம் முதல் இறுதி வரை"], ["c3", 92.64, 94.54, "பாதுகாத்துத் தருவது ஸ்டார்ஃபிஷ் இந்தியா."], ["c4", 94.9, 96.94, "Starting to Finishing... We grow together!"]]
+;
+const NOCAP = ["p1","p2a","p2b","p3a","p3b","p4a","p4b","c4","p1intro","p2intro","p3intro","p4intro"];
+
+document.querySelectorAll(".split").forEach(el=>{
+  const words = el.textContent.trim().split(/\s+/);
+  el.innerHTML = words.map(w=>'<span class="w">'+w+'</span>').join(" ");
+});
+const capBox = document.getElementById("cap");
+const capList = CAPS.filter(c=>NOCAP.indexOf(c[0])<0);
+capList.forEach(c=>{ const d=document.createElement("div"); d.className="c"; d.id="cp_"+c[0]; d.textContent=c[3]; capBox.appendChild(d); });
+
+const tl = gsap.timeline({ paused:true });
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+const IR = { immediateRender:false };
+
+function scene(id,a,b){ tl.fromTo(id,{opacity:0},{opacity:1,duration:0.55,ease:"power1.inOut",...IR},a); if(b) tl.fromTo(id,{opacity:1},{opacity:0,duration:0.55,ease:"power1.inOut",...IR},b-0.55); }
+function kb(id,a,b,s0,s1,x0,x1,y0,y1){ tl.fromTo(id+" .kb",{scale:s0,x:x0||0,y:y0||0},{scale:s1,x:x1||0,y:y1||0,duration:b-a,ease:"none",...IR},a); }
+function words(sel,t,st){ tl.fromTo(sel,{opacity:0,y:30,filter:"blur(8px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.7,stagger:st||0.12,ease:"power3.out",...IR},t); }
+function fin(sel,t,d){ tl.fromTo(sel,{opacity:0,y:24},{opacity:1,y:0,duration:d||0.6,ease:"power3.out",...IR},t); }
+function fout(sel,t,d){ tl.fromTo(sel,{opacity:1},{opacity:0,duration:d||0.4,ease:"power1.in",...IR},t); }
+function tagIn(sel,t,st){ tl.fromTo(sel,{opacity:0,y:26,scale:0.94},{opacity:1,y:0,scale:1,duration:0.6,stagger:st||0.15,ease:"power3.out",...IR},t); }
+function line(id,a,b){ const ws=document.querySelectorAll("#"+id+" .w"); const st=Math.max(0.08,(b-a-0.35)/ws.length);
+  tl.fromTo(ws,{opacity:0,y:26,filter:"blur(8px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.6,stagger:st,ease:"power2.out",...IR},a); }
+function poem(p,tk,tq,lines,tby,tout){
+  fin("#"+p+"k",tk,0.5);
+  tl.fromTo("#"+p+"q",{opacity:0,scale:0.6},{opacity:1,scale:1,duration:0.6,ease:"power3.out",...IR},tq);
+  lines.forEach(l=>line(l[0],l[1],l[2]));
+  tl.fromTo("#"+p+"o",{scaleX:0},{scaleX:1,duration:0.8,ease:"power3.out",...IR},tby-0.2);
+  fin("#"+p+"b",tby,0.5);
+  if(tout){ const blk=document.getElementById(p+"k").parentNode; tl.fromTo(blk,{opacity:1,y:0},{opacity:0,y:-40,duration:0.5,ease:"power2.in",...IR},tout); }
+}
+function sweep(t){ tl.fromTo("#sweep",{x:0,opacity:1},{x:2600,opacity:1,duration:0.9,ease:"power2.inOut",...IR},t-0.45); tl.fromTo("#sweep",{opacity:1},{opacity:0,duration:0.1,...IR},t+0.45); }
+
+/* captions */
+capList.forEach((c,i)=>{
+  const nx = capList[i+1]; let b = c[2]+0.35; if(nx && nx[1]-c[2] < 0.6) b = nx[1];
+  const id="#cp_"+c[0];
+  tl.fromTo(id,{opacity:0,y:16},{opacity:1,y:0,duration:0.3,ease:"power2.out",...IR},c[1]);
+  tl.fromTo(id,{opacity:1},{opacity:0,duration:0.15,...IR},b-0.15);
+});
+tl.fromTo("#capline",{scaleX:0},{scaleX:1,duration:0.8,ease:"power3.out",...IR},0.2);
+
+/* logo + ambient */
+tl.fromTo("#logo",{opacity:0,y:-30},{opacity:1,y:0,duration:0.8,ease:"power3.out",...IR},0.1);
+tl.fromTo("#logo",{opacity:1},{opacity:0,duration:0.4,...IR},96.7);
+tl.fromTo(["#capband","#capline"],{opacity:1},{opacity:0,duration:0.4,...IR},96.8);
+tl.fromTo("#leak1",{x:0,y:0,opacity:0.6},{x:500,y:300,opacity:1,duration:50,ease:"sine.inOut",...IR},0);
+tl.fromTo("#leak1",{x:500,y:300,opacity:1},{x:-100,y:900,opacity:0.6,duration:50,ease:"sine.inOut",...IR},50);
+tl.fromTo("#leak2",{x:0,y:0},{x:-600,y:-500,duration:100,ease:"sine.inOut",...IR},0);
+
+/* ===== SCENE 1 presenter 0-24 (wide shot, slow pull back) ===== */
+tl.fromTo("#pf1",{scale:1.04},{scale:1.0,duration:24,ease:"none",...IR},0);
+tl.fromTo("#name",{opacity:0,x:-40},{opacity:1,x:0,duration:0.7,ease:"power3.out",...IR},0.35);
+tl.fromTo("#name .bar",{scaleX:0},{scaleX:1,duration:0.8,ease:"power3.out",...IR},0.6);
+fout("#name",2.35,0.3);
+tl.fromTo("#link",{opacity:0,y:30},{opacity:1,y:0,duration:0.6,ease:"power3.out",...IR},2.7);
+tl.fromTo("#link .a",{opacity:0,x:-30},{opacity:1,x:0,duration:0.6,ease:"power3.out",...IR},2.9);
+tl.fromTo("#link .b",{opacity:0,x:30},{opacity:1,x:0,duration:0.6,ease:"power3.out",...IR},3.9);
+tl.fromTo("#link .inf",{opacity:0,scale:0.4,rotation:-90},{opacity:1,scale:1,rotation:0,duration:0.8,ease:"back.out(1.8)",...IR},5.6);
+fout("#link",7.0,0.35);
+
+/* S1 book 7.3-11.0 */
+scene("#s1",7.3,11.05); kb("#s1",7.3,11.05,1.0,1.1,0,-30,0,-40);
+fin("#s1k",7.55,0.5); words("#s1t .w",8.45,0.18);
+tl.fromTo("#s1o",{scaleX:0},{scaleX:1,duration:0.8,ease:"power3.out",...IR},9.2); fin("#s1b",9.5,0.5);
+
+/* brand 10.9-16.6 */
+tl.fromTo("#brand",{opacity:0,y:30},{opacity:1,y:0,duration:0.6,ease:"power3.out",...IR},10.95);
+tl.fromTo("#bletters .w",{opacity:0,y:40,filter:"blur(10px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.6,stagger:0.08,ease:"power3.out",...IR},11.15);
+tl.fromTo("#bline",{scaleX:0},{scaleX:1,duration:0.9,ease:"power3.out",...IR},12.4);
+fin("#bmean",13.15,0.7);
+tl.fromTo("#bmean b",{color:"#F6F0E4"},{color:"#E2C07A",duration:0.5,stagger:0.3,...IR},13.9);
+fin("#bta",14.9,0.6);
+fout("#brand",16.45,0.35);
+
+/* S2 life cycle 16.8-24.1 */
+scene("#s2",16.8,24.15); kb("#s2",16.8,24.15,1.12,1.0,0,0,40,0);
+tagIn("#s2a",17.0); tagIn("#s2b",19.05);
+tl.fromTo("#cycC",{strokeDashoffset:2576},{strokeDashoffset:0,duration:3.2,ease:"power2.inOut",...IR},20.9);
+tl.fromTo("#cyc",{rotation:0},{rotation:360,duration:3.2,ease:"power2.inOut",...IR},20.9);
+words("#s2t .w",21.5,0.2);
+
+/* ===== SCENE 2 ===== */
+/* S3 soil 23.9-31.7 */
+scene("#s3",23.9,31.75); kb("#s3",23.9,31.75,1.0,1.12,0,0,0,-60); sweep(24.0);
+poem("p1",24.18,24.55,[["p1l1",24.9,25.75],["p1l2",25.75,26.55]],26.6,0);
+tagIn("#s3a",27.15); tagIn("#s3b",29.0);
+
+/* S4 boy 31.5-36.9 */
+scene("#s4",31.55,36.95); kb("#s4",31.55,36.95,1.08,1.0,-30,30,0,0);
+words("#s4t .w",31.8,0.2); tagIn(".s4c",32.6,0.35); tagIn("#s4b",35.1);
+
+/* S5 washerman 36.7-46.5 */
+scene("#s5",36.75,46.5); kb("#s5",36.75,46.5,1.0,1.14,0,0,0,30);
+poem("p2",36.93,37.45,[["p2l1",37.89,38.7],["p2l2",38.7,39.5],["p2l3",39.5,40.5],["p2l4",40.5,41.5]],41.25,41.75);
+fout("#s5g",41.9,0.6);
+[["#sl1",42.35],["#sl2",43.35],["#sl3",44.3]].forEach((s,i)=>{
+  tl.fromTo(s[0],{opacity:0,scale:1.6},{opacity:1,scale:1,duration:0.25,ease:"power4.out",...IR},s[1]);
+  tl.fromTo(s[0],{opacity:1},{opacity:0,duration:0.25,...IR},s[1]+0.7);
+  tl.fromTo("#s5w",{x:0,y:0},{x:14,y:-10,duration:0.05,repeat:5,yoyo:true,ease:"none",...IR},s[1]);
+});
+tagIn("#s5b",45.0);
+
+/* S6 gem 46.3-50.95 */
+scene("#s6",46.35,50.95); kb("#s6",46.35,50.95,1.15,1.0,-40,0,-40,0);
+tagIn(".s6c",47.6,0.45); words("#s6t .w",49.45,0.2);
+const G=document.getElementById("glints"); [[470,880,1],[360,1010,0.6],[620,960,0.8],[540,820,0.5],[420,930,0.7]].forEach((p,i)=>{ const g=document.createElement("i"); g.className="glint"; g.style.left=(p[0]-35)+"px"; g.style.top=(p[1]-35)+"px"; G.appendChild(g);
+  tl.fromTo(g,{opacity:0,scale:0,rotation:0},{opacity:1,scale:p[2],rotation:45,duration:0.35,ease:"back.out(3)",yoyo:true,repeat:1,...IR},49.3+i*0.22); });
+
+/* S7 river 50.75-63.6 */
+scene("#s7",50.78,63.6); kb("#s7",50.78,63.6,1.0,1.16,0,0,0,-80); sweep(50.85);
+poem("p3",50.85,51.5,[["p3l1",52.34,53.7],["p3l2",53.7,54.95],["p3l3",54.99,56.2]],55.9,56.5);
+words("#s7t .w",57.1,0.2); tagIn("#s7a",59.0); tagIn("#s7b",61.8);
+const PT=document.getElementById("parts"); for(let i=0;i<26;i++){ const d=document.createElement("i"); d.className="pt"; const s=6+(i*5)%10; d.style.width=s+"px"; d.style.height=s+"px"; d.style.left=((i*167)%1040+20)+"px"; d.style.top=(1250+(i*97)%500)+"px"; PT.appendChild(d);
+  tl.fromTo(d,{opacity:0,y:0},{opacity:0.9,y:-500-(i*53)%300,duration:3.5+(i%4)*0.6,ease:"sine.out",...IR},56.8+(i%9)*0.5); }
+
+/* S8 white 63.4-69.3 */
+scene("#s8",63.45,69.3); kb("#s8",63.45,69.3,1.12,1.0,40,-20,0,0);
+words("#s8t .w",63.8,0.2); tagIn("#s8a",64.9); tagIn("#s8b",67.5);
+const G2=document.getElementById("glints2"); [[300,900],[720,700],[560,1150],[860,1000],[200,1250]].forEach((p,i)=>{ const g=document.createElement("i"); g.className="glint"; g.style.left=p[0]+"px"; g.style.top=p[1]+"px"; G2.appendChild(g);
+  tl.fromTo(g,{opacity:0,scale:0,rotation:0},{opacity:1,scale:0.7,rotation:45,duration:0.35,ease:"back.out(3)",yoyo:true,repeat:1,...IR},67.4+i*0.25); });
+
+/* S9 banyan 69.1-78.5 */
+scene("#s9",69.15,78.5); kb("#s9",69.15,78.5,1.0,1.12,0,0,-20,40);
+poem("p4",69.3,69.75,[["p4l1",70.14,71.1],["p4l2",71.1,72.03],["p4l3",72.37,73.44]],73.1,73.75);
+words("#s9t .w",74.0,0.2); tagIn("#s9a",76.3); tagIn("#s9b",77.0);
+const FF=document.getElementById("flies"); for(let i=0;i<22;i++){ const d=document.createElement("i"); d.className="ff"; d.style.left=((i*149)%1000+30)+"px"; d.style.top=(1000+(i*83)%560)+"px"; FF.appendChild(d);
+  tl.fromTo(d,{opacity:0,x:0,y:0},{opacity:1,x:((i%5)-2)*30,y:-40-(i%4)*20,duration:1.6,yoyo:true,repeat:1,ease:"sine.inOut",...IR},73.9+(i%8)*0.45); }
+
+/* S10 machines 78.3-83.5 */
+scene("#s10",78.33,83.5); sweep(78.4);
+fin("#s10k",78.5,0.5); words("#s10t .w",79.0,0.18);
+tl.fromTo("#heroGlow",{opacity:0,scale:0.7},{opacity:1,scale:1,duration:1.2,ease:"power2.out",...IR},79.2);
+tl.fromTo("#heroCard",{opacity:0,y:80,scale:0.92},{opacity:1,y:0,scale:1,duration:0.9,ease:"power3.out",...IR},79.3);
+tl.fromTo("#heroCard img",{scale:1.0},{scale:1.08,duration:4.2,ease:"none",...IR},79.3);
+["#rg1","#rg2","#rg3"].forEach((r,i)=>{ tl.fromTo(r,{opacity:0.8,scale:1},{opacity:0,scale:120,duration:2.2,ease:"power2.out",...IR},79.6+i*0.7); });
+tagIn("#s10b",81.85);
+
+/* S11 family 83.35-87.4 */
+scene("#s11",83.4,87.45); kb("#s11",83.4,87.45,1.0,1.1,0,0,0,-30);
+words("#s11t .w",83.55,0.2); tagIn("#s11b",85.3);
+
+/* ===== SCENE 3 presenter 87.18-97.07 ===== */
+tl.fromTo("#pw2",{opacity:0},{opacity:1,duration:0.01,...IR},87.0);
+tl.fromTo("#pf2",{scale:1.0},{scale:1.035,duration:10,ease:"none",...IR},87.18);
+tl.fromTo("#close1",{opacity:0,y:30},{opacity:1,y:0,duration:0.7,ease:"power3.out",...IR},92.7);
+fout("#close1",94.6,0.3);
+tl.fromTo("#tagline",{opacity:0,y:30,scale:0.96},{opacity:1,y:0,scale:1,duration:0.7,ease:"power3.out",...IR},94.95);
+tl.fromTo("#tagline .s",{opacity:0,y:16},{opacity:1,y:0,duration:0.6,ease:"power3.out",...IR},95.9);
+
+/* END 96.95-100 */
+tl.fromTo("#s_end",{opacity:0},{opacity:1,duration:0.6,ease:"power1.inOut",...IR},96.95);
+tl.fromTo("#end_logo",{opacity:0,scale:0.92,filter:"blur(10px)"},{opacity:1,scale:1,filter:"blur(0px)",duration:1.0,ease:"power3.out",...IR},97.2);
+tl.fromTo("#end_line",{scaleX:0},{scaleX:1,duration:0.9,ease:"power3.out",...IR},97.7);
+fin("#end_t",97.5,0.6); words("#end_s .w",97.75,0.12); fin("#end_ta",98.3,0.6);
+tl.fromTo("#fade",{opacity:0},{opacity:1,duration:0.4,...IR},99.6);
+tl.set({}, {}, 100);
+})();
+</script>
+</div>
+</body>
+</html>

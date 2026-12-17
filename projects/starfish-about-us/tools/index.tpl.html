@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face { font-family:"Inter Tight"; src:url("assets/fonts/InterTight.ttf") format("truetype"); font-weight:100 900; font-display:block; }
+:root { --ink:#2E3136; --mid:#6A6E75; --lg:#E6E7E9; --off:#F4F5F6; --y:#F6D200; --y2:#B39400; }
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:#fff; }
+#root { position:relative; width:1080px; height:1920px; overflow:hidden; font-family:"Inter Tight",sans-serif; color:var(--ink); background:#fff; }
+.w { display:inline-block; opacity:0; }
+
+/* presenter */
+.pw { position:absolute; inset:0; background:#fbfbfb; overflow:hidden; opacity:0; z-index:5; }
+.pframe { position:absolute; left:80px; top:284px; width:920px; height:1636px; transform-origin:50% 35%;
+  -webkit-mask-image:linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%); mask-image:linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%); }
+.pframe video { position:absolute; left:0; top:0; width:920px; height:1636px; object-fit:cover; }
+.ptop { position:absolute; left:0; top:0; width:1080px; height:450px; background:linear-gradient(#fbfbfb 0%, #fbfbfb 84%, rgba(251,251,251,0) 100%); }
+.pyb { position:absolute; left:0; top:0; width:14px; height:1920px; background:var(--y); }
+
+/* scenes */
+.sc { position:absolute; inset:0; opacity:0; overflow:hidden; z-index:10; background:#fff; }
+.grid { position:absolute; inset:0; background-image:radial-gradient(rgba(46,49,54,0.10) 1.6px, transparent 1.8px); background-size:36px 36px; }
+.gline { position:absolute; left:0; width:1080px; height:1px; background:var(--lg); }
+.kick { position:absolute; left:80px; font:800 30px/1 "Inter Tight"; letter-spacing:0.22em; text-transform:uppercase; color:var(--mid); opacity:0; }
+.kick:before { content:""; display:inline-block; width:46px; height:8px; background:var(--y); margin-right:18px; vertical-align:middle; position:relative; top:-3px; }
+.h1 { position:absolute; left:80px; width:920px; font:900 76px/1.08 "Inter Tight"; color:var(--ink); letter-spacing:-0.01em; }
+.h1 .w { margin-right:16px; }
+.h1 em { font-style:normal; }
+.hl { position:relative; }
+.sub { position:absolute; left:80px; width:920px; font:600 40px/1.3 "Inter Tight"; color:var(--mid); opacity:0; }
+.ph { position:absolute; border-radius:30px; overflow:hidden; background:#ddd; border:10px solid #fff; box-shadow:0 30px 70px rgba(30,34,40,0.22), 0 0 0 1px rgba(0,0,0,0.04); opacity:0; }
+.ph img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.chip { display:inline-block; font:700 36px/1 "Inter Tight"; color:var(--ink); padding:22px 32px 20px; border-radius:999px; background:#fff; border:2px solid var(--lg); box-shadow:0 12px 30px rgba(30,34,40,0.10); opacity:0; white-space:nowrap; }
+.chip:before { content:""; display:inline-block; width:14px; height:14px; border-radius:50%; background:var(--y); margin-right:14px; position:relative; top:-3px; }
+.chip.y { background:var(--y); border-color:var(--y); }
+.chip.y:before { background:var(--ink); }
+.chip.d { background:var(--ink); border-color:var(--ink); color:#fff; }
+.row { position:absolute; left:40px; width:1000px; text-align:center; }
+.row .chip { margin:10px 8px; }
+.badge { position:absolute; opacity:0; background:var(--y); color:var(--ink); border-radius:24px; padding:20px 30px 18px; font:900 44px/1 "Inter Tight"; box-shadow:0 18px 40px rgba(224,188,0,0.35); }
+
+/* logo bar */
+#logo { position:absolute; left:340px; top:58px; width:400px; height:112px; border-radius:22px; z-index:80; background:rgba(255,255,255,0.94); border:1.5px solid rgba(46,49,54,0.10); box-shadow:0 14px 34px rgba(30,34,40,0.14); opacity:0; }
+#logo img { position:absolute; left:46px; top:20px; width:308px; }
+
+/* lower third cards */
+.card { position:absolute; z-index:20; opacity:0; background:rgba(255,255,255,0.96); border-radius:26px; box-shadow:0 24px 60px rgba(30,34,40,0.20); border-left:12px solid var(--y); }
+#name { left:70px; top:1190px; padding:30px 44px 28px 40px; }
+#name .n { font:900 54px/1.1 "Inter Tight"; color:var(--ink); }
+#name .s { margin-top:14px; font:800 26px/1 "Inter Tight"; letter-spacing:0.26em; color:var(--mid); }
+.lt { left:70px; top:1190px; width:940px; padding:30px 40px 30px 36px; }
+.lt .yr { display:inline-block; font:900 34px/1 "Inter Tight"; background:var(--ink); color:var(--y); padding:12px 18px 10px; border-radius:12px; }
+.lt .t { margin-top:18px; font:900 46px/1.15 "Inter Tight"; color:var(--ink); }
+.lt .s { margin-top:10px; font:600 32px/1.2 "Inter Tight"; color:var(--mid); }
+
+/* journey */
+#rail { position:absolute; left:90px; top:330px; width:900px; height:4px; background:var(--lg); border-radius:2px; }
+#railp { position:absolute; left:0; top:0; width:900px; height:4px; background:var(--y); transform-origin:0 50%; transform:scaleX(0); border-radius:2px; }
+.node { position:absolute; top:-13px; width:30px; height:30px; margin-left:-15px; border-radius:50%; background:#fff; border:4px solid var(--lg); }
+.node i { position:absolute; inset:3px; border-radius:50%; background:var(--y); transform:scale(0); }
+.node b { position:absolute; top:40px; left:-40px; width:110px; text-align:center; font:800 24px/1 "Inter Tight"; color:var(--mid); }
+.jy { position:absolute; left:80px; top:420px; font:900 170px/1 "Inter Tight"; letter-spacing:-0.03em; color:var(--ink); opacity:0; }
+.jy span { color:var(--y2); }
+.jt { position:absolute; left:80px; top:600px; width:920px; font:800 48px/1.15 "Inter Tight"; color:var(--ink); opacity:0; }
+.jt small { display:block; margin-top:10px; font:600 34px/1.2 "Inter Tight"; color:var(--mid); }
+.jph { left:80px; top:780px; width:920px; height:640px; }
+#jvb { position:absolute; left:120px; top:1280px; z-index:3; opacity:0; display:flex; align-items:center; background:#fff; border-radius:999px; padding:16px 30px 16px 16px; box-shadow:0 16px 40px rgba(30,34,40,0.2); font:800 34px/1 "Inter Tight"; }
+#jvb .f { width:64px; height:64px; border-radius:50%; margin-right:-14px; border:4px solid #fff; }
+#jvb .in { background:linear-gradient(#FF9933 0 33%, #fff 33% 66%, #138808 66%); }
+#jvb .cn { background:#DE2910; position:relative; }
+#jvb .cn:after { content:"★"; position:absolute; left:12px; top:9px; color:#FFDE00; font-size:26px; }
+#jvb span { margin-left:30px; }
+#bigcity { position:absolute; right:110px; top:1296px; z-index:3; }
+
+/* global */
+#sky { position:absolute; left:60px; top:700px; width:960px; height:560px; }
+#sky path, #sky line { fill:none; stroke:var(--ink); stroke-width:5; stroke-linecap:round; stroke-linejoin:round; }
+#sky .gnd { stroke:var(--y); stroke-width:8; }
+#seal { position:absolute; left:290px; top:560px; width:500px; height:500px; border-radius:50%; background:var(--y); opacity:0; box-shadow:0 30px 80px rgba(224,188,0,0.45); }
+#seal .n { position:absolute; left:0; top:92px; width:500px; text-align:center; font:900 240px/1 "Inter Tight"; color:var(--ink); letter-spacing:-0.04em; }
+#seal .t { position:absolute; left:0; top:340px; width:500px; text-align:center; font:900 46px/1 "Inter Tight"; letter-spacing:0.3em; color:var(--ink); }
+#seal .r { position:absolute; inset:22px; border-radius:50%; border:3px dashed rgba(46,49,54,0.45); }
+
+/* map */
+#map { position:absolute; left:150px; top:500px; width:780px; height:887px; }
+#map svg { width:780px; height:887px; overflow:visible; }
+#map path.st { fill:#ECEDEF; stroke:#fff; stroke-width:1.2; }
+.pin { position:absolute; width:0; height:0; opacity:0; }
+.pin .d { position:absolute; left:-15px; top:-15px; width:30px; height:30px; border-radius:50%; background:var(--y); border:5px solid #fff; box-shadow:0 6px 16px rgba(30,34,40,0.35); }
+.pin.s .d { background:var(--ink); }
+.pin.f .d { background:#fff; border:4px dashed var(--ink); }
+.pin .l { position:absolute; top:-18px; left:24px; white-space:nowrap; font:800 26px/1 "Inter Tight"; color:var(--ink); background:rgba(255,255,255,0.92); padding:8px 12px 6px; border-radius:10px; }
+.pin.lft .l { left:auto; right:24px; }
+.pin.up .l { top:-54px; left:4px; } .pin.lo .l { top:6px; } .pin.hi .l { top:-46px; }
+.secp .ph { opacity:1; }
+.pin .c250 { position:absolute; left:-80px; top:-80px; width:160px; height:160px; border-radius:50%; border:3px solid rgba(224,188,0,0.9); background:rgba(246,210,0,0.14); transform:scale(0); }
+#legend { position:absolute; left:80px; top:1420px; width:920px; text-align:center; font:700 28px/1 "Inter Tight"; color:var(--mid); opacity:0; }
+#legend span { margin:0 14px; white-space:nowrap; }
+#legend i { display:inline-block; width:22px; height:22px; border-radius:50%; margin-right:10px; position:relative; top:3px; }
+
+/* stats */
+.stat { position:absolute; left:80px; font:900 200px/1 "Inter Tight"; letter-spacing:-0.04em; color:var(--ink); opacity:0; }
+.stat sup { font-size:110px; color:var(--y2); vertical-align:top; position:relative; top:12px; }
+.statl { position:absolute; left:84px; font:800 40px/1.2 "Inter Tight"; color:var(--mid); opacity:0; }
+.tile { position:absolute; width:290px; height:250px; border-radius:28px; background:#fff; border:2px solid var(--lg); box-shadow:0 16px 40px rgba(30,34,40,0.10); opacity:0; text-align:center; }
+.tile img, .tile svg { position:absolute; left:95px; top:36px; width:100px; height:100px; object-fit:contain; }
+.tile b { position:absolute; left:0; top:166px; width:290px; font:800 32px/1.15 "Inter Tight"; color:var(--ink); }
+.tile.on { border-color:var(--y); }
+.cat { position:absolute; top:760px; width:300px; height:533px; border-radius:26px; overflow:hidden; background:#f3f1ec; box-shadow:0 22px 50px rgba(30,34,40,0.18); opacity:0; }
+.cat img { width:100%; height:100%; object-fit:cover; }
+#lwall { position:absolute; left:60px; top:700px; width:960px; height:760px; overflow:hidden; -webkit-mask-image:linear-gradient(transparent, #000 10%, #000 90%, transparent); mask-image:linear-gradient(transparent, #000 10%, #000 90%, transparent); }
+#lgrid { position:absolute; left:0; top:0; width:960px; }
+#lgrid img { float:left; width:180px; height:130px; margin:6px; object-fit:contain; background:#fff; border-radius:16px; border:1.5px solid var(--lg); }
+
+/* infra */
+.ibig { left:80px; top:700px; width:920px; height:620px; }
+.ilab { position:absolute; left:80px; top:1336px; width:920px; opacity:0; }
+.ilab .n { font:900 110px/1 "Inter Tight"; letter-spacing:-0.03em; color:var(--ink); }
+.ilab .n span { color:var(--y2); font-size:60px; margin-left:12px; letter-spacing:0; }
+.ilab .t { margin-top:10px; font:700 36px/1.2 "Inter Tight"; color:var(--mid); }
+.half { top:700px; width:450px; height:560px; }
+
+/* phone + timer */
+#phone { position:absolute; left:110px; top:640px; width:400px; height:800px; border-radius:58px; background:var(--ink); padding:16px; box-shadow:0 40px 90px rgba(30,34,40,0.35); opacity:0; }
+#phone .scr { position:absolute; inset:16px; border-radius:44px; background:#fff; overflow:hidden; }
+#phone .hd { height:150px; background:var(--y); padding:54px 26px 0; font:900 32px/1 "Inter Tight"; color:var(--ink); }
+#phone .hd small { display:block; margin-top:8px; font:700 22px/1 "Inter Tight"; color:rgba(46,49,54,0.7); }
+#phone .it { margin:18px 20px 0; padding:18px; border-radius:18px; background:var(--off); font:800 24px/1.2 "Inter Tight"; color:var(--ink); opacity:0; }
+#phone .it small { display:block; margin-top:6px; font:600 22px/1.2 "Inter Tight"; color:var(--mid); }
+#phone .it.ok { background:#E9F7EE; }
+#phone .bt { position:absolute; left:20px; right:20px; bottom:30px; height:80px; border-radius:20px; background:var(--ink); color:#fff; text-align:center; font:800 28px/80px "Inter Tight"; }
+#timer { position:absolute; left:560px; top:720px; width:420px; height:420px; opacity:0; }
+#timer svg { width:420px; height:420px; }
+#timer .n { position:absolute; left:0; top:120px; width:420px; text-align:center; font:900 130px/1 "Inter Tight"; color:var(--ink); letter-spacing:-0.03em; }
+#timer .u { position:absolute; left:0; top:258px; width:420px; text-align:center; font:800 30px/1 "Inter Tight"; letter-spacing:0.2em; color:var(--mid); }
+#growbox { position:absolute; left:560px; top:1190px; width:420px; height:250px; opacity:0; }
+#growbox svg { width:420px; height:250px; overflow:visible; }
+
+/* sectors */
+.secp { position:absolute; inset:0; opacity:0; }
+.secp .ph { left:80px; top:690px; width:920px; height:600px; }
+.secico { position:absolute; left:80px; top:420px; width:120px; height:120px; border-radius:30px; background:var(--y); }
+.secico img, .secico svg { position:absolute; left:18px; top:18px; width:84px; height:84px; object-fit:contain; }
+.sect { position:absolute; left:230px; top:426px; font:900 64px/1 "Inter Tight"; color:var(--ink); }
+.secs { position:absolute; left:230px; top:506px; width:780px; font:600 32px/1.25 "Inter Tight"; color:var(--mid); }
+#dots { position:absolute; left:80px; top:350px; }
+#dots i { display:inline-block; width:46px; height:8px; border-radius:4px; background:var(--lg); margin-right:8px; }
+#dots i b { display:block; width:100%; height:100%; border-radius:4px; background:var(--ink); transform:scaleX(0); transform-origin:0 50%; }
+
+/* modern laundries */
+.sfp { position:absolute; top:640px; width:420px; border-radius:24px; overflow:hidden; box-shadow:0 26px 60px rgba(30,34,40,0.22); opacity:0; background:#fff; }
+.sfp img { width:100%; display:block; }
+#lakh { position:absolute; left:190px; top:1300px; width:700px; text-align:center; opacity:0; background:var(--ink); color:#fff; border-radius:30px; padding:30px 20px 28px; box-shadow:0 30px 70px rgba(30,34,40,0.35); }
+#lakh small { display:block; font:700 30px/1 "Inter Tight"; letter-spacing:0.2em; color:var(--y); text-transform:uppercase; }
+#lakh b { display:block; margin-top:14px; font:900 96px/1 "Inter Tight"; }
+
+/* vision */
+#vm .ln { margin-top:14px; font:800 40px/1.2 "Inter Tight"; color:var(--ink); opacity:0; }
+#vm .ln:before { content:""; display:inline-block; width:16px; height:16px; background:var(--y); border-radius:4px; margin-right:16px; position:relative; top:-4px; }
+#rank3 { position:absolute; right:70px; top:1180px; width:280px; height:280px; border-radius:50%; background:var(--ink); color:#fff; text-align:center; z-index:21; opacity:0; box-shadow:0 30px 70px rgba(30,34,40,0.35); }
+#rank3 b { display:block; margin-top:58px; font:900 130px/1 "Inter Tight"; color:var(--y); }
+#rank3 small { display:block; margin-top:6px; font:800 22px/1 "Inter Tight"; letter-spacing:0.08em; }
+#pod { position:absolute; left:110px; top:760px; width:860px; height:640px; }
+.bar { position:absolute; bottom:0; width:240px; border-radius:22px 22px 0 0; background:var(--lg); transform-origin:50% 100%; }
+.bar b { position:absolute; left:0; top:-90px; width:240px; text-align:center; font:900 70px/1 "Inter Tight"; color:var(--mid); }
+#bar1 { left:310px; height:520px; background:var(--y); }
+#bar1 b { color:var(--ink); }
+#bar2 { left:0; height:380px; } #bar3 { left:620px; height:290px; }
+#sfm { position:absolute; left:310px; top:0; width:240px; height:240px; opacity:0; }
+#sfm .d { position:absolute; left:50px; top:30px; width:140px; height:140px; border-radius:50%; background:var(--ink); color:var(--y); text-align:center; font:900 34px/140px "Inter Tight"; box-shadow:0 18px 40px rgba(30,34,40,0.3); }
+#no1 { position:absolute; left:0; top:1430px; width:1080px; text-align:center; font:900 92px/1 "Inter Tight"; color:var(--ink); opacity:0; }
+#no1 span { background:var(--y); padding:6px 22px; border-radius:18px; }
+#turn { position:absolute; left:0; top:820px; width:1080px; text-align:center; font:900 120px/1 "Inter Tight"; color:var(--ink); opacity:0; }
+#turn i { position:absolute; left:240px; top:62px; width:600px; height:14px; background:var(--y2); border-radius:7px; transform:scaleX(0); transform-origin:0 50%; }
+#turns { position:absolute; left:0; top:990px; width:1080px; text-align:center; font:700 44px/1.2 "Inter Tight"; color:var(--mid); opacity:0; }
+.pil { position:absolute; left:80px; width:920px; height:190px; border-radius:30px; background:#fff; border:2px solid var(--lg); box-shadow:0 18px 44px rgba(30,34,40,0.10); opacity:0; }
+.pil .ic { position:absolute; left:30px; top:35px; width:120px; height:120px; border-radius:28px; background:var(--y); }
+.pil .ic svg { position:absolute; left:22px; top:22px; width:76px; height:76px; }
+.pil b { position:absolute; left:180px; top:48px; font:900 46px/1 "Inter Tight"; color:var(--ink); }
+.pil small { position:absolute; left:180px; top:110px; font:600 30px/1 "Inter Tight"; color:var(--mid); }
+#allno1 { position:absolute; left:80px; top:1330px; width:920px; text-align:center; border-radius:30px; background:var(--ink); color:#fff; padding:34px 20px 30px; font:900 58px/1.1 "Inter Tight"; opacity:0; }
+#allno1 span { color:var(--y); }
+
+/* tagline on presenter */
+#tagl { left:70px; top:1150px; width:940px; padding:36px 40px 34px 40px; text-align:center; border-left:none; border-top:12px solid var(--y); }
+#tagl .t { font:900 60px/1.1 "Inter Tight"; color:var(--ink); }
+#tagl .s { margin-top:16px; font:800 50px/1.1 "Inter Tight"; color:var(--y2); }
+
+/* captions */
+#cap { position:absolute; left:60px; width:960px; top:1600px; height:200px; z-index:30; }
+#cap .c { position:absolute; left:0; top:0; width:960px; text-align:center; opacity:0; }
+#cap .c span { display:inline-block; max-width:960px; padding:18px 30px 16px; border-radius:22px; background:rgba(255,255,255,0.95); box-shadow:0 12px 34px rgba(30,34,40,0.16); font:700 40px/1.3 "Inter Tight"; color:var(--ink); }
+
+/* finishing */
+#sweep { position:absolute; left:-900px; top:-200px; width:520px; height:2400px; z-index:58; transform:rotate(18deg); background:linear-gradient(90deg, rgba(255,240,150,0), rgba(255,236,120,0.45), rgba(255,255,240,0.7), rgba(255,236,120,0.45), rgba(255,240,150,0)); mix-blend-mode:screen; opacity:0; }
+#wipe { position:absolute; left:0; top:0; width:1080px; height:1920px; z-index:59; background:var(--y); transform:scaleX(0); transform-origin:0 50%; }
+#vig { position:absolute; inset:0; z-index:62; pointer-events:none; background:radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 62%, rgba(0,0,0,0.10) 100%); }
+#grainw { position:absolute; inset:0; z-index:70; opacity:0.035; background:url(assets/img/grain.png); mix-blend-mode:multiply; pointer-events:none; }
+#fade { position:absolute; inset:0; z-index:75; background:#fff; opacity:0; }
+
+/* intro + end */
+#intro { position:absolute; inset:0; z-index:66; background:#fff; }
+#intro img { position:absolute; left:190px; top:840px; width:700px; }
+#s_end { z-index:65; }
+#end_logo { position:absolute; left:170px; top:700px; width:740px; opacity:0; }
+#end_line { position:absolute; left:240px; top:960px; width:600px; height:4px; background:var(--y); transform:scaleX(0); border-radius:2px; }
+#end_t { position:absolute; left:0; top:1010px; width:1080px; text-align:center; font:800 36px/1 "Inter Tight"; letter-spacing:0.36em; color:var(--mid); text-transform:uppercase; opacity:0; }
+#end_s { position:absolute; left:0; top:1080px; width:1080px; text-align:center; font:900 80px/1.1 "Inter Tight"; color:var(--ink); }
+#end_s .w { margin:0 10px; }
+#end_u { position:absolute; left:0; top:1220px; width:1080px; text-align:center; font:700 32px/1 "Inter Tight"; color:var(--mid); opacity:0; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-width="1080" data-height="1920" data-duration="218">
+  <audio id="vo" src="assets/audio/vo.mp3" data-start="0" data-duration="214.0" data-track-index="0"></audio>
+
+  <!-- presenters -->
+  <div class="pw" id="pwA"><div class="pframe" id="pfA"><video class="clip" src="assets/media/lsA.mp4" muted playsinline data-start="0.5" data-media-start="0" data-duration="4.08" data-track-index="1"></video></div><div class="ptop"></div></div>
+  <div class="pw" id="pwB"><div class="pframe" id="pfB"><video class="clip" src="assets/media/lsB.mp4" muted playsinline data-start="34.2" data-media-start="0" data-duration="9.8" data-track-index="2"></video></div><div class="ptop"></div></div>
+  <div class="pw" id="pwC"><div class="pframe" id="pfC"><video class="clip" src="assets/media/lsC.mp4" muted playsinline data-start="167.9" data-media-start="0" data-duration="11.4" data-track-index="3"></video></div><div class="ptop"></div></div>
+  <div class="pw" id="pwD"><div class="pframe" id="pfD"><video class="clip" src="assets/media/lsD.mp4" muted playsinline data-start="205.3" data-media-start="0" data-duration="8.76" data-track-index="4"></video></div><div class="ptop"></div></div>
+
+  <div class="card" id="name"><div class="n">Starfish Saravanakumar</div><div class="s">FOUNDER · STARFISH INDIA</div></div>
+  <div class="card lt" id="lt23"><span class="yr">2023</span><div class="t">StarFish India Laundry Machines Pvt. Ltd.</div><div class="s">Company established</div></div>
+  <div class="card lt" id="lt24"><span class="yr">2024</span><div class="t">Plans for branches across India</div><div class="s">Growing closer to every customer</div></div>
+  <div class="card lt" id="vm"><span class="yr">VISION &amp; MISSION</span><div class="ln">Quality</div><div class="ln">Environmental responsibility</div><div class="ln">Long-term customer success</div></div>
+  <div id="rank3"><b>3<span style="font-size:60px">rd</span></b><small>IN INDIA TODAY</small></div>
+  <div class="card" id="tagl"><div class="t">Starting to Finishing...</div><div class="s">We grow together!</div></div>
+
+  <!-- JOURNEY 2004-2018 -->
+  <div class="sc" id="sJ"><div class="grid"></div>
+    <div class="kick" style="top:250px" id="jk">Our journey</div>
+    <div id="rail"><div id="railp"></div></div>
+    <div class="jy" id="jy0">20<span>04</span></div><div class="jt" id="jt0">Nagarjun International Trading Company<small>Where it all began</small></div>
+    <div class="jy" id="jy1">20<span>06</span></div><div class="jt" id="jt1">Garment washing machines<small>Growing step by step</small></div>
+    <div class="jy" id="jy2">20<span>08</span></div><div class="jt" id="jt2">Full-time laundry machine supply<small>Laundry machines become our focus</small></div>
+    <div class="jy" id="jy3">20<span>10</span></div><div class="jt" id="jt3">Joint venture in China<small>With a leading supplier</small></div>
+    <div class="jy" id="jy4">20<span>11</span></div><div class="jt" id="jt4">First live showroom<small>Tiruppur</small></div>
+    <div class="jy" id="jy5">20<span>13</span></div><div class="jt" id="jt5">CAD/CAM manufacturing &amp; product design<small>Coimbatore</small></div>
+    <div class="jy" id="jy6">20<span>18</span></div><div class="jt" id="jt6">Showroom-cum-call centre<small>Bengaluru</small></div>
+    <div class="ph jph" id="jp0"><img src="assets/ph/h01.jpg" style="filter:sepia(0.35) saturate(0.85)"></div>
+    <div class="ph jph" id="jp1"><img src="assets/ph/m02.jpg"></div>
+    <div class="ph jph" id="jp2"><img src="assets/ph/m10.jpg"></div>
+    <div class="ph jph" id="jp3"><img src="assets/ph/m11.jpg"></div>
+    <div class="ph jph" id="jp4"><img src="assets/ph/h04.jpg"></div>
+    <div class="ph jph" id="jp5"><img src="assets/ph/n10.jpg"></div>
+    <div class="ph jph" id="jp6"><img src="assets/ph/c06.jpg"></div>
+    <div id="jvb"><i class="f in"></i><i class="f cn"></i><span>Joint Venture · China</span></div>
+  </div>
+
+  <!-- GLOBAL 2025-2026 -->
+  <div class="sc" id="sG"><div class="grid"></div>
+    <div class="kick" style="top:250px" id="gk">Going global</div>
+    <div class="h1" style="top:310px" id="gt"><span class="split">StarFish Equipment Trading LLC</span></div>
+    <div class="sub" style="top:500px" id="gs">2025 · Dubai, UAE</div>
+    <svg id="sky" viewBox="0 0 960 560">
+      <path class="sk" d="M20 540 L20 430 L70 430 L70 380 L110 380 L110 450 L150 450 L150 330 L200 330 L200 470"/>
+      <path class="sk" d="M200 470 L230 470 L230 260 L250 240 L270 260 L270 470"/>
+      <path class="sk" d="M290 540 L290 300 Q330 200 370 300 L370 540"/>
+      <path class="sk" d="M400 540 L430 120 L450 20 L470 120 L500 540"/>
+      <path class="sk" d="M450 20 L450 -30"/>
+      <path class="sk" d="M520 540 L520 230 L600 230 L600 540"/>
+      <path class="sk" d="M620 540 Q640 300 700 250 Q760 300 780 540"/>
+      <path class="sk" d="M800 540 L800 360 L850 360 L850 300 L900 300 L900 540"/>
+      <path class="sk" d="M900 450 L940 450 L940 540"/>
+      <line class="gnd sk" x1="0" y1="545" x2="960" y2="545"/>
+    </svg>
+    <div class="ph" id="gph" style="left:80px; top:680px; width:920px; height:620px"><img src="assets/ph/c00.jpg"></div>
+    <div id="seal"><i class="r"></i><div class="n">21</div><div class="t">YEARS</div></div>
+    <div class="row" style="top:1130px" id="grow2"><span class="chip y" id="gc1">2026 · 21 years</span></div>
+    <div class="row" style="top:1240px"><span class="chip" id="gc2">New office · Hyderabad</span><span class="chip" id="gc3">New office · Chennai</span></div>
+  </div>
+
+  <!-- MAP -->
+  <div class="sc" id="sM"><div class="grid"></div>
+    <div class="kick" style="top:250px" id="mk">Our network</div>
+    <div class="h1" style="top:310px; font-size:62px" id="mt"><span class="split">Service close to every customer</span></div>
+    <div id="map"><svg viewBox="0 0 612 696" id="msvg">__PATHS__</svg>
+      <div id="pins"></div>
+    </div>
+    <div id="legend"><span><i style="background:var(--y)"></i>Showroom-cum-office</span><span><i style="background:var(--ink)"></i>Sales-cum-service</span><span><i style="border:3px dashed var(--ink)"></i>Coming 2027</span></div>
+    <div class="badge" id="b250" style="left:540px; top:1290px">Service within 250 km</div>
+    <div class="badge" id="b2027" style="left:600px; top:520px; background:var(--ink); color:var(--y)">2027 · New offices</div>
+  </div>
+
+  <!-- EXPERIENCE + SECTORS -->
+  <div class="sc" id="sE"><div class="grid"></div>
+    <div class="stat" style="top:250px" id="e21"><span id="e21n">0</span><sup>+</sup></div>
+    <div class="statl" style="top:460px" id="e21l">Years of experience</div>
+    <div class="cat" id="ca1" style="left:60px"><img src="assets/ph/cat_wet.jpg"></div>
+    <div class="cat" id="ca2" style="left:390px"><img src="assets/ph/cat_iron.jpg"></div>
+    <div class="cat" id="ca3" style="left:720px"><img src="assets/ph/cat_dry.jpg"></div>
+    <div class="row" style="top:1330px"><span class="chip" id="ec1">Industrial power washing machines</span><span class="chip y" id="ec2">Textile &amp; garment washers</span></div>
+    <div id="tiles">
+      <div class="tile" id="t1" style="left:80px; top:580px"><svg viewBox="0 0 100 100"><rect x="8" y="8" width="84" height="84" rx="18" fill="none" stroke="#2E3136" stroke-width="7"/><path d="M50 26 V74 M26 50 H74" stroke="#2E3136" stroke-width="12" stroke-linecap="round"/></svg><b>Hospitals</b></div>
+      <div class="tile" id="t2" style="left:395px; top:580px"><svg viewBox="0 0 100 100"><path d="M50 88 C20 66 10 48 10 32 C10 18 22 10 33 10 C42 10 48 16 50 22 C52 16 58 10 67 10 C78 10 90 18 90 32 C90 48 80 66 50 88 Z" fill="none" stroke="#2E3136" stroke-width="7"/><path d="M26 46 H40 L46 34 L54 60 L60 46 H74" fill="none" stroke="#2E3136" stroke-width="6" stroke-linejoin="round"/></svg><b>Healthcare</b></div>
+      <div class="tile" id="t3" style="left:710px; top:580px"><img src="assets/ph/i_hall.jpg"><b>Education</b></div>
+      <div class="tile" id="t4" style="left:80px; top:860px"><img src="assets/ph/i_factory.jpg"><b>Industries</b></div>
+      <div class="tile" id="t5" style="left:395px; top:860px"><img src="assets/ph/i_shirt.jpg"><b>Textile</b></div>
+      <div class="tile" id="t6" style="left:710px; top:860px"><img src="assets/ph/i_hotel.jpg"><b>Modern laundries</b></div>
+      <div class="row" style="top:1160px"><span class="chip d" id="ec3">Wherever heavy washing is needed</span></div>
+    </div>
+  </div>
+  <div class="sc" id="sC"><div class="grid"></div>
+    <div class="stat" style="top:250px" id="c5"><span id="c5n">0</span><sup>+</sup></div>
+    <div class="statl" style="top:460px" id="c5l">Customers trust Starfish</div>
+    <div id="lwall"><div id="lgrid">__LOGOS__</div></div>
+  </div>
+
+  <!-- INFRA -->
+  <div class="sc" id="sI"><div class="grid"></div>
+    <div class="kick" style="top:250px" id="ik">Built to deliver</div>
+    <div class="h1" style="top:310px" id="it"><span class="split">Our infrastructure</span></div>
+    <div class="ph ibig" id="ip1"><img src="assets/ph/n13.jpg"></div>
+    <div class="ilab" id="il1"><div class="n">1,50,000<span>sq ft</span></div><div class="t">Manufacturing facility · Coimbatore</div></div>
+    <div class="ph ibig" id="ip2"><img src="assets/ph/m13.jpg"></div>
+    <div class="ilab" id="il2"><div class="n">50,000<span>sq ft</span></div><div class="t">Assembling &amp; storage warehouse · Palladam, Tiruppur</div></div>
+    <div class="ph half" id="ip3" style="left:70px"><img src="assets/ph/m20.jpg"></div>
+    <div class="ph half" id="ip4" style="left:560px"><img src="assets/ph/c09.jpg"></div>
+    <div class="ilab" id="il3" style="width:450px; left:70px"><div class="n">300<span>+</span></div><div class="t">Employees</div></div>
+    <div class="ilab" id="il4" style="width:450px; left:560px"><div class="n">20<span>+</span></div><div class="t">Sales consultants</div></div>
+  </div>
+
+  <!-- EXPERIENCE CENTRE + APP -->
+  <div class="sc" id="sX"><div class="grid"></div>
+    <div class="kick" style="top:250px" id="xk">Experience &amp; service</div>
+    <div class="ph ibig" id="xp1"><img src="assets/ph/h06.jpg"></div>
+    <div class="ilab" id="xl1"><div class="n">3,000<span>sq ft</span></div><div class="t">Premium laundry experience centre</div></div>
+    <div class="row" style="top:560px"><span class="chip y" id="xc1">Live laundry demo classes</span></div>
+    <div id="phone"><div class="scr"><div class="hd">Starfish Service<small>Smart service app</small></div>
+      <div class="it" id="pi1">Service request raised<small>Washer extractor · 30 kg</small></div>
+      <div class="it" id="pi2">Engineer assigned<small>On the way to your site</small></div>
+      <div class="it ok" id="pi3">Issue resolved ✓<small>Thank you for choosing Starfish</small></div>
+      <div class="bt">Book service</div></div></div>
+    <div id="timer"><svg viewBox="0 0 420 420"><circle cx="210" cy="210" r="180" fill="none" stroke="#E6E7E9" stroke-width="26"/><circle id="tring" cx="210" cy="210" r="180" fill="none" stroke="#F6D200" stroke-width="26" stroke-linecap="round" stroke-dasharray="1131" stroke-dashoffset="1131" transform="rotate(-90 210 210)"/></svg><div class="n"><span id="tnum">0</span></div><div class="u">MIN RESPONSE</div></div>
+    <div id="growbox"><svg viewBox="0 0 420 250"><path id="gline" d="M10 230 L120 180 L210 190 L300 100 L400 20" fill="none" stroke="#2E3136" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="560" stroke-dashoffset="560"/><path id="garr" d="M360 14 L404 18 L398 62" fill="none" stroke="#2E3136" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" opacity="0"/></svg></div>
+    <div class="badge" id="xb" style="left:560px; top:1460px">Grow faster &amp; bigger</div>
+  </div>
+
+  <!-- SECTORS -->
+  <div class="sc" id="sS"><div class="grid"></div>
+    <div class="kick" style="top:250px" id="sk">Industries we serve</div>
+    <div id="dots"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+    <div class="secp" id="se1"><div class="secico"><img src="assets/ph/i_hotel.jpg"></div><div class="sect">Hospitality</div><div class="secs">Hotels &amp; resorts</div>
+      <div class="ph"><img src="assets/ph/c13.jpg"></div>
+      <div class="row" style="top:1330px"><span class="chip c1">Bedsheets</span><span class="chip c1">Towels</span><span class="chip c1">Linens</span></div>
+      <div class="row" style="top:1440px"><span class="chip y c1b">High quality &amp; speed</span></div></div>
+    <div class="secp" id="se2"><div class="secico"><svg viewBox="0 0 100 100"><path d="M50 22 V78 M22 50 H78" stroke="#2E3136" stroke-width="16" stroke-linecap="round"/></svg></div><div class="sect">Healthcare</div><div class="secs">Hygiene &amp; cleanliness for hospitals</div>
+      <div class="ph"><img src="assets/ph/c14.jpg"></div>
+      <div class="row" style="top:1330px"><span class="chip y c2">Safe, infection-free fabric sanitization</span></div></div>
+    <div class="secp" id="se3"><div class="secico"><img src="assets/ph/i_hall.jpg"></div><div class="sect">Education</div><div class="secs">Hostels &amp; educational institutions</div>
+      <div class="ph"><img src="assets/ph/h07.jpg"></div>
+      <div class="row" style="top:1330px"><span class="chip c3">Heavy daily laundry</span><span class="chip y c3">Without interruption</span></div></div>
+    <div class="secp" id="se4"><div class="secico"><img src="assets/ph/i_factory.jpg"></div><div class="sect">Industries &amp; Textile</div><div class="secs">Factories &amp; the textile sector</div>
+      <div class="ph"><img src="assets/ph/m02.jpg"></div>
+      <div class="row" style="top:1330px"><span class="chip c4">Durable</span><span class="chip c4">High-efficiency</span><span class="chip y c4">Garment washers</span></div></div>
+  </div>
+
+  <!-- MODERN LAUNDRIES -->
+  <div class="sc" id="sL"><div class="grid"></div>
+    <div class="kick" style="top:250px" id="lk">Modern laundries</div>
+    <div class="h1" style="top:310px" id="lt"><span class="split">All machinery for a modern laundry</span></div>
+    <div class="sfp" id="f1" style="left:60px"><img src="assets/ph/sfp1.jpg"></div>
+    <div class="sfp" id="f2" style="left:330px"><img src="assets/ph/sfp5.jpg"></div>
+    <div class="sfp" id="f3" style="left:600px"><img src="assets/ph/sfp15.jpg"></div>
+    <div id="lakh"><small>Starting from</small><b>₹1 Lakh</b></div>
+  </div>
+
+  <!-- VISION -->
+  <div class="sc" id="sV"><div class="grid"></div>
+    <div class="kick" style="top:250px" id="vk">Our next vision</div>
+    <div class="h1" style="top:310px" id="vt"><span class="split">Number one in India by 2027</span></div>
+    <div id="pod"><div class="bar" id="bar2"><b>2</b></div><div class="bar" id="bar1"><b>1</b></div><div class="bar" id="bar3"><b>3</b></div><div id="sfm"><div class="d">SF</div></div></div>
+  </div>
+  <div class="sc" id="sV2"><div class="grid"></div>
+    <div id="turn">Turnover<i></i></div>
+    <div id="turns">It is not just about a bigger turnover</div>
+    <div class="kick" style="top:250px" id="v2k">Number one in every way</div>
+    <div class="pil" id="pl1" style="top:360px"><div class="ic"><svg viewBox="0 0 76 76"><rect x="18" y="4" width="40" height="68" rx="9" fill="none" stroke="#2E3136" stroke-width="6"/><circle cx="38" cy="60" r="4" fill="#2E3136"/></svg></div><b>Smart service app</b><small>Book and track every service</small></div>
+    <div class="pil" id="pl2" style="top:580px"><div class="ic"><svg viewBox="0 0 76 76"><circle cx="38" cy="38" r="30" fill="none" stroke="#2E3136" stroke-width="6"/><circle cx="38" cy="38" r="14" fill="none" stroke="#2E3136" stroke-width="6"/><circle cx="38" cy="38" r="4" fill="#2E3136"/></svg></div><b>Service within 250 km</b><small>Prompt support near you</small></div>
+    <div class="pil" id="pl3" style="top:800px"><div class="ic"><svg viewBox="0 0 76 76"><rect x="20" y="20" width="36" height="36" rx="6" fill="none" stroke="#2E3136" stroke-width="6"/><path d="M30 8 V20 M46 8 V20 M30 56 V68 M46 56 V68 M8 30 H20 M8 46 H20 M56 30 H68 M56 46 H68" stroke="#2E3136" stroke-width="6" stroke-linecap="round"/></svg></div><b>IoT technology</b><small>Now in research</small></div>
+    <div class="pil" id="pl4" style="top:1020px"><div class="ic"><svg viewBox="0 0 76 76"><path d="M38 6 L46 28 L70 30 L51 45 L57 68 L38 55 L19 68 L25 45 L6 30 L30 28 Z" fill="none" stroke="#2E3136" stroke-width="6" stroke-linejoin="round"/></svg></div><b>Latest innovation</b><small>Technique · technology · innovation</small></div>
+    <div id="allno1">Number one <span>across all of them</span></div>
+  </div>
+
+  <!-- END -->
+  <div class="sc" id="s_end"><div class="grid"></div>
+    <img id="end_logo" src="assets/img/starfish_logo.png">
+    <i id="end_line"></i>
+    <div id="end_t">Starfish India</div>
+    <div id="end_s" class="split">We grow together!</div>
+    <div id="end_u">starfishlaundrymachines.com</div>
+  </div>
+
+  <div id="intro"><img src="assets/img/starfish_logo.png"></div>
+  <div id="cap"></div>
+  <div id="logo"><img src="assets/img/starfish_logo.png"></div>
+  <div id="sweep"></div>
+  <div id="wipe"></div>
+  <div id="vig"></div>
+  <div id="grainw"></div>
+  <div id="fade"></div>
+
+<script>
+(function(){
+const D = __DATA__;
+const C = D.C, CAPS = D.CAP;
+
+document.querySelectorAll(".split").forEach(el=>{
+  const words = el.textContent.trim().split(/\s+/);
+  el.innerHTML = words.map(w=>'<span class="w">'+w+'</span>').join(" ");
+});
+const capBox = document.getElementById("cap");
+CAPS.forEach((c,i)=>{ const d=document.createElement("div"); d.className="c"; d.id="cp_"+i; d.innerHTML="<span>"+c[2]+"</span>"; capBox.appendChild(d); });
+
+const tl = gsap.timeline({ paused:true });
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+const IR = { immediateRender:false };
+
+function scene(id,a,b){ tl.fromTo(id,{opacity:0},{opacity:1,duration:0.45,ease:"power1.inOut",...IR},a); if(b) tl.fromTo(id,{opacity:1},{opacity:0,duration:0.45,ease:"power1.inOut",...IR},b-0.45); }
+function pres(id,a,b){ tl.fromTo(id,{opacity:0},{opacity:1,duration:0.35,ease:"power1.inOut",...IR},a); tl.fromTo(id,{opacity:1},{opacity:0,duration:0.35,ease:"power1.inOut",...IR},b-0.35); }
+function kbi(sel,a,b,s0,s1,x0,x1,y0,y1){ tl.fromTo(sel,{scale:s0,x:x0||0,y:y0||0},{scale:s1,x:x1||0,y:y1||0,duration:b-a,ease:"none",...IR},a); }
+function words(sel,t,st){ tl.fromTo(sel,{opacity:0,y:34,filter:"blur(8px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.6,stagger:st||0.1,ease:"power3.out",...IR},t); }
+function fin(sel,t,d){ tl.fromTo(sel,{opacity:0,y:26},{opacity:1,y:0,duration:d||0.55,ease:"power3.out",...IR},t); }
+function fout(sel,t,d){ tl.fromTo(sel,{opacity:1},{opacity:0,duration:d||0.35,ease:"power1.in",...IR},t); }
+function pop(sel,t,st){ tl.fromTo(sel,{opacity:0,y:24,scale:0.92},{opacity:1,y:0,scale:1,duration:0.55,stagger:st||0.12,ease:"back.out(1.6)",...IR},t); }
+function phin(sel,t,dur){ tl.fromTo(sel,{opacity:0,y:60,scale:0.96},{opacity:1,y:0,scale:1,duration:0.7,ease:"power3.out",...IR},t); tl.fromTo(sel+" img",{scale:1.0},{scale:1.1,duration:dur||6,ease:"none",...IR},t); }
+function swapOut(sel,t){ tl.fromTo(sel,{opacity:1,x:0},{opacity:0,x:-80,duration:0.4,ease:"power2.in",...IR},t); }
+function count(el,t,to,dur,fmt){ const o={v:0}; tl.fromTo(o,{v:0},{v:to,duration:dur,ease:"power2.out",...IR,onUpdate:()=>{ document.getElementById(el).textContent = fmt? fmt(Math.round(o.v)) : Math.round(o.v); }},t); }
+function sweep(t){ tl.fromTo("#sweep",{x:0,opacity:1},{x:2400,opacity:1,duration:0.9,ease:"power2.inOut",...IR},t-0.45); tl.fromTo("#sweep",{opacity:1},{opacity:0,duration:0.1,...IR},t+0.45); }
+function wipe(t){ tl.fromTo("#wipe",{scaleX:0,transformOrigin:"0% 50%"},{scaleX:1,duration:0.28,ease:"power3.in",...IR},t-0.28); tl.fromTo("#wipe",{scaleX:1,transformOrigin:"100% 50%"},{scaleX:0,duration:0.3,ease:"power3.out",...IR},t); }
+
+/* captions */
+CAPS.forEach((c,i)=>{
+  const nx = CAPS[i+1]; let b = c[1]+0.25; if(nx && nx[0]-b < 0.5) b = nx[0];
+  tl.fromTo("#cp_"+i,{opacity:0,y:14},{opacity:1,y:0,duration:0.25,ease:"power2.out",...IR},c[0]-0.05);
+  tl.fromTo("#cp_"+i,{opacity:1},{opacity:0,duration:0.15,...IR},b-0.15);
+});
+
+/* intro + logo */
+tl.fromTo("#intro img",{opacity:1,scale:1},{opacity:1,scale:1.04,duration:0.45,ease:"none",...IR},0);
+tl.fromTo("#intro",{opacity:1},{opacity:0,duration:0.3,...IR},0.42);
+tl.fromTo("#logo",{opacity:0,y:-30},{opacity:1,y:0,duration:0.7,ease:"power3.out",...IR},0.6);
+tl.fromTo("#logo",{opacity:1},{opacity:0,duration:0.35,...IR},213.8);
+
+/* ===== PRESENTER A 0.5-4.6 ===== */
+pres("#pwA",0.3,4.75); tl.fromTo("#pfA",{scale:1.04},{scale:1.0,duration:4.4,ease:"none",...IR},0.3);
+tl.fromTo("#name",{opacity:0,x:-40},{opacity:1,x:0,duration:0.6,ease:"power3.out",...IR},1.0); fout("#name",4.1,0.3);
+
+/* ===== JOURNEY 4.55-34.25 ===== */
+scene("#sJ",4.45,34.35); wipe(4.5);
+fin("#jk",4.8,0.5);
+const YRS=[C.y2004,C.y2006,C.y2008,C.y2010-0.3,20.85,C.y2013,C.y2018];
+YRS[0]=C.y2004-0.9;
+const rail=document.getElementById("rail"); ["2004","2006","2008","2010","2011","2013","2018"].forEach((y,i)=>{ const n=document.createElement("div"); n.className="node"; n.style.left=(i*150)+"px"; n.innerHTML="<i></i><b>"+y+"</b>"; rail.appendChild(n); });
+tl.fromTo("#rail",{opacity:0,scaleX:0.6},{opacity:1,scaleX:1,duration:0.6,ease:"power3.out",...IR},4.9);
+YRS.forEach((t,i)=>{
+  tl.fromTo("#railp",{scaleX:i? (i-1)/6 : 0},{scaleX:i/6,duration:0.6,ease:"power2.inOut",...IR},t-0.2);
+  tl.fromTo("#rail .node:nth-child("+(i+2)+") i",{scale:0},{scale:1,duration:0.4,ease:"back.out(2)",...IR},t);
+  tl.fromTo("#rail .node:nth-child("+(i+2)+") b",{color:"#6A6E75"},{color:"#2E3136",duration:0.3,...IR},t);
+  tl.fromTo("#jy"+i,{opacity:0,y:50},{opacity:1,y:0,duration:0.55,ease:"power3.out",...IR},t);
+  tl.fromTo("#jt"+i,{opacity:0,y:30},{opacity:1,y:0,duration:0.55,ease:"power3.out",...IR},t+0.15);
+  const nx = i<6 ? YRS[i+1] : 34.35; phin("#jp"+i,t+0.1,nx-t+0.6);
+  if(i<6){ swapOut("#jy"+i,nx-0.35); swapOut("#jt"+i,nx-0.35); tl.fromTo("#jp"+i,{opacity:1},{opacity:0,duration:0.4,...IR},nx+0.25); }
+});
+pop("#jvb",C.china-0.4);
+fout("#jvb",YRS[4]-0.3,0.3);
+
+/* ===== PRESENTER B 34.2-43.95 ===== */
+pres("#pwB",34.1,44.2); tl.fromTo("#pfB",{scale:1.0},{scale:1.035,duration:10,ease:"none",...IR},34.1);
+tl.fromTo("#lt23",{opacity:0,y:40},{opacity:1,y:0,duration:0.6,ease:"power3.out",...IR},34.9); fout("#lt23",C.y2024-0.4,0.3);
+tl.fromTo("#lt24",{opacity:0,y:40},{opacity:1,y:0,duration:0.6,ease:"power3.out",...IR},C.y2024-0.1); fout("#lt24",43.5,0.3);
+
+/* ===== GLOBAL 43.9-56.4 ===== */
+scene("#sG",43.85,56.55); wipe(43.95);
+fin("#gk",44.2,0.5); words("#gt .w",44.5,0.12); fin("#gs",45.4,0.5);
+document.querySelectorAll("#sky .sk").forEach((p,i)=>{ const L=p.getTotalLength? p.getTotalLength():1200; p.style.strokeDasharray=L; p.style.strokeDashoffset=L;
+  tl.fromTo(p,{strokeDashoffset:L},{strokeDashoffset:0,duration:1.6,ease:"power2.inOut",...IR},45.0+i*0.25); });
+tl.fromTo("#sky",{opacity:1},{opacity:0,duration:0.4,...IR},C.y2026-0.4);
+fout(["#gt","#gs"],C.y2026-0.4,0.3);
+tl.fromTo("#gk",{opacity:1},{opacity:1,duration:0.01,...IR},C.y2026);
+phin("#gph",C.y2026-0.1,6.5);
+tl.fromTo("#gph",{opacity:1},{opacity:0.25,duration:0.5,...IR},C.years21-0.2);
+tl.fromTo("#seal",{opacity:0,scale:0.5,rotation:-30},{opacity:1,scale:1,rotation:0,duration:0.8,ease:"back.out(1.6)",...IR},C.years21-0.3);
+tl.fromTo("#seal .r",{rotation:0},{rotation:180,duration:6,ease:"none",...IR},C.years21-0.3);
+pop("#gc1",C.years21+0.3); pop("#gc2",C.hyd-0.2); pop("#gc3",C.hyd+0.9);
+sweep(C.years21+0.2);
+
+/* ===== MAP 56.4-81.0 ===== */
+scene("#sM",56.35,81.05); wipe(56.45);
+fin("#mk",56.6,0.5); words("#mt .w",56.85,0.1);
+tl.fromTo("#map",{opacity:0,scale:0.94},{opacity:1,scale:1,duration:0.9,ease:"power3.out",...IR},57.0);
+tl.fromTo("#map",{y:0},{y:-20,duration:24,ease:"none",...IR},57.0);
+const PINS=[["tn",0.20,0.42,"Tiruppur","y",0,"lft lo"],["tn",0.10,0.30,"Coimbatore","y",0,"lft hi"],["ka",0.72,0.78,"Bengaluru","y",0,"up"],["tg",0.45,0.55,"Hyderabad","y",0,0],
+  ["tn",0.78,0.10,"Chennai","s",1,0],["mh",0.18,0.62,"Pune","f",2,1],["wb",0.62,0.80,"Kolkata","f",2,0],["dl",0.5,0.5,"New Delhi","f",2,0]];
+const svg=document.getElementById("msvg"), pinBox=document.getElementById("pins"); const sc=780/612;
+const tPin=[C.locs+0.6, C.chennai+0.6, 0];
+PINS.forEach((p,i)=>{ const st=svg.querySelector("#st_"+p[0]); const bb=st.getBBox(); const x=(bb.x+bb.width*p[1])*sc, y=(bb.y+bb.height*p[2])*sc;
+  const d=document.createElement("div"); d.className="pin "+p[4]+(p[6]===1?" lft":(p[6]?" "+p[6]:"")); d.id="pin"+i; d.style.left=x+"px"; d.style.top=y+"px"; d.innerHTML='<i class="c250"></i><i class="d"></i><span class="l">'+p[3]+'</span>'; pinBox.appendChild(d);
+  let t; if(p[5]==0) t=C.locs+0.6+i*0.35; else if(p[5]==1) t=C.chennai+0.3; else t=[C.pune,C.kol,C.del][i-5]-0.2;
+  tl.fromTo(d,{opacity:0,y:-40},{opacity:1,y:0,duration:0.5,ease:"bounce.out",...IR},t);
+  tl.fromTo(d.querySelector(".c250"),{scale:0,opacity:0},{scale:1,opacity:1,duration:0.8,ease:"power2.out",...IR},C.km250-1.0+i*0.12);
+});
+["tn","ka","tg","kl","ap","mh","wb","dl","py","ga"].forEach((s,i)=>{ const el=svg.querySelector("#st_"+s); if(!el) return;
+  const t = ["kl","ap","py","ga"].indexOf(s)>=0 ? C.neigh2-0.2+i*0.06 : (["mh","wb","dl"].indexOf(s)>=0 ? C.y2027+0.4 : C.locs+0.4);
+  tl.fromTo(el,{fill:"#ECEDEF"},{fill:["kl","ap","py","ga"].indexOf(s)>=0?"#FBEFA6":"#F8E36A",duration:0.6,...IR},t); });
+pop("#b2027",C.y2027+0.2); fout("#b2027",C.neigh-0.1,0.3);
+fin("#legend",C.chennai+1.2,0.6);
+pop("#b250",C.km250-0.6);
+
+/* ===== EXPERIENCE + SECTORS 81.0-97.0 ===== */
+scene("#sE",80.95,97.15); wipe(81.05);
+fin("#e21",81.3,0.5); count("e21n",81.3,21,1.4); fin("#e21l",81.8,0.5);
+tl.fromTo(["#ca1","#ca2","#ca3"],{opacity:0,y:80,rotation:(i)=>[-4,0,4][i]},{opacity:1,y:0,rotation:(i)=>[-3,0,3][i],duration:0.7,stagger:0.18,ease:"power3.out",...IR},C.supply-0.1);
+pop("#ec1",C.supply+0.9); pop("#ec2",C.textile);
+tl.fromTo(["#ca1","#ca2","#ca3","#ec1","#ec2"],{opacity:1},{opacity:0,y:-30,duration:0.4,ease:"power2.in",...IR},C.hosp-0.7);
+const TT=[C.hosp,C.hosp+0.8,C.edu,C.ind,C.ind+1.3,C.modern];
+TT.forEach((t,i)=>{ tl.fromTo("#t"+(i+1),{opacity:0,y:40,scale:0.9},{opacity:1,y:0,scale:1,duration:0.5,ease:"back.out(1.6)",...IR},t-0.1);
+  tl.fromTo("#t"+(i+1),{borderColor:"#E6E7E9"},{borderColor:"#F6D200",duration:0.3,yoyo:true,repeat:1,...IR},t+0.3); });
+pop("#ec3",C.heavy);
+
+/* customers 96.9-99.8 */
+scene("#sC",96.75,99.95);
+fin("#c5",97.0,0.5); count("c5n",97.0,5000,1.6,v=>v.toLocaleString("en-IN")); fin("#c5l",97.4,0.5);
+tl.fromTo("#lwall",{opacity:0},{opacity:1,duration:0.5,...IR},97.1);
+tl.fromTo("#lgrid",{y:0},{y:-560,duration:3.2,ease:"none",...IR},96.8);
+
+/* ===== INFRA 99.8-113.4 ===== */
+scene("#sI",99.75,113.55); wipe(99.85);
+fin("#ik",100.0,0.5); words("#it .w",100.2,0.12);
+phin("#ip1",100.4,4.6); fin("#il1",101.0,0.6);
+tl.fromTo(["#ip1","#il1"],{opacity:1},{opacity:0,duration:0.4,...IR},C.wh-0.3);
+phin("#ip2",C.wh,6.3); fin("#il2",C.wh+0.5,0.6);
+tl.fromTo(["#ip2","#il2"],{opacity:1},{opacity:0,duration:0.4,...IR},C.emp-0.4);
+phin("#ip3",C.emp-0.1,3.5); fin("#il3",C.emp+0.3,0.5);
+phin("#ip4",C.sales-0.1,2.5); fin("#il4",C.sales+0.3,0.5);
+tl.fromTo("#il3 .n",{scale:1},{scale:1.06,duration:0.3,yoyo:true,repeat:1,...IR},C.emp+0.8);
+
+/* ===== EXPERIENCE CENTRE + APP 113.5-126.0 ===== */
+scene("#sX",113.45,126.1); wipe(113.55);
+fin("#xk",113.8,0.5);
+phin("#xp1",113.9,5.4); fin("#xl1",114.4,0.6); pop("#xc1",C.demo);
+tl.fromTo(["#xp1","#xl1","#xc1"],{opacity:1},{opacity:0,duration:0.4,...IR},C.app-0.4);
+tl.fromTo("#phone",{opacity:0,y:120,rotation:-4},{opacity:1,y:0,rotation:0,duration:0.8,ease:"power3.out",...IR},C.app-0.1);
+pop("#pi1",C.app+0.5); pop("#pi2",C.app+1.4); pop("#pi3",C.grow-0.2);
+tl.fromTo("#timer",{opacity:0,scale:0.8},{opacity:1,scale:1,duration:0.6,ease:"back.out(1.6)",...IR},C.min60-0.1);
+tl.fromTo("#tring",{strokeDashoffset:1131},{strokeDashoffset:0,duration:1.6,ease:"power2.out",...IR},C.min60+0.1);
+count("tnum",C.min60+0.1,60,1.6);
+tl.fromTo("#growbox",{opacity:0},{opacity:1,duration:0.3,...IR},C.grow);
+tl.fromTo("#gline",{strokeDashoffset:560},{strokeDashoffset:0,duration:1.0,ease:"power2.out",...IR},C.grow);
+tl.fromTo("#garr",{opacity:0},{opacity:1,duration:0.2,...IR},C.grow+0.9);
+pop("#xb",C.grow+0.6);
+
+/* ===== SECTORS 126.0-160.4 ===== */
+scene("#sS",125.95,160.45); wipe(126.05);
+fin("#sk",126.3,0.5); tl.fromTo("#dots",{opacity:0},{opacity:1,duration:0.4,...IR},126.5);
+const SE=[[C.hospit-0.9,C.health-0.3],[C.health-0.3,C.educ-0.6],[C.educ-0.6,C.indus-0.4],[C.indus-0.4,160.45]];
+SE.forEach((s,i)=>{ const id="#se"+(i+1);
+  tl.fromTo(id,{opacity:0,x:120},{opacity:1,x:0,duration:0.55,ease:"power3.out",...IR},s[0]);
+  if(i<3) tl.fromTo(id,{opacity:1,x:0},{opacity:0,x:-120,duration:0.45,ease:"power2.in",...IR},s[1]-0.45);
+  tl.fromTo(id+" .ph img",{scale:1.0},{scale:1.12,duration:s[1]-s[0],ease:"none",...IR},s[0]);
+  tl.fromTo("#dots i:nth-child("+(i+1)+") b",{scaleX:0},{scaleX:1,duration:s[1]-s[0],ease:"none",...IR},s[0]);
+});
+pop(".c1",C.linens,0.45); pop(".c1b",C.linens+2.0);
+pop(".c2",C.infect-0.2);
+pop(".c3",C.hostel+3.2,1.2);
+pop(".c4",C.durable,0.35);
+
+/* ===== MODERN LAUNDRIES 160.4-168.0 ===== */
+scene("#sL",160.35,168.05); wipe(160.45);
+fin("#lk",160.6,0.5); words("#lt .w",160.9,0.1);
+tl.fromTo("#f1",{opacity:0,y:120,rotation:0},{opacity:1,y:40,rotation:-6,duration:0.7,ease:"power3.out",...IR},161.8);
+tl.fromTo("#f2",{opacity:0,y:120,rotation:0},{opacity:1,y:0,rotation:0,duration:0.7,ease:"power3.out",...IR},162.1);
+tl.fromTo("#f3",{opacity:0,y:120,rotation:0},{opacity:1,y:40,rotation:6,duration:0.7,ease:"power3.out",...IR},162.4);
+tl.fromTo("#lakh",{opacity:0,scale:0.7},{opacity:1,scale:1,duration:0.6,ease:"back.out(1.8)",...IR},C.lakh-0.4);
+sweep(C.lakh);
+
+/* ===== PRESENTER C 167.9-179.25 ===== */
+pres("#pwC",167.8,179.45); tl.fromTo("#pfC",{scale:1.04},{scale:1.0,duration:11.6,ease:"none",...IR},167.8);
+tl.fromTo("#vm",{opacity:0,y:40},{opacity:1,y:0,duration:0.6,ease:"power3.out",...IR},168.3);
+tl.fromTo("#vm .ln",{opacity:0,x:-20},{opacity:1,x:0,duration:0.5,stagger:1.25,ease:"power3.out",...IR},168.6);
+fout("#vm",174.0,0.35);
+tl.fromTo("#rank3",{opacity:0,scale:0.5},{opacity:1,scale:1,duration:0.6,ease:"back.out(1.8)",...IR},C.third-0.3);
+fout("#rank3",179.0,0.3);
+
+/* ===== VISION 179.2-205.4 ===== */
+scene("#sV",179.15,185.25); wipe(179.25);
+fin("#vk",179.4,0.5); words("#vt .w",C.however+0.3,0.1);
+tl.fromTo([".bar"],{scaleY:0},{scaleY:1,duration:0.7,stagger:0.15,ease:"power3.out",...IR},179.6);
+tl.fromTo("#sfm",{opacity:0,x:310,y:330},{opacity:1,x:310,y:330,duration:0.4,...IR},180.2);
+tl.fromTo("#sfm",{x:310,y:330},{x:0,y:-210,duration:1.2,ease:"power3.inOut",...IR},C.no1-0.4);
+tl.fromTo("#bar1",{backgroundColor:"#E6E7E9"},{backgroundColor:"#F6D200",duration:0.4,...IR},C.no1+0.6);
+sweep(C.y2027b);
+scene("#sV2",185.1,205.45);
+tl.fromTo("#turn",{opacity:0,scale:0.9},{opacity:1,scale:1,duration:0.5,ease:"power3.out",...IR},185.4);
+fin("#turns",186.0,0.5);
+tl.fromTo("#turn i",{scaleX:0},{scaleX:1,duration:0.4,ease:"power3.out",...IR},C.turnover-0.2);
+fout(["#turn","#turns"],C.sapp-0.3,0.3);
+fin("#v2k",C.sapp,0.5);
+[C.sapp+0.1,C.s250,C.iot,C.ahead].forEach((t,i)=>{ tl.fromTo("#pl"+(i+1),{opacity:0,x:120},{opacity:1,x:0,duration:0.55,ease:"power3.out",...IR},t); });
+tl.fromTo("#allno1",{opacity:0,y:40,scale:0.95},{opacity:1,y:0,scale:1,duration:0.6,ease:"back.out(1.6)",...IR},C.allno1-0.1);
+sweep(C.allno1+0.3);
+
+/* ===== PRESENTER D 205.3-214.0 ===== */
+pres("#pwD",205.25,214.4); tl.fromTo("#pfD",{scale:1.0},{scale:1.04,duration:9,ease:"none",...IR},205.25);
+tl.fromTo("#tagl",{opacity:0,y:40},{opacity:1,y:0,duration:0.6,ease:"power3.out",...IR},C.sf-0.15);
+tl.fromTo("#tagl .s",{opacity:0,y:16},{opacity:1,y:0,duration:0.5,ease:"power3.out",...IR},C.wgt-0.1);
+
+/* ===== END 214.0-218 ===== */
+scene("#s_end",213.9);
+tl.fromTo("#end_logo",{opacity:0,scale:0.92,filter:"blur(10px)"},{opacity:1,scale:1,filter:"blur(0px)",duration:0.9,ease:"power3.out",...IR},214.2);
+tl.fromTo("#end_line",{scaleX:0},{scaleX:1,duration:0.8,ease:"power3.out",...IR},214.7);
+fin("#end_t",214.6,0.6); words("#end_s .w",215.0,0.12); fin("#end_u",215.6,0.6);
+tl.fromTo("#fade",{opacity:0},{opacity:1,duration:0.5,...IR},217.5);
+tl.set({}, {}, 218);
+})();
+</script>
+</div>
+</body>
+</html>

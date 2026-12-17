@@ -1,0 +1,394 @@
+{
+"C": {
+"y2004": 6.67,
+"nagarjun": 7.19,
+"y2006": 11.48,
+"y2008": 14.04,
+"y2010": 16.93,
+"china": 19.47,
+"y2011": 20.61,
+"tiruppur": 24.42,
+"y2013": 25.62,
+"y2018": 30.27,
+"blr": 32.42,
+"y2023": 34.56,
+"y2024": 39.53,
+"y2025": 44.2,
+"dubai": 49.46,
+"y2026": 50.14,
+"years21": 51.34,
+"hyd": 54.21,
+"locs": 56.75,
+"chennai": 60.53,
+"y2027": 63.84,
+"pune": 65.54,
+"kol": 65.9,
+"del": 66.67,
+"neigh": 67.8,
+"neigh2": 70.89,
+"strength": 74.18,
+"km250": 78.96,
+"exp21": 81.32,
+"supply": 83.3,
+"textile": 85.86,
+"hosp": 88.65,
+"edu": 90.22,
+"ind": 90.86,
+"modern": 93.01,
+"heavy": 94.29,
+"trust": 96.94,
+"k5000": 98.36,
+"mfg": 99.87,
+"cbe": 103.97,
+"wh": 104.39,
+"palladam": 109.09,
+"emp": 110.27,
+"sales": 111.46,
+"expc": 113.72,
+"demo": 117.23,
+"app": 118.97,
+"min60": 120.77,
+"grow": 123.11,
+"inds": 126.22,
+"hospit": 129.17,
+"hotels": 130.69,
+"linens": 132.36,
+"health": 135.86,
+"hyg": 136.59,
+"infect": 140.64,
+"educ": 143.93,
+"hostel": 145.18,
+"indus": 151.38,
+"durable": 153.6,
+"mod": 160.65,
+"lakh": 165.8,
+"vision": 168.06,
+"third": 178.3,
+"however": 179.38,
+"no1": 182.33,
+"y2027b": 184.32,
+"notturn": 185.21,
+"turnover": 188.47,
+"sapp": 189.05,
+"s250": 191.3,
+"iot": 193.77,
+"ahead": 197.51,
+"tech": 199.37,
+"allno1": 202.14,
+"close": 205.47,
+"sf": 211.54,
+"wgt": 212.79
+},
+"CAP": [
+[
+0.84,
+2.54,
+"Hello! I'm Starfish Saravanakumar."
+],
+[
+2.58,
+4.23,
+"I am the founder of this company."
+],
+[
+5.31,
+9.73,
+"Our journey began in 2004 as Nagarjun International Trading Company,"
+],
+[
+9.79,
+13.62,
+"growing step by step into garment washing machines in 2006,"
+],
+[
+13.69,
+17.65,
+"full-time laundry machine supply in 2008, and a joint venture"
+],
+[
+17.72,
+20.38,
+"with a leading supplier in China in 2010."
+],
+[
+20.61,
+24.35,
+"We expanded our footprint with our first live showroom in"
+],
+[
+24.42,
+28.61,
+"Tiruppur in 2011, CAD CAM manufacturing and product design setup"
+],
+[
+28.68,
+33.6,
+"in Coimbatore in 2013, and a showroom-cum-call centre in Bengaluru in 2018."
+],
+[
+34.56,
+39.67,
+"In 2023, StarFish India Laundry Machines Private Limited was established,"
+],
+[
+39.74,
+43.37,
+"followed in 2024 by ideas and plans to open branches"
+],
+[
+43.44,
+48.34,
+"across India. In 2025, we expanded globally through StarFish Equipment"
+],
+[
+48.41,
+50.78,
+"Trading LLC in Dubai, and in 2026,"
+],
+[
+50.85,
+55.75,
+"we are celebrating 21 years with new offices in Hyderabad and Chennai."
+],
+[
+56.75,
+60.14,
+"Across our locations, we operate as showroom-cum-offices,"
+],
+[
+60.19,
+63.58,
+"and in places like Chennai as a sales-cum-service office."
+],
+[
+63.64,
+65.84,
+"Along with plans for offices in Pune,"
+],
+[
+65.9,
+68.93,
+"Kolkata, and New Delhi in 2027, we are also setting"
+],
+[
+68.98,
+74.09,
+"up sales-cum-service offices in neighboring states near our main showroom-cum-offices,"
+],
+[
+74.15,
+78.31,
+"strengthening our network so every customer gets prompt service within"
+],
+[
+78.37,
+80.21,
+"roughly a 250 kilometre radius."
+],
+[
+81.32,
+84.81,
+"With over 21 years of experience, we supply industrial power"
+],
+[
+84.87,
+88.59,
+"washing machines as well as textile and garment washing machines"
+],
+[
+88.65,
+92.95,
+"for hospitals, healthcare, education, industries and the textile industry,"
+],
+[
+93.01,
+96.79,
+"modern laundries, and wherever heavy garment washing is required,"
+],
+[
+96.85,
+99.58,
+"earning the trust of over 5000 customers today."
+],
+[
+99.87,
+103.73,
+"With a one lakh fifty thousand square feet manufacturing facility"
+],
+[
+103.79,
+107.72,
+"in Coimbatore, a fifty thousand square feet assembling and storage"
+],
+[
+107.78,
+111.4,
+"warehouse facility in Palladam, Tiruppur, over 300 employees,"
+],
+[
+111.46,
+113.01,
+"20 plus sales consultants,"
+],
+[
+113.72,
+117.4,
+"a three thousand square feet premium laundry experience center for"
+],
+[
+117.46,
+120.63,
+"live laundry demo classes, smart service through our app,"
+],
+[
+120.69,
+122.86,
+"and a response speed within 60 minutes,"
+],
+[
+122.92,
+125.43,
+"we help your business grow faster and bigger."
+],
+[
+126.22,
+130.15,
+"Here is how our solutions serve different industries: Hospitality,"
+],
+[
+130.21,
+132.96,
+"we help hotels and resorts maintain bedsheets,"
+],
+[
+133.01,
+135.82,
+"towels, and linens with high quality and speed."
+],
+[
+135.88,
+139.39,
+"Healthcare, hygiene and cleanliness are vital in hospitals,"
+],
+[
+139.45,
+142.73,
+"and we ensure safe, infection-free fabric sanitization."
+],
+[
+143.93,
+148.26,
+"Education, we support hostels and educational institutions in handling heavy"
+],
+[
+148.31,
+151.04,
+"daily laundry requirements without interruption."
+],
+[
+151.1,
+154.06,
+"Industries and Textile Industry, we provide durable,"
+],
+[
+154.12,
+158.44,
+"high-efficiency textile and garment washing machines built for factories and"
+],
+[
+158.5,
+159.58,
+"the textile sector."
+],
+[
+160.65,
+164.0,
+"Modern Laundries, we supply all types of machinery required for"
+],
+[
+164.05,
+166.97,
+"modern laundries starting from a one-lakh-rupee budget."
+],
+[
+168.06,
+172.28,
+"Quality, environmental responsibility, and long-term customer success,"
+],
+[
+172.34,
+174.2,
+"that is our vision and mission."
+],
+[
+174.26,
+178.24,
+"Today, among companies supplying laundry machines, we stand in the"
+],
+[
+178.3,
+179.74,
+"third position in India."
+],
+[
+179.8,
+182.93,
+"However, our next vision is to become the number one"
+],
+[
+182.99,
+184.62,
+"company by the end of 2027."
+],
+[
+184.68,
+188.41,
+"This is not about reaching that position merely through higher"
+],
+[
+188.47,
+191.12,
+"turnover. Through smart service via our app,"
+],
+[
+191.18,
+194.98,
+"service within a 250 kilometre radius, and implementing the IoT"
+],
+[
+195.04,
+198.77,
+"technology we are currently researching, we want to stay ahead"
+],
+[
+198.83,
+202.08,
+"in every technique, technology, and latest innovation,"
+],
+[
+202.14,
+204.37,
+"and be number one across all of them."
+],
+[
+205.47,
+207.84,
+"Just as we stand by a garment from start to"
+],
+[
+207.89,
+210.81,
+"finish, we will always stand with you in growing your"
+],
+[
+210.87,
+212.74,
+"business. Starting to Finishing..."
+],
+[
+212.79,
+213.73,
+"We grow together!"
+]
+]
+}
