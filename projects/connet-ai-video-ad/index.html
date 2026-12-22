@@ -21,11 +21,11 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:#f6f6f7; }
 #wipe2 { position:absolute; inset:0; background:var(--ink); left:-1100px; right:auto; width:1080px; }
 /* captions */
 .cap { position:absolute; left:0; width:1080px; top:1250px; text-align:center; color:#fff; opacity:0; }
-.cap .s { font:700 46px/1.2 var(--f); letter-spacing:.14em; text-transform:uppercase; opacity:.92; }
-.cap .b { font:900 132px/1.02 var(--f); letter-spacing:-.035em; text-transform:uppercase; margin-top:14px; text-shadow:0 10px 40px rgba(0,0,0,0.45); }
+.cap .s { text-shadow:0 3px 14px rgba(0,0,0,0.8); font:700 46px/1.2 var(--f); letter-spacing:.14em; text-transform:uppercase; opacity:.92; }
+.cap .b { font:900 132px/1.02 var(--f); letter-spacing:-.035em; text-transform:uppercase; margin-top:14px; text-shadow:0 6px 30px rgba(0,0,0,0.7), 0 2px 6px rgba(0,0,0,0.6); }
 .cap .b b, .cap .s b { color:var(--red2); }
 .cap .u { width:120px; height:8px; border-radius:4px; background:var(--red); margin:26px auto 0; transform-origin:50% 50%; }
-.hg { position:absolute; left:0; width:1080px; top:58px; text-align:center; opacity:0; }
+.hg { position:absolute; left:0; width:1080px; top:44px; text-align:center; opacity:0; }
 .tw { font:700 40px/1.3 var(--f); color:var(--navy); letter-spacing:.14em; text-transform:uppercase; white-space:nowrap; }
 .hd { font:900 104px/1.05 var(--f); color:var(--red); letter-spacing:-.035em; white-space:nowrap; }
 /* b-roll */
@@ -65,9 +65,9 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:#f6f6f7; }
 .lg { position:absolute; height:80px; border-radius:40px; padding:0 30px; font:800 38px/80px var(--f); color:var(--ink); background:#fff; box-shadow:0 16px 40px rgba(20,20,30,0.18); opacity:0; white-space:nowrap; }
 .lg.on { background:var(--red); color:#fff; }
 /* stat cards */
-.st { position:absolute; top:56px; width:480px; height:218px; border-radius:34px; background:#fff; box-shadow:0 24px 60px rgba(20,20,30,0.16); padding:26px 34px; opacity:0; }
+.st { position:absolute; top:30px; width:480px; height:196px; border-radius:34px; background:#fff; box-shadow:0 24px 60px rgba(20,20,30,0.16); padding:22px 34px; opacity:0; }
 .st .k { font:800 32px/1.2 var(--f); color:var(--navy); letter-spacing:.12em; text-transform:uppercase; }
-.st .v { font:900 124px/1.0 var(--f); color:var(--red); letter-spacing:-.04em; margin-top:8px; transform-origin:0 60%; }
+.st .v { font:900 108px/1.0 var(--f); color:var(--red); letter-spacing:-.04em; margin-top:8px; transform-origin:0 60%; }
 .st .v small { font:800 46px/1 var(--f); letter-spacing:0; margin-left:12px; color:var(--ink); }
 #tag { position:absolute; left:640px; top:210px; height:72px; border-radius:36px; padding:0 28px; background:var(--ink); color:#fff; font:700 32px/72px var(--f); opacity:0; box-shadow:0 16px 36px rgba(20,20,30,0.3); white-space:nowrap; }
 #tag b { color:var(--red2); }
@@ -122,10 +122,10 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:#f6f6f7; }
       <video id="pa" class="clip" src="assets/presA.mp4" muted playsinline data-start="0" data-duration="7.38" data-track-index="1"></video>
       <video id="pb" class="clip" src="assets/presB.mp4" muted playsinline data-start="32.116" data-duration="8.88" data-track-index="1"></video>
     </div>
-    <div id="tt"></div><div id="lt"></div>
+    
   </div>
   <div class="cap" id="c1"><div class="s">For your business</div><div class="b">Need a <b>video?</b></div><div class="u"></div></div>
-  <div class="hg" id="h2"><div class="tw">Everything in this video is</div><div class="hd" id="h2n" style="font-size:150px"><span id="cnt">100</span>% AI</div></div>
+  <div class="hg" id="h2"><div class="tw">Everything in this video is</div><div class="hd" id="h2n" style="font-size:122px"><span id="cnt">100</span>% AI</div></div>
 
   <!-- real shoot footage -->
   <div class="br" id="r1"><video class="clip" src="assets/s/cam.mp4" muted playsinline data-start="1.66" data-duration="0.95" data-track-index="2"></video><div class="dk"></div><div class="no"><div class="n">NO</div><br><div class="w">CAMERA<i></i></div></div></div>
@@ -194,7 +194,7 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:#f6f6f7; }
   <div class="st" id="s1" style="left:46px"><div class="k">Shooting cost</div><div class="v">₹<span id="c1n">0</span></div></div>
   <div class="st" id="s2" style="left:554px"><div class="k">Waiting time</div><div class="v"><span id="c2n">0</span><small>days</small></div></div>
   <div class="cap" id="c5" style="top:1180px"><div class="s">For your business too?</div><div class="b"><b>AI</b> Video</div></div>
-  <div class="hg" id="h6" style="top:44px"><div class="hd" style="font-size:96px;color:var(--ink)">Let's Connect.</div><div class="hd" id="h6b" style="font-size:112px">Let's Grow!</div></div>
+  <div class="hg" id="h6" style="top:34px"><div class="hd" style="font-size:84px;color:var(--ink)">Let's Connect.</div><div class="hd" id="h6b" style="font-size:100px">Let's Grow!</div></div>
   <div id="cta"><div class="l">Message us now<small>CONNET · AI VIDEO CREATION</small></div>
     <div class="b"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.500-1.100-2.800 0-1.300.700-2 1-2.300.2-.2.5-.3.700-.3h.5c.2 0 .4 0 .6.5l.9 2.100c.1.2.1.400 0 .500l-.4.600-.3.400c-.1.100-.2.300-.1.500.5.900 1.200 1.700 2 2.300.700.500 1.300.700 1.600.800.2.100.400.100.500-.1l.8-1c.2-.2.300-.2.500-.1l2.100 1c.2.100.400.200.400.300.100.200.100.600-.1 1.200z"/></svg>70927 26608</div></div>
   <div id="wm"><img src="assets/logo.png" alt=""></div>
@@ -215,7 +215,7 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:#f6f6f7; }
 const tl = gsap.timeline({ paused:true });
 const IR = { immediateRender:false };
 const G = 15.766, B = t => t + G;
-const W = 1.12, C = 1.44;      // wide and close framing of the presenter (origin: top centre)
+const W = 1.0, C = 1.44;      // wide and close framing of the presenter (origin: top centre)
 const up  = (s,t,d=.5,y=70) => tl.fromTo(s,{opacity:0,y:y},{opacity:1,y:0,duration:d,ease:"expo.out",...IR},t);
 const side= (s,t,x,d=.5) => tl.fromTo(s,{opacity:0,x:x},{opacity:1,x:0,duration:d,ease:"expo.out",...IR},t);
 const pop = (s,t,d=.45) => tl.fromTo(s,{opacity:0,scale:.82},{opacity:1,scale:1,duration:d,ease:"expo.out",...IR},t);
@@ -227,8 +227,7 @@ const cap = (s,a,b) => { tl.set(s,{opacity:1},a); tl.fromTo(s+" .s",{opacity:0,y
   tl.to(s,{opacity:0,y:-20,duration:.16,ease:"power2.in"},b-.16); };
 
 /* ---- HOOK: presenter close 0 - 1.66 ---- */
-tl.set("#stage",{opacity:1},0); tl.set("#lt",{opacity:1},0);
-tl.fromTo("#zoom",{scale:C+.22},{scale:C,duration:.7,ease:"expo.out"},0);
+tl.set("#stage",{opacity:1},0); tl.fromTo("#zoom",{scale:C+.22},{scale:C,duration:.7,ease:"expo.out"},0);
 tl.to("#zoom",{scale:C+.05,duration:1.0,ease:"none"},.7);
 cap("#c1",.12,1.66);
 /* real shoot footage 1.66 - 4.53 */
@@ -238,8 +237,7 @@ cap("#c1",.12,1.66);
   tl.fromTo(s+" .w",{opacity:0,y:60},{opacity:1,y:0,duration:.34,ease:"expo.out",...IR},a+.08);
   tl.to(s+" .w i",{scaleX:1,duration:.26,ease:"power3.out"},a+.4); });
 /* presenter wide 4.53 - 7.38 */
-tl.set("#lt",{opacity:0},1.66); tl.set("#tt",{opacity:1},1.66);
-tl.set("#zoom",{scale:W},4.5); tl.to("#zoom",{scale:W+.07,duration:2.9,ease:"none"},4.53);
+tl.set("#zoom",{scale:W},4.5); tl.to("#zoom",{scale:W+.05,duration:2.9,ease:"none"},4.53);
 tl.set("#h2",{opacity:1},4.53); tl.set("#h2n",{opacity:0},0);
 tl.fromTo("#h2 .tw",{opacity:0,y:40},{opacity:1,y:0,duration:.45,ease:"expo.out",...IR},4.6);
 const o={v:60}; tl.to(o,{v:100,duration:.45,ease:"power2.out",onUpdate:()=>{document.getElementById("cnt").textContent=Math.round(o.v);}},6.2);
@@ -293,24 +291,21 @@ up("#h8b",30.3,.5,50); up("#f4",30.7,.45,60);
 wipe(32.116); tl.set("#idea",{opacity:0},32.116);
 
 /* ---- PRESENTER B 32.116 - 41 ---- */
-tl.set("#stage",{opacity:1},32.116); tl.set("#lt",{opacity:1},32.116); tl.set("#tt",{opacity:0},32.116);
-tl.set("#zoom",{scale:C},32.116); tl.to("#zoom",{scale:C+.05,duration:1.5,ease:"none"},32.116);
+tl.set("#stage",{opacity:1},32.116); tl.set("#zoom",{scale:C},32.116); tl.to("#zoom",{scale:C+.05,duration:1.5,ease:"none"},32.116);
 cap("#c4",32.2,33.62); side("#tag",32.7,80); out("#tag",33.5);
 // wide: stats
-tl.set("#zoom",{scale:W},33.65); tl.to("#zoom",{scale:W+.06,duration:2.6,ease:"none"},33.65);
-tl.set("#lt",{opacity:0},33.65); tl.set("#tt",{opacity:1},33.65);
+tl.set("#zoom",{scale:W},33.65); tl.to("#zoom",{scale:W+.04,duration:2.6,ease:"none"},33.65);
 side("#s1",B(17.9),-80); tl.fromTo("#s1 .v",{scale:.6},{scale:1,duration:.45,ease:"expo.out",...IR},B(17.98));
 side("#s2",B(19.0),80);  tl.fromTo("#s2 .v",{scale:.6},{scale:1,duration:.45,ease:"expo.out",...IR},B(19.08));
 tl.to(".st",{opacity:0,y:-30,duration:.18,ease:"power2.in"},36.08);
 // close: question + CTA
 tl.set("#zoom",{scale:C-.06},36.28); tl.to("#zoom",{scale:C,duration:3.3,ease:"none"},36.28);
-tl.set("#lt",{opacity:1},36.28); tl.set("#tt",{opacity:0},36.28);
 cap("#c5",36.3,37.95);
 tl.fromTo("#cta",{opacity:0,y:120},{opacity:1,y:0,duration:.55,ease:"expo.out",...IR},37.98);
 tl.fromTo("#cta .b",{scale:1},{scale:1.05,duration:.32,yoyo:true,repeat:3,ease:"sine.inOut",...IR},38.5);
 // wide: slogan
-tl.set("#zoom",{scale:W},39.6); tl.to("#zoom",{scale:W+.05,duration:1.4,ease:"none"},39.6);
-tl.set("#lt",{opacity:0},39.6); tl.set("#tt",{opacity:1},39.6); tl.set("#cta",{opacity:0},39.6);
+tl.set("#zoom",{scale:W},39.6); tl.to("#zoom",{scale:W+.03,duration:1.4,ease:"none"},39.6);
+tl.set("#cta",{opacity:0},39.6);
 tl.set("#h6",{opacity:1},39.6); tl.set("#h6b",{opacity:0},39.6);
 tl.fromTo("#h6 .hd:first-child",{opacity:0,y:40},{opacity:1,y:0,duration:.4,ease:"expo.out",...IR},39.65);
 tl.fromTo("#h6b",{opacity:0,y:40},{opacity:1,y:0,duration:.4,ease:"expo.out",...IR},40.45);
