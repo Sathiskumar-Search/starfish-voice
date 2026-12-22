@@ -6,5 +6,6 @@
 - `audio/`: raw Fish TTS (voice "Vinay", s3-pro).
 - `render/`: delivered video.
 
-Presenter: earlier CONNET avatar clip, lip-synced with Fish pixverse lip sync (two parts, 9.0 s and 11.6 s).
+Presenter: earlier CONNET avatar clip. v1 used Fish pixverse lip sync (retimed 14%). v2 uses Fish veed lip sync made directly on the final fast voice (1.68 s + 5.7 s + 8.88 s), shifted 3 frames earlier.
+Brand (v2): logo, colours (#FB4746, #2C2E31, #08394B) and Chivo font taken from connet.in; logo files in `brand/`.
 Showcase clips are cut from the sample AI videos supplied by the client.
