@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Inter Tight"; src: url("assets/fonts/InterTight.ttf") format("truetype"); font-weight: 100 900; font-display: block; }
+:root { --red:#ED3B3B; --red2:#FB4746; --redd:#C42A2A; --navy:#08394B; --grey:#55555b; --dark:#2C2E31; --wa:#25D366; }
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:#e8e8ea; }
+#root { position:relative; width:1080px; height:1920px; overflow:hidden; font-family:"Inter Tight", sans-serif;
+  background: radial-gradient(ellipse 75% 60% at 50% 45%, #f6f6f7 0%, #e6e6e8 55%, #cbcbce 100%); }
+.vig { position:absolute; inset:0; background: radial-gradient(ellipse 90% 75% at 50% 48%, transparent 60%, rgba(0,0,0,0.10) 100%); pointer-events:none; }
+#dots { position:absolute; inset:0; opacity:0;
+  background-image: radial-gradient(circle, rgba(8,57,75,0.22) 2.2px, transparent 2.6px); background-size:26px 26px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 70%); mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 70%); }
+#wave { position:absolute; left:-200px; top:900px; width:1480px; height:220px; opacity:0; }
+#bigword { position:absolute; left:0; width:1080px; top:150px; text-align:center; opacity:0; }
+#bigword .sm { font:700 50px/1 "Inter Tight"; letter-spacing:-0.025em; color:var(--navy); position:absolute; left:0; width:1080px; top:-66px; }
+#bigword .gw { position:relative; display:inline-block; font:900 250px/0.9 "Inter Tight"; letter-spacing:-0.06em; }
+#bigword .gw .o { position:absolute; left:0; top:0; color:transparent; -webkit-text-stroke:2.5px rgba(237,59,59,0.38); }
+#bigword .gw .f { position:relative; background:linear-gradient(180deg, var(--red2) 0%, var(--redd) 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+/* presenter */
+#stage { position:absolute; left:0; top:0; width:1080px; height:1920px; transform-origin:0 0; mix-blend-mode:multiply; }
+.pbox { position:absolute; left:0; top:0; width:1080px; height:1920px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 3%, #000 100%), linear-gradient(to right, transparent 0%, #000 2.5%, #000 97.5%, transparent 100%);
+  -webkit-mask-composite: source-in; mask-image: linear-gradient(to bottom, transparent 0%, #000 3%, #000 100%), linear-gradient(to right, transparent 0%, #000 2.5%, #000 97.5%, transparent 100%); mask-composite: intersect; }
+.pbox video, .pbox img { position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover; }
+.gf { opacity:0; }
+/* full screen b-roll */
+.br { position:absolute; inset:0; overflow:hidden; opacity:0; }
+.br video { position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; }
+.br .shade { position:absolute; inset:0; background: linear-gradient(to bottom, rgba(8,20,28,0.62) 0%, rgba(8,20,28,0.0) 30%, rgba(8,20,28,0.0) 55%, rgba(8,20,28,0.7) 100%); }
+#flash { position:absolute; inset:0; background:#fff; opacity:0; pointer-events:none; }
+/* headings */
+.hg { position:absolute; left:0; width:1080px; text-align:center; top:196px; }
+.hw { display:inline-block; text-align:left; }
+.tw { display:flex; justify-content:space-between; gap:70px; padding:0 0.1em; font:700 50px/1.05 "Inter Tight"; letter-spacing:-0.025em; color:var(--navy); white-space:nowrap; }
+.tw.c { justify-content:center; }
+.hd { font:900 175px/0.94 "Inter Tight"; letter-spacing:-0.055em; color:var(--red); text-align:center; text-shadow:0 14px 34px rgba(237,59,59,0.22); white-space:nowrap; }
+.hd.m { font-size:150px; }
+.sb { text-align:center; font:600 42px/1.1 "Inter Tight"; letter-spacing:-0.02em; color:var(--grey); white-space:nowrap; margin-top:10px; }
+.gk .hd { color:#fff; text-shadow:0 12px 34px rgba(0,0,0,0.45); } .gk .tw, .gk .sb { color:#f1f1f4; text-shadow:0 4px 18px rgba(0,0,0,0.5); }
+.gk .hd .r { color:var(--red2); }
+.ch, .wd { display:inline-block; }
+/* cards */
+.wc { position:absolute; background:#fff; border-radius:30px; box-shadow:0 24px 54px rgba(30,30,40,0.16); }
+#bubble { left:120px; top:250px; width:840px; padding:30px 34px; display:flex; gap:24px; align-items:center; opacity:0; }
+#bubble .av { flex:none; width:96px; height:96px; border-radius:50%; background:linear-gradient(135deg, var(--red2), var(--redd)); color:#fff; display:flex; align-items:center; justify-content:center; }
+#bubble .nm { font:700 28px/1 "Inter Tight"; color:#8a8a92; margin-bottom:10px; }
+#bubble .q { font:800 46px/1.1 "Inter Tight"; color:var(--dark); letter-spacing:-0.02em; }
+/* problem chips over b-roll */
+.xr { position:absolute; left:90px; width:900px; padding:24px 30px; display:flex; align-items:center; gap:24px; opacity:0; background:rgba(255,255,255,0.95); }
+.xr .ic { flex:none; width:66px; height:66px; border-radius:20px; background:#2C2E31; color:#fff; font:900 40px/66px "Inter Tight"; text-align:center; }
+.xr .tx { font:800 46px/1.05 "Inter Tight"; color:var(--dark); letter-spacing:-0.02em; }
+.xr .sm { font:600 28px/1.2 "Inter Tight"; color:#8a8a92; margin-top:4px; }
+.xr .num { margin-left:auto; font:900 76px/1 "Inter Tight"; color:var(--red); letter-spacing:-0.03em; }
+/* service cards (right column) */
+.sv { position:absolute; left:590px; width:450px; padding:26px 28px; opacity:0; }
+.sv .top { display:flex; align-items:center; gap:18px; }
+.sv .ic { flex:none; width:66px; height:66px; border-radius:20px; background:linear-gradient(135deg, var(--red2), var(--redd)); display:flex; align-items:center; justify-content:center; }
+.sv .t { font:800 38px/1.02 "Inter Tight"; color:var(--dark); letter-spacing:-0.02em; }
+.sv .s { font:600 26px/1.2 "Inter Tight"; color:#8a8a92; margin-top:4px; }
+.sv .tk { margin-left:auto; flex:none; width:46px; height:46px; border-radius:50%; background:var(--red); color:#fff; font:900 28px/46px "Inter Tight"; text-align:center; transform:scale(0); }
+.serp { margin-top:18px; border:2px solid #ececf0; border-radius:18px; padding:14px 16px; }
+.serp .u { font:600 22px/1.2 "Inter Tight"; color:#1a7f37; }
+.serp .h { font:800 28px/1.2 "Inter Tight"; color:#1a4fd6; margin-top:2px; }
+.serp .rk { float:right; font:900 24px/1 "Inter Tight"; color:#fff; background:var(--navy); border-radius:10px; padding:7px 10px; }
+.src { margin-top:16px; }
+.src .r { display:flex; align-items:center; gap:12px; margin-top:10px; font:700 24px/1 "Inter Tight"; color:var(--dark); }
+.src .r .n { width:110px; }
+.src .r .b { height:22px; border-radius:11px; background:linear-gradient(90deg, var(--red2), var(--redd)); transform-origin:0 50%; }
+.src .r .p { font:800 24px/1 "Inter Tight"; color:var(--red); }
+.chips { display:flex; gap:10px; margin-top:18px; }
+.chip { flex:1; border-radius:16px; padding:14px 0; text-align:center; font:800 23px/1 "Inter Tight"; color:#fff; opacity:0; }
+.chip.w { background:var(--wa); } .chip.f { background:var(--navy); } .chip.c { background:var(--red); }
+/* funnel */
+#fun { left:590px; top:1490px; width:450px; height:130px; padding:0 24px; display:flex; align-items:center; justify-content:space-between; opacity:0; }
+.fs { text-align:center; opacity:0; }
+.fs .n { font:900 36px/1 "Inter Tight"; color:var(--navy); letter-spacing:-0.03em; }
+.fs .l { font:700 18px/1 "Inter Tight"; color:#8a8a92; margin-top:8px; }
+.fs.on .n { color:var(--red); }
+.fa { font:900 32px/1 "Inter Tight"; color:#c9c9cf; opacity:0; }
+/* notifications over b-roll 2 */
+.nt { position:absolute; left:110px; width:860px; padding:22px 26px; display:flex; gap:20px; align-items:center; opacity:0; background:rgba(255,255,255,0.96); border-radius:28px; }
+.nt .ap { flex:none; width:76px; height:76px; border-radius:20px; display:flex; align-items:center; justify-content:center; }
+.nt .a { font:700 26px/1 "Inter Tight"; color:#8a8a92; }
+.nt .m { font:800 38px/1.15 "Inter Tight"; color:var(--dark); letter-spacing:-0.015em; margin-top:6px; }
+/* cta */
+#cta { position:absolute; left:90px; width:900px; top:1650px; height:150px; border-radius:75px; background:#fff; box-shadow:0 24px 54px rgba(30,30,40,0.2);
+  display:flex; align-items:center; justify-content:space-between; padding:0 22px 0 50px; opacity:0; }
+#cta .l { font:800 40px/1.1 "Inter Tight"; color:var(--navy); letter-spacing:-0.02em; }
+#cta .l small { display:block; font:600 28px/1.2 "Inter Tight"; color:#8a8a92; }
+#cta .b { height:106px; padding:0 42px; border-radius:53px; background:linear-gradient(135deg, var(--red2), var(--redd)); color:#fff; font:900 40px/106px "Inter Tight"; letter-spacing:-0.02em; }
+#brand { position:absolute; left:0; width:1080px; top:1830px; text-align:center; font:800 30px/1 "Inter Tight"; letter-spacing:0.24em; color:var(--navy); opacity:0; }
+#brand b { color:var(--red); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="40.8" data-width="1080" data-height="1920">
+  <div id="dots"></div>
+  <svg id="wave" viewBox="0 0 1480 220"><path id="wavep" d="" fill="none" stroke="#ED3B3B" stroke-width="7" stroke-linecap="round"/></svg>
+  <div id="bigword"><div class="sm">websites that sell.</div><span class="gw"><span class="o">GROW</span><span class="f">GROW</span></span></div>
+
+  <div id="stage">
+    <div class="pbox">
+      <video id="pv" class="clip" src="assets/media/presenter.mp4" muted playsinline data-start="0" data-duration="40.8" data-track-index="1"></video>
+    </div>
+  </div>
+  <div class="vig"></div>
+
+  <!-- S1 hook -->
+  <div class="br" id="hk" style="opacity:1">
+    <video id="hv" class="clip" src="assets/media/hook_sr.mp4" muted playsinline data-start="0" data-duration="4.5" data-track-index="4"></video>
+    <div class="shade" style="background:linear-gradient(to bottom, rgba(0,0,0,0) 55%, rgba(0,0,0,0.35) 100%)"></div>
+      <img style="position:absolute;inset:0;width:1080px;height:1920px" class="gf" id="gf0" src="assets/media/glitch/g0.jpg" /><img style="position:absolute;inset:0;width:1080px;height:1920px" class="gf" id="gf1" src="assets/media/glitch/g1.jpg" />
+      <img style="position:absolute;inset:0;width:1080px;height:1920px" class="gf" id="gf2" src="assets/media/glitch/g2.jpg" /><img style="position:absolute;inset:0;width:1080px;height:1920px" class="gf" id="gf3" src="assets/media/glitch/g3.jpg" />
+      <img style="position:absolute;inset:0;width:1080px;height:1920px" class="gf" id="gf4" src="assets/media/glitch/g4.jpg" /><img style="position:absolute;inset:0;width:1080px;height:1920px" class="gf" id="gf5" src="assets/media/glitch/g5.jpg" />
+  </div>
+  <div class="wc" id="bubble"><div class="av"><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg></div>
+    <div><div class="nm">2026 · every business</div><div class="q">Everyone has a website today.</div></div></div>
+  <div class="hg gk" id="h1" style="top:1330px"><div class="hw"><div class="tw"><span class="l">but is yours</span><span class="r">actually</span></div>
+    <div class="hd" data-split="ch">Selling?</div>
+    <div class="sb" data-split="w">bringing you real customers</div></div></div>
+
+  <!-- S2 b-roll 1: the problem -->
+  <div class="br" id="b1">
+    <video id="bv1" class="clip" src="assets/media/br1.mp4" muted playsinline data-start="4.5" data-duration="7.95" data-track-index="2"></video>
+    <div class="shade"></div>
+    <div class="hg gk" id="h2" style="top:150px"><div class="hw"><div class="tw c"><span>most websites just</span></div>
+      <div class="hd" data-split="ch">Sit There.</div></div></div>
+    <div class="wc xr" id="x1" style="top:1180px"><div class="ic">✕</div><div><div class="tx">Not found on Google</div><div class="sm">page 5, nobody scrolls there</div></div></div>
+    <div class="wc xr" id="x2" style="top:1350px"><div class="ic">✕</div><div><div class="tx">Visitors not tracked</div><div class="sm">no idea where leads come from</div></div></div>
+    <div class="wc xr" id="x3" style="top:1520px"><div class="ic">✕</div><div><div class="tx">Enquiries get lost</div><div class="sm">enquiries this month</div></div><div class="num" id="c1">48</div></div>
+  </div>
+
+  <!-- S3 turn -->
+  <div class="hg" id="h3"><div class="hw"><div class="tw c"><span>at</span></div>
+    <div class="hd" data-split="ch">CONNET</div>
+    <div class="sb" data-split="w">we don't just build websites.</div></div></div>
+  <div class="hg" id="h4"><div class="hw"><div class="tw"><span class="l">we build your</span><span class="r">complete online</span></div>
+    <div class="hd m" data-split="ch">Sales System</div></div></div>
+
+  <!-- S4 services -->
+  <div class="hg" id="h5"><div class="hw"><div class="tw c"><span>proper</span></div><div class="hd" data-split="ch">SEO Setup</div></div></div>
+  <div class="hg" id="h6"><div class="hw"><div class="tw c"><span>every lead</span></div><div class="hd" data-split="ch">Tracked</div></div></div>
+  <div class="hg" id="h7"><div class="hw"><div class="tw c"><span>and full</span></div><div class="hd m" data-split="ch">Sales Support</div></div></div>
+
+  <div class="wc sv" id="s1" style="top:640px"><div class="top"><div class="ic"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></div>
+      <div><div class="t">SEO Setup</div><div class="s">so Google finds you</div></div><div class="tk">✓</div></div>
+    <div class="serp"><span class="rk">#1</span><div class="u">connet.in › website</div><div class="h">Your Business, Coimbatore</div></div></div>
+  <div class="wc sv" id="s2" style="top:930px"><div class="top"><div class="ic"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+      <div><div class="t">Analytics</div><div class="s">know every lead's source</div></div><div class="tk">✓</div></div>
+    <div class="src"><div class="r"><span class="n">Google</span><span class="b" style="width:170px"></span><span class="p">46%</span></div>
+      <div class="r"><span class="n">Instagram</span><span class="b" style="width:115px"></span><span class="p">31%</span></div>
+      <div class="r"><span class="n">Ads</span><span class="b" style="width:85px"></span><span class="p">23%</span></div></div></div>
+  <div class="wc sv" id="s3" style="top:1235px"><div class="top"><div class="ic"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg></div>
+      <div><div class="t">Sales Support</div><div class="s">no enquiry missed</div></div><div class="tk">✓</div></div>
+    <div class="chips"><div class="chip w" id="cp1">WhatsApp</div><div class="chip f" id="cp2">Forms</div><div class="chip c" id="cp3">CRM</div></div></div>
+
+  <div class="wc" id="fun"><div class="fs" id="f1"><div class="n">Visitor</div><div class="l">finds you</div></div><div class="fa" id="fa1">→</div>
+    <div class="fs" id="f2"><div class="n">Lead</div><div class="l">gets captured</div></div><div class="fa" id="fa2">→</div>
+    <div class="fs on" id="f3"><div class="n">Sale</div><div class="l">gets closed</div></div></div>
+
+  <!-- S5 b-roll 2: consultation -->
+  <div class="br" id="b2">
+    <video id="bv2" class="clip" src="assets/media/br2.mp4" muted playsinline data-start="30.4" data-duration="5.63" data-track-index="3"></video>
+    <div class="shade"></div>
+    <div class="hg gk" id="h8" style="top:150px"><div class="hw"><div class="tw c"><span>we start with a full marketing</span></div>
+      <div class="hd" data-split="ch">Consultation</div>
+      <div class="sb" data-split="w">and set up everything you need to grow</div></div></div>
+    <div class="nt" id="n1" style="top:1380px"><div class="ap" style="background:var(--wa)"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg></div>
+      <div><div class="a">WhatsApp · now</div><div class="m">New enquiry from your website</div></div></div>
+    <div class="nt" id="n2" style="top:1560px"><div class="ap" style="background:var(--red)"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+      <div><div class="a">CRM · 1 min ago</div><div class="m">Lead source: Google Search</div></div></div>
+  </div>
+
+  <!-- S6 close look -->
+  <div id="cta"><div class="l">connet.in<small>+91 70927 26608 · Coimbatore</small></div><div class="b">Let's Connect</div></div>
+  <div id="flash"></div>
+</div>
+
+<script>
+document.querySelectorAll('[data-split="ch"]').forEach(el => { el.innerHTML = [...el.textContent].map(c => c === " " ? '<span class="ch">&nbsp;</span>' : '<span class="ch">' + c + '</span>').join(""); });
+document.querySelectorAll('[data-split="w"]').forEach(el => { el.innerHTML = el.textContent.split(" ").map(w => '<span class="wd">' + w + '</span>').join(" "); });
+(function(){ let d = "M0 110"; for (let x = 0; x <= 1480; x += 10) d += " L" + x + " " + (110 + 70 * Math.sin(x / 1480 * Math.PI * 4)).toFixed(1); document.getElementById("wavep").setAttribute("d", d); })();
+
+const tl = gsap.timeline({ paused: true });
+const E3 = "power3.out", IR = { immediateRender: false };
+const hdIn = (s, t, st = 0.035) => tl.fromTo(s + " .hd .ch", { opacity: 0, yPercent: 60, scale: 0.9, filter: "blur(14px)" }, { opacity: 1, yPercent: 0, scale: 1, filter: "blur(0px)", duration: 0.8, stagger: st, ease: E3 }, t);
+const sfIn = (s, t, st = 0.06) => tl.fromTo(s + " .sb .wd", { opacity: 0, y: 18, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.65, stagger: st, ease: E3 }, t);
+const topIn = (s, t) => { const l = s + " .tw .l", r = s + " .tw .r";
+  if (document.querySelector(l)) { tl.fromTo(l, { opacity: 0, x: 80, filter: "blur(14px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.85, ease: E3 }, t);
+    tl.fromTo(r, { opacity: 0, x: -80, filter: "blur(14px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.85, ease: E3 }, t + 0.08); }
+  else tl.fromTo(s + " .tw span", { opacity: 0, y: 20, filter: "blur(12px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.8, ease: E3 }, t); };
+const popIn = (s, t, extra = {}, rot = 0) => tl.fromTo(s, { opacity: 0, scale: 0.7, y: 50, rotation: rot - 8, filter: "blur(10px)", ...extra }, { opacity: 1, scale: 1, y: 0, rotation: rot, filter: "blur(0px)", duration: 0.85, ease: "back.out(1.15)" }, t);
+const slideIn = (s, t) => tl.fromTo(s, { opacity: 0, x: 120, filter: "blur(10px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.7, ease: E3 }, t);
+const out = (s, t, d = 0.28) => tl.to(s, { opacity: 0, y: -24, filter: "blur(12px)", duration: d + 0.12, ease: "power2.inOut", ...IR }, t - 0.06);
+const counter = (sel, from, to, t, d) => { const c = { v: from }; tl.fromTo(c, { v: from }, { v: to, duration: d, ease: "power2.out", onUpdate: () => { document.querySelector(sel).textContent = Math.round(c.v); } }, t); };
+const flash = (t, a = 0.85) => { tl.fromTo("#flash", { opacity: a }, { opacity: 0, duration: 0.32, ease: "power2.out", immediateRender: false }, t); };
+const tick = (s, t) => tl.fromTo(s + " .tk", { scale: 0 }, { scale: 1, duration: 0.45, ease: "back.out(2.2)" }, t);
+
+// camera: anchor at the feet (540, 1640); face is near (540, 830)
+// presenter shown at native size or smaller (never upscaled), anchored at the bottom so the legs stay in frame
+const fr = (X, s = 0.86, Y = 0) => ({ x: X + 540 * (1 - s), y: Y + 1920 * (1 - s), scale: s });
+const C = fr(0), L = fr(-250), LZ = fr(-235, 0.89), CZ = fr(0, 0.89);
+const cam = (t, f, d = 0.8) => tl.to("#stage", { ...f, duration: d * 1.35, ease: "power2.inOut", ...IR }, t - 0.15);
+const zoom = (t, f, d = 1.0) => tl.to("#stage", { ...f, duration: d, ease: "expo.inOut", ...IR }, t);
+const CF = { x: 0, y: 170, scale: 1 };
+
+// ---------- S1 hook (0 to 4.5) ----------
+tl.set("#stage", C, 0);
+const GF = [0.0, 0.067, 0.133, 0.2, 0.25, 0.3];
+GF.forEach((t, i) => { tl.set("#gf" + i, { opacity: 1 }, t); tl.set("#gf" + i, { opacity: 0 }, i < 5 ? GF[i + 1] : 0.34); });
+tl.fromTo("#hv", { scale: 1.12, transformOrigin: "50% 35%" }, { scale: 1, duration: 0.62, ease: "expo.out" }, 0);
+popIn("#bubble", 0.3);
+out("#bubble", 1.95);
+topIn("#h1", 2.0); hdIn("#h1", 2.55); sfIn("#h1", 3.2, 0.08);
+
+// ---------- S2 b-roll 1 (4.5 to 12.45) ----------
+flash(4.5);
+tl.set("#b1", { opacity: 1 }, 4.5);
+tl.fromTo("#bv1", { scale: 1.12 }, { scale: 1.0, duration: 7.95, ease: "none" }, 4.5);
+tl.set("#h1", { opacity: 0 }, 4.5); tl.set("#hk", { opacity: 0 }, 4.5);
+topIn("#h2", 4.85); hdIn("#h2", 5.35);
+out("#h2", 6.75);
+slideIn("#x1", 6.9); slideIn("#x2", 8.55); slideIn("#x3", 10.15);
+counter("#c1", 48, 0, 10.4, 1.4);
+tl.to("#x1, #x2, #x3", { opacity: 0, x: -80, filter: "blur(10px)", duration: 0.3, stagger: 0.05, ease: "power2.in", ...IR }, 12.1);
+
+// ---------- S3 turn: back to the presenter (12.45 to 18.2) ----------
+flash(12.45, 0.9);
+tl.set("#b1", { opacity: 0 }, 12.45);
+tl.set("#stage", C, 12.45);
+topIn("#h3", 12.5); hdIn("#h3", 12.6, 0.05); sfIn("#h3", 13.4, 0.08);
+out("#h3", 15.1);
+topIn("#h4", 15.3); hdIn("#h4", 16.0, 0.04);
+zoom(15.3, CZ, 1.2);
+out("#h4", 18.15);
+
+// ---------- S4 services: presenter left, cards right (18.2 to 30.4) ----------
+cam(18.3, L);
+topIn("#h5", 18.3); hdIn("#h5", 18.5, 0.04);
+slideIn("#s1", 18.4); tick("#s1", 19.6);
+out("#h5", 21.1);
+topIn("#h6", 21.25); hdIn("#h6", 21.4, 0.05);
+slideIn("#s2", 21.3); tick("#s2", 23.6);
+tl.fromTo("#s2 .src .b", { scaleX: 0 }, { scaleX: 1, duration: 0.7, stagger: 0.15, ease: E3 }, 22.3);
+out("#h6", 24.75);
+zoom(24.85, LZ, 1.0);
+topIn("#h7", 24.9); hdIn("#h7", 25.1, 0.04);
+slideIn("#s3", 24.95);
+tl.fromTo("#cp1", { opacity: 0, y: 20, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(2)" }, 25.85);
+tl.fromTo("#cp2", { opacity: 0, y: 20, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(2)" }, 26.65);
+tl.fromTo("#cp3", { opacity: 0, y: 20, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(2)" }, 27.45);
+tick("#s3", 28.5);
+popIn("#fun", 28.45);
+tl.fromTo("#f1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: E3 }, 28.6);
+tl.fromTo("#fa1", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.3, ease: E3 }, 28.95);
+tl.fromTo("#f2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: E3 }, 29.15);
+tl.fromTo("#fa2", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.3, ease: E3 }, 29.5);
+tl.fromTo("#f3", { opacity: 0, y: 20, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(2.2)" }, 29.7);
+out("#h7", 30.4); out("#s1", 30.4); out("#s2", 30.4); out("#s3", 30.4); out("#fun", 30.4);
+
+// ---------- S5 b-roll 2: consultation (30.4 to 36.03) ----------
+flash(30.4);
+tl.set("#b2", { opacity: 1 }, 30.4);
+tl.fromTo("#bv2", { scale: 1.0 }, { scale: 1.1, duration: 5.63, ease: "none" }, 30.4);
+topIn("#h8", 30.7); hdIn("#h8", 31.2, 0.04); sfIn("#h8", 33.2, 0.07);
+popIn("#n1", 31.9); popIn("#n2", 33.6);
+
+// ---------- S6 close look + CTA (36.03 to 40.8) ----------
+flash(36.03, 0.9);
+tl.set("#b2", { opacity: 0 }, 36.03);
+tl.set("#stage", CF, 36.03);
+tl.to("#stage", { y: 130, duration: 4.7, ease: "sine.inOut", ...IR }, 36.1);
+tl.set("#dots", { opacity: 1 }, 36.03);
+tl.fromTo("#wave", { opacity: 0, x: 0 }, { opacity: 0.9, duration: 0.5 }, 36.1);
+tl.to("#wave", { x: -370, duration: 4.6, ease: "none", ...IR }, 36.1);
+tl.fromTo("#bigword .sm", { opacity: 0, y: 20, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: E3 }, 36.95);
+tl.set("#bigword", { opacity: 1 }, 36.95);
+tl.fromTo("#bigword .gw", { opacity: 0, scale: 0.86, filter: "blur(16px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.75, ease: E3 }, 37.3);
+popIn("#cta", 38.65);
+tl.fromTo("#cta .b", { scale: 1 }, { scale: 1.06, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.inOut" }, 39.7);
+
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+tl.seek(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Inter Tight"; src: url("assets/fonts/InterTight.ttf") format("truetype"); font-weight: 100 900; font-display: block; }
+:root { --red:#ED3B3B; --red2:#FB4746; --redd:#C42A2A; --navy:#08394B; --grey:#55555b; --dark:#2C2E31; }
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:#e8e8ea; }
+#root { position:relative; width:1080px; height:1920px; overflow:hidden; font-family:"Inter Tight", sans-serif;
+  background: radial-gradient(ellipse 75% 60% at 50% 45%, #f6f6f7 0%, #e6e6e8 55%, #cbcbce 100%); }
+.vig { position:absolute; inset:0; background: radial-gradient(ellipse 90% 75% at 50% 48%, transparent 60%, rgba(0,0,0,0.10) 100%); pointer-events:none; }
+/* close-look background */
+#dots { position:absolute; inset:0; opacity:0;
+  background-image: radial-gradient(circle, rgba(8,57,75,0.22) 2.2px, transparent 2.6px); background-size:26px 26px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 70%); mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 70%); }
+#wave { position:absolute; left:-200px; top:860px; width:1480px; height:220px; opacity:0; }
+#bigword { position:absolute; left:0; width:1080px; top:118px; text-align:center; opacity:0; }
+#bigword .sm { font:700 50px/1 "Inter Tight"; letter-spacing:-0.025em; color:var(--navy); position:absolute; left:0; width:1080px; top:-62px; }
+#bigword .gw { position:relative; display:inline-block; font:900 230px/0.9 "Inter Tight"; letter-spacing:-0.06em; }
+#bigword .gw .o { position:absolute; left:0; top:0; color:transparent; -webkit-text-stroke:2.5px rgba(237,59,59,0.38); }
+#bigword .gw .f { position:relative; background:linear-gradient(180deg, var(--red2) 0%, var(--redd) 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+/* presenter */
+#stage { position:absolute; left:0; top:0; width:1080px; height:1920px; transform-origin:0 0; mix-blend-mode:multiply; }
+.pbox { position:absolute; left:216px; top:520px; width:648px; height:1152px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 7%, #000 72%, transparent 89%), linear-gradient(to right, transparent 0%, #000 9%, #000 91%, transparent 100%);
+  -webkit-mask-composite: source-in; mask-image: linear-gradient(to bottom, transparent 0%, #000 7%, #000 72%, transparent 89%), linear-gradient(to right, transparent 0%, #000 9%, #000 91%, transparent 100%); mask-composite: intersect; }
+.pbox video { filter:brightness(1.05); }
+.dq { display:none !important; }
+.pbox video, .pbox img { position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover; }
+.gf { opacity:0; }
+/* headings (guide section 2) */
+.hg { position:absolute; left:0; width:1080px; text-align:center; top:196px; }
+.hw { display:inline-block; text-align:left; }
+.tw { display:flex; justify-content:space-between; gap:70px; padding:0 0.1em; font:700 50px/1.05 "Inter Tight"; letter-spacing:-0.025em; color:var(--navy); white-space:nowrap; }
+.tw.c { justify-content:center; }
+.hd { font:900 175px/0.94 "Inter Tight"; letter-spacing:-0.055em; color:var(--red); text-align:center; text-shadow:0 14px 34px rgba(237,59,59,0.22); white-space:nowrap; }
+.sb { text-align:center; font:600 42px/1.1 "Inter Tight"; letter-spacing:-0.02em; color:var(--grey); white-space:nowrap; margin-top:10px; }
+.gk .hd { color:#fff; text-shadow:0 12px 34px rgba(0,0,0,0.35); } .gk .tw, .gk .sb { color:#e9e9ee; }
+.ch, .wd { display:inline-block; }
+.dq { position:absolute; width:46px; height:46px; border:3px solid var(--dark); border-radius:13px; }
+/* cards */
+.wc { position:absolute; background:#fff; border-radius:30px; box-shadow:0 24px 54px rgba(30,30,40,0.16); }
+#bubble { left:120px; top:250px; width:840px; padding:30px 34px; display:flex; gap:24px; align-items:center; opacity:0; }
+#bubble .av { flex:none; width:96px; height:96px; border-radius:50%; background:linear-gradient(135deg, var(--red2), var(--redd)); color:#fff; font:900 52px/96px "Inter Tight"; text-align:center; }
+#bubble .nm { font:700 28px/1 "Inter Tight"; color:#8a8a92; margin-bottom:10px; }
+#bubble .q { font:800 44px/1.1 "Inter Tight"; color:var(--dark); letter-spacing:-0.02em; }
+#bubble .rp { margin-top:12px; font:600 30px/1 "Inter Tight"; color:var(--red); }
+.row { position:absolute; left:50px; width:390px; padding:26px 28px; display:flex; align-items:center; gap:20px; opacity:0; }
+.row .ic { flex:none; width:62px; height:62px; border-radius:18px; background:linear-gradient(135deg, var(--red2), var(--redd)); color:#fff; font:900 38px/62px "Inter Tight"; text-align:center; }
+.row .tx { font:800 40px/1.05 "Inter Tight"; color:var(--dark); letter-spacing:-0.02em; }
+.row .sm { font:600 26px/1.2 "Inter Tight"; color:#8a8a92; }
+.row .num { font:900 64px/1 "Inter Tight"; color:var(--red); letter-spacing:-0.03em; }
+/* grey scene */
+#grey { position:absolute; inset:0; opacity:0; background: radial-gradient(ellipse 80% 65% at 50% 45%, #9b9ba1 0%, #5d5d63 40%, #2e2e33 75%, #1c1c20 100%); }
+.tile { position:absolute; width:400px; height:330px; border-radius:34px; background:rgba(255,255,255,0.94);
+  box-shadow: inset 0 2px 0 rgba(255,255,255,1), 0 30px 60px rgba(0,0,0,0.35); opacity:0; text-align:center; padding-top:46px; }
+.tile .ap { width:130px; height:130px; margin:0 auto 26px; border-radius:36px; background:linear-gradient(135deg, var(--red2), var(--redd)); display:flex; align-items:center; justify-content:center; }
+.tile .lb { font:800 40px/1 "Inter Tight"; color:var(--dark); letter-spacing:-0.02em; }
+.tile .qm { position:absolute; right:-20px; top:-24px; width:74px; height:74px; border-radius:50%; background:var(--navy); color:#fff; font:900 46px/74px "Inter Tight"; opacity:0; }
+/* services checklist */
+#svc { left:630px; top:820px; width:410px; padding:30px 30px 18px; opacity:0; }
+#svc h4 { font:800 34px/1 "Inter Tight"; color:var(--navy); margin-bottom:18px; letter-spacing:-0.02em; }
+.ck { display:flex; align-items:center; gap:16px; margin-bottom:16px; opacity:0; }
+.ck .bx { flex:none; width:44px; height:44px; border-radius:12px; border:3px solid #d5d5da; position:relative; }
+.ck .tk { position:absolute; inset:-3px; border-radius:12px; background:var(--red); color:#fff; font:900 28px/44px "Inter Tight"; text-align:center; transform:scale(0); }
+.ck .t { font:700 31px/1.1 "Inter Tight"; color:var(--dark); letter-spacing:-0.015em; }
+/* growth chart */
+#chart { left:50px; top:860px; width:400px; height:470px; padding:30px; opacity:0; }
+#chart .lbl { font:700 30px/1 "Inter Tight"; color:#8a8a92; }
+#chart .num { font:900 76px/1.05 "Inter Tight"; color:var(--red); letter-spacing:-0.03em; margin-top:8px; }
+#chart .bars { position:absolute; left:30px; right:30px; bottom:30px; height:230px; display:flex; align-items:flex-end; gap:16px; }
+#chart .bar { flex:1; border-radius:12px 12px 6px 6px; background:linear-gradient(180deg, var(--red2), var(--redd)); transform-origin:50% 100%; transform:scaleY(0); }
+#chart .bar.g { background:#e1e1e6; }
+/* cta */
+#cta { position:absolute; left:90px; width:900px; top:1650px; height:150px; border-radius:75px; background:#fff; box-shadow:0 24px 54px rgba(30,30,40,0.2);
+  display:flex; align-items:center; justify-content:space-between; padding:0 22px 0 50px; opacity:0; }
+#cta .l { font:800 40px/1.1 "Inter Tight"; color:var(--navy); letter-spacing:-0.02em; }
+#cta .l small { display:block; font:600 28px/1.2 "Inter Tight"; color:#8a8a92; }
+#cta .b { height:106px; padding:0 42px; border-radius:53px; background:linear-gradient(135deg, var(--red2), var(--redd)); color:#fff; font:900 40px/106px "Inter Tight"; letter-spacing:-0.02em; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="31.2" data-width="1080" data-height="1920">
+  <div id="dots"></div>
+  <svg id="wave" viewBox="0 0 1480 220"><path id="wavep" d="" fill="none" stroke="#ED3B3B" stroke-width="7" stroke-linecap="round"/></svg>
+  <div id="bigword"><div class="sm">let's connect.</div><span class="gw"><span class="o">GROW</span><span class="f">GROW</span></span></div>
+  <div class="dq" id="dq1" style="left:58px; top:976px"></div>
+  <div class="dq" id="dq2" style="left:976px; top:120px"></div>
+
+  <div id="stage">
+    <div class="pbox">
+      <video id="pv" src="assets/media/presenter.mp4" muted playsinline data-start="0" data-duration="31.2" data-track-index="1"></video>
+      <img class="gf" id="gf0" src="assets/media/glitch/g0.jpg" /><img class="gf" id="gf1" src="assets/media/glitch/g1.jpg" />
+      <img class="gf" id="gf2" src="assets/media/glitch/g2.jpg" /><img class="gf" id="gf3" src="assets/media/glitch/g3.jpg" />
+      <img class="gf" id="gf4" src="assets/media/glitch/g4.jpg" /><img class="gf" id="gf5" src="assets/media/glitch/g5.jpg" />
+    </div>
+  </div>
+  <div class="vig"></div>
+
+  <!-- S1 hook -->
+  <div class="wc" id="bubble"><div class="av">C</div><div><div class="nm">A business owner asks</div><div class="q">Why is my business not growing?</div><div class="rp">Reply · CONNET is typing…</div></div></div>
+  <div class="hg" id="h1"><div class="hw"><div class="tw"><span class="l">running a</span><span class="r">business in</span></div>
+    <div class="hd" data-split="ch">Your Town?</div>
+    <div class="sb" data-split="w">Edappadi · Mettur · Sankagiri · Tiruchengode</div></div></div>
+
+  <!-- S2 problem -->
+  <div class="wc row" id="r1" style="top:860px"><div class="ic">✓</div><div class="tx">Good product</div></div>
+  <div class="wc row" id="r2" style="top:1010px"><div class="ic">✓</div><div class="tx">Good service</div></div>
+  <div class="wc row" id="r3" style="top:1160px"><div><div class="sm">Enquiries this month</div><div class="num" id="c1">128</div></div></div>
+  <div class="hg" id="h2"><div class="hw"><div class="tw c"><span>but still</span></div>
+    <div class="hd" data-split="ch">No Growth?</div></div></div>
+
+  <!-- S3 grey scene -->
+  <div id="grey">
+    <div class="tile" id="t1" style="left:120px; top:760px"><div class="ap"><svg width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg></div><div class="lb">Social Media</div><div class="qm">?</div></div>
+    <div class="tile" id="t2" style="left:560px; top:760px"><div class="ap"><svg width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg></div><div class="lb">Website</div><div class="qm">?</div></div>
+    <div class="tile" id="t3" style="left:120px; top:1140px"><div class="ap"><svg width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></div><div class="lb">Google Ads</div><div class="qm">?</div></div>
+    <div class="tile" id="t4" style="left:560px; top:1140px"><div class="ap"><svg width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4h3l6 4V6L6 10H3zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg></div><div class="lb">Meta Ads</div><div class="qm">?</div></div>
+    <div class="hg gk" id="h3"><div class="hw"><div class="tw c"><span>so many options,</span></div>
+      <div class="hd" data-split="ch">Which One?</div></div></div>
+  </div>
+
+  <!-- S4 connet -->
+  <div class="hg" id="h4"><div class="hw"><div class="tw c"><span>worry no more. meet</span></div>
+    <div class="hd" data-split="ch">CONNET</div>
+    <div class="sb" data-split="w">Your Complete Digital Marketing Partner</div></div></div>
+
+  <!-- S5 services -->
+  <div class="wc" id="svc"><h4>Everything you need</h4>
+    <div class="ck" id="k1"><div class="bx"><div class="tk">✓</div></div><div class="t">Website</div></div>
+    <div class="ck" id="k2"><div class="bx"><div class="tk">✓</div></div><div class="t">SEO + Google Profile</div></div>
+    <div class="ck" id="k3"><div class="bx"><div class="tk">✓</div></div><div class="t">Meta + Google Ads</div></div>
+    <div class="ck" id="k4"><div class="bx"><div class="tk">✓</div></div><div class="t">AI Video + Editing</div></div>
+    <div class="ck" id="k5"><div class="bx"><div class="tk">✓</div></div><div class="t">Branding + Design</div></div>
+  </div>
+  <div class="hg" id="h5"><div class="hw"><div class="tw"><span class="l">all</span><span class="r">in</span></div>
+    <div class="hd" data-split="ch">One Place</div></div></div>
+
+  <!-- S6 strategy -->
+  <div class="wc" id="chart"><div class="lbl">Enquiries with CONNET</div><div class="num">+<span id="c2">0</span></div>
+    <div class="bars"><div class="bar g" style="height:22%"></div><div class="bar g" style="height:30%"></div><div class="bar" style="height:48%"></div><div class="bar" style="height:70%"></div><div class="bar" style="height:100%"></div></div></div>
+  <div class="hg" id="h6"><div class="hw"><div class="tw"><span class="l">don't guess.</span><span class="r">the right strategy</span></div>
+    <div class="hd" data-split="ch">Grow</div></div></div>
+
+  <!-- S7 close look -->
+  <div id="cta"><div class="l">connet.in<small>+91 70927 26608 · Coimbatore</small></div><div class="b">Let's Connect</div></div>
+</div>
+
+<script>
+// split helpers (deterministic)
+document.querySelectorAll('[data-split="ch"]').forEach(el => { el.innerHTML = [...el.textContent].map(c => c === " " ? '<span class="ch">&nbsp;</span>' : '<span class="ch">' + c + '</span>').join(""); });
+document.querySelectorAll('[data-split="w"]').forEach(el => { el.innerHTML = el.textContent.split(" ").map(w => '<span class="wd">' + w + '</span>').join(" "); });
+// red wave path (static shape, moved by the timeline)
+(function(){ let d = "M0 110"; for (let x = 0; x <= 1480; x += 10) d += " L" + x + " " + (110 + 70 * Math.sin(x / 1480 * Math.PI * 4)).toFixed(1); document.getElementById("wavep").setAttribute("d", d); })();
+
+// time warp: the cues below were written against the first voice-over; W() maps them onto the
+// English ElevenLabs voice by anchoring each line's start and end (piecewise linear)
+const WA = [0, 0.34, 0.35, 5.49, 5.69, 9.31, 9.51, 14.77, 14.97, 19.75, 19.95, 24.17, 24.37, 28.29, 28.49, 30.21, 30.45];
+const WB = [0, 0.34, 0.39, 5.11, 5.41, 8.77, 9.11, 14.47, 14.81, 19.29, 19.63, 25.15, 25.43, 28.79, 29.07, 30.99, 31.2];
+const W = t => { for (let i = 1; i < WA.length; i++) if (t <= WA[i]) return WB[i - 1] + (t - WA[i - 1]) * (WB[i] - WB[i - 1]) / (WA[i] - WA[i - 1]); return t + 2; };
+const TL = gsap.timeline({ paused: true });
+const tl = new Proxy(TL, { get(o, k) { const v = o[k];
+  if (["to", "from", "fromTo", "set"].includes(k)) return (...a) => { const i = a.length - 1; if (typeof a[i] === "number") a[i] = W(a[i]); v.apply(o, a); return tl; };
+  return typeof v === "function" ? v.bind(o) : v; } });
+const E3 = "power3.out", IR = { immediateRender: false };
+const hdIn = (s, t, st = 0.035) => tl.fromTo(s + " .hd .ch", { opacity: 0, yPercent: 60, scale: 0.9, filter: "blur(14px)" }, { opacity: 1, yPercent: 0, scale: 1, filter: "blur(0px)", duration: 0.8, stagger: st, ease: E3 }, t);
+const sfIn = (s, t, st = 0.06) => tl.fromTo(s + " .sb .wd", { opacity: 0, y: 18, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.65, stagger: st, ease: E3 }, t);
+const topIn = (s, t) => { const l = s + " .tw .l", r = s + " .tw .r";
+  if (document.querySelector(l)) { tl.fromTo(l, { opacity: 0, x: 80, filter: "blur(14px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.85, ease: E3 }, t);
+    tl.fromTo(r, { opacity: 0, x: -80, filter: "blur(14px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.85, ease: E3 }, t + 0.08); }
+  else tl.fromTo(s + " .tw span", { opacity: 0, y: 20, filter: "blur(12px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.8, ease: E3 }, t); };
+const popIn = (s, t, extra = {}, rot = 0) => tl.fromTo(s, { opacity: 0, scale: 0.7, y: 50, rotation: rot - 8, filter: "blur(10px)", ...extra }, { opacity: 1, scale: 1, y: 0, rotation: rot, filter: "blur(0px)", duration: 0.85, ease: "back.out(1.15)" }, t);
+const out = (s, t, d = 0.28) => tl.to(s, { opacity: 0, y: -24, filter: "blur(12px)", duration: d + 0.12, ease: "power2.inOut", ...IR }, t - 0.06);
+const counter = (sel, from, to, t, d) => { const c = { v: from }; tl.fromTo(c, { v: from }, { v: to, duration: d, ease: "power2.out", onUpdate: () => { document.querySelector(sel).textContent = Math.round(c.v).toLocaleString("en-IN"); } }, t); };
+
+// camera (guide section 5): anchor at the feet (540, 1640)
+const fr = (X, s = 1, Y = 0) => ({ x: X + 540 * (1 - s), y: Y + 1640 * (1 - s), scale: s });
+const C = fr(0), R = fr(240), L = fr(-250), RZ = fr(240, 1.1), LZ = fr(-250, 1.14), CZ = fr(0, 1.07);
+const cam = (t, f, d = 0.8) => tl.to("#stage", { ...f, duration: d * 1.35, ease: "power2.inOut", ...IR }, t - 0.15);
+const zoom = (t, f, d = 1.0) => tl.to("#stage", { ...f, duration: d, ease: "expo.inOut", ...IR }, t);
+const CF = { x: 540 - 2.0 * 546, y: 300 - 2.0 * 693, scale: 2.0 };
+
+// decor squares rotate slowly over the video
+tl.fromTo("#dq1", { rotation: 0 }, { rotation: 180, duration: 31.2, ease: "none" }, 0);
+tl.fromTo("#dq2", { rotation: 0 }, { rotation: -180, duration: 31.2, ease: "none" }, 0);
+
+// ---------- S1 hook: glitch reveal + very fast zoom-out ----------
+const GF = [0.0, 0.067, 0.133, 0.2, 0.25, 0.3];
+GF.forEach((t, i) => { tl.set("#gf" + i, { opacity: 1 }, t); tl.set("#gf" + i, { opacity: 0 }, i < 5 ? GF[i + 1] : 0.34); });
+tl.fromTo("#stage", { x: 540 - 1.85 * 546, y: 900 - 1.85 * 831, scale: 1.85 }, { x: 0, y: 0, scale: 1, duration: 0.62, ease: "expo.out" }, 0);
+popIn("#bubble", 0.36);
+out("#bubble", 2.45);
+topIn("#h1", 2.5); hdIn("#h1", 3.2); sfIn("#h1", 3.9, 0.12);
+out("#h1", 5.51);
+
+// ---------- S2 problem: presenter moves right, cards on the left ----------
+cam(5.55, R);
+popIn("#r1", 5.75); popIn("#r2", 6.85); popIn("#r3", 7.95);
+counter("#c1", 128, 3, 8.05, 1.1);
+topIn("#h2", 5.8); hdIn("#h2", 6.95);
+out("#r1", 9.33); out("#r2", 9.36); out("#r3", 9.39); out("#h2", 9.33);
+
+// ---------- S3 grey full-screen scene ----------
+tl.fromTo("#grey", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.inOut" }, 9.35);
+tl.set("#stage", LZ, 9.9);
+popIn("#t1", 9.6, {}, -3); popIn("#t2", 10.6, {}, 2); popIn("#t3", 11.35, {}, 2); popIn("#t4", 12.3, {}, -2);
+topIn("#h3", 9.7); hdIn("#h3", 11.6);
+[1, 2, 3, 4].forEach((k, i) => { tl.fromTo("#t" + k + " .qm", { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(2)" }, 13.3 + i * 0.12);
+  tl.to("#t" + k, { rotation: "+=4", duration: 0.08, yoyo: true, repeat: 5, ease: "none", ...IR }, 13.4 + i * 0.12); });
+tl.to("#grey", { opacity: 0, duration: 0.35, ease: "power2.inOut", ...IR }, 14.78);
+
+// ---------- S4 CONNET intro: zoom out from the close framing ----------
+zoom(14.85, C, 1.0);
+topIn("#h4", 15.0); hdIn("#h4", 15.75, 0.05); sfIn("#h4", 16.6, 0.09);
+out("#h4", 19.77);
+
+// ---------- S5 services: presenter moves left, checklist on the right ----------
+cam(19.8, L);
+popIn("#svc", 19.9);
+[20.0, 20.55, 21.1, 21.6, 22.1].forEach((t, i) => { tl.fromTo("#k" + (i + 1), { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.4, ease: E3 }, t);
+  tl.fromTo("#k" + (i + 1) + " .tk", { scale: 0 }, { scale: 1, duration: 0.45, ease: "back.out(2.2)" }, t + 0.12); });
+topIn("#h5", 22.6); hdIn("#h5", 22.95);
+out("#svc", 24.19); out("#h5", 24.19);
+
+// ---------- S6 strategy: presenter right, chart on the left, push in ----------
+cam(24.25, R);
+popIn("#chart", 24.4);
+tl.to("#chart .bar", { scaleY: 1, duration: 0.7, stagger: 0.12, ease: "back.out(1.4)" }, 26.1);
+counter("#c2", 0, 128, 26.2, 1.2);
+topIn("#h6", 24.45); hdIn("#h6", 26.0, 0.06);
+zoom(26.9, RZ, 1.0);
+out("#chart", 28.1); out("#h6", 28.2);
+
+// ---------- S7 close look ----------
+cam(28.49 - 0.28 + 0.15, CF, 0.72);
+tl.to("#stage", { x: CF.x - 0.04 * 546, y: CF.y - 0.04 * 693, scale: 2.04, duration: 1.6, ease: "sine.inOut", ...IR }, 29.2);
+tl.fromTo("#dots", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 28.4);
+tl.fromTo("#wave", { opacity: 0, x: 0 }, { opacity: 0.9, duration: 0.5 }, 28.5);
+tl.to("#wave", { x: -370, duration: 2.0, ease: "none", ...IR }, 28.5);
+tl.to(["#dq1", "#dq2"], { opacity: 0, duration: 0.4, ...IR }, 28.3);
+tl.fromTo("#bigword .sm", { opacity: 0, y: 20, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: E3 }, 28.5);
+tl.fromTo("#bigword", { opacity: 0, scale: 0.86, filter: "blur(16px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.75, ease: E3 }, 28.85);
+popIn("#cta", 29.05);
+
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = TL;
+TL.seek(0);
+</script>
+</body>
+</html>
